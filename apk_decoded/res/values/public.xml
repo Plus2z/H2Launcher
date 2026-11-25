@@ -1160,6 +1160,7 @@
     <public type="drawable" name="avd_show_password_1" id="0x7f020276" />
     <public type="drawable" name="avd_show_password_2" id="0x7f020277" />
     <public type="drawable" name="avd_show_password_3" id="0x7f020278" />
+    <public type="drawable" name="ic_hide_icon_label" id="0x7f020279" />
     <public type="mipmap" name="ic_launcher_wallpaper" id="0x7f030000" />
     <public type="mipmap" name="ic_weather_app_cloudy" id="0x7f030001" />
     <public type="mipmap" name="ic_weather_app_hail" id="0x7f030002" />
@@ -2721,6 +2722,8 @@
     <public type="string" name="t9_pad_wxyz" id="0x7f0b013b" />
     <public type="string" name="t9_pad_zero" id="0x7f0b013c" />
     <public type="string" name="ucrop_error_input_data_is_absent" id="0x7f0b013d" />
+    <public type="string" name="pref_hide_icon_label" id="0x7f0b013e" />
+    <public type="string" name="content_hide_icon_label" id="0x7f0b013f" />
     <public type="dimen" name="abc_alert_dialog_button_bar_height" id="0x7f0c0000" />
     <public type="dimen" name="abc_action_bar_default_height_material" id="0x7f0c0001" />
     <public type="dimen" name="abc_action_bar_progress_bar_size" id="0x7f0c0002" />

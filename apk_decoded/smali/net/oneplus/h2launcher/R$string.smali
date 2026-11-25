@@ -193,6 +193,8 @@
 
 .field public static final content_double_tap_to_lock:I = 0x7f0b00de
 
+.field public static final content_hide_icon_label:I = 0x7f0b013f
+
 .field public static final create_folder_with:I = 0x7f0b0040
 
 .field public static final crop_orientation:I = 0x7f0b0041
@@ -456,6 +458,8 @@
 .field public static final place_automatically:I = 0x7f0b0098
 
 .field public static final pref_double_tap_to_lock:I = 0x7f0b00e6
+
+.field public static final pref_hide_icon_label:I = 0x7f0b013e
 
 .field public static final pref_hide_search_switch:I = 0x7f0b0099
 

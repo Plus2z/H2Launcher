@@ -23,6 +23,8 @@
 
 .field public static final GESTURE_TYPE_DOUBLE_TAP:I = 0x8
 
+.field public static final GESTURE_TYPE_HIDE_ICON_LABEL:I = 0x9
+
 .field public static final GESTURE_TYPE_SHELF:I = 0x0
 
 .field public static final GESTURE_TYPE_SWIPE_DOWN:I = 0x2
@@ -30,6 +32,8 @@
 .field public static final GESTURE_TYPE_SWIPE_UP:I = 0x1
 
 .field public static final GESTURE_TYPE_WIDGETS:I = 0x3
+
+.field public static final HIDE_ICON_LABEL_ENABLED_SAVED:Ljava/lang/String; = "hide_icon_label_enabled_saved"
 
 .field public static final SHELF_ENABLED_SAVED:Ljava/lang/String; = "shelf_enabled_saved"
 
@@ -263,7 +267,7 @@
 .end method
 
 .method private loadSettingsFromPreferences()V
-    .locals 5
+    .locals 6
 
     .prologue
     const/4 v4, 0x1
@@ -367,6 +371,21 @@
 
     goto :goto_0
 
+    :pswitch_6
+    iget-object v2, p0, Lnet/oneplus/h2launcher/CustomizationSettingsFragment;->mGestureSharedPrefs:Landroid/content/SharedPreferences;
+
+    const-string v3, "hide_icon_label_enabled_saved"
+
+    const/4 v5, 0x0
+
+    invoke-interface {v2, v3, v5}, Landroid/content/SharedPreferences;->getBoolean(Ljava/lang/String;Z)Z
+
+    move-result v2
+
+    iput-boolean v2, v0, Lnet/oneplus/h2launcher/CustomizationSettingsFragment$SettingEntry;->enabled:Z
+
+    goto :goto_0
+
     .line 326
     .end local v0    # "entry":Lnet/oneplus/h2launcher/CustomizationSettingsFragment$SettingEntry;
     :cond_0
@@ -386,6 +405,7 @@
         :pswitch_0
         :pswitch_0
         :pswitch_5
+        :pswitch_6
     .end packed-switch
 .end method
 
@@ -569,6 +589,13 @@
 
     goto :goto_5
 
+    :pswitch_6
+    const-string v11, "hide_icon_label_enabled_saved"
+
+    invoke-interface {p1, v11, v2}, Landroid/content/SharedPreferences$Editor;->putBoolean(Ljava/lang/String;Z)Landroid/content/SharedPreferences$Editor;
+
+    goto :goto_0
+
     .line 369
     .end local v2    # "enabled":Z
     .end local v3    # "entry":Lnet/oneplus/h2launcher/CustomizationSettingsFragment$SettingEntry;
@@ -630,6 +657,7 @@
         :pswitch_0
         :pswitch_0
         :pswitch_5
+        :pswitch_6
     .end packed-switch
 .end method
 

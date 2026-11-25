@@ -314,4 +314,6 @@
     <string name="t9_pad_wxyz">wxyz</string>
     <string name="t9_pad_zero">0</string>
     <string name="ucrop_error_input_data_is_absent">Both input and output Uri must be specified</string>
+    <string name="pref_hide_icon_label">Hide icon labels</string>
+    <string name="content_hide_icon_label">Hide app and folder names on home screen</string>
 </resources>

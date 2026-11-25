@@ -7401,3 +7401,30 @@
 
     goto :goto_0
 .end method
+
+.method public static isHideIconLabelEnabled(Landroid/content/Context;)Z
+    .locals 3
+    .param p0, "context"    # Landroid/content/Context;
+
+    .prologue
+    const/4 v1, 0x0
+
+    if-nez p0, :cond_0
+
+    return v1
+
+    :cond_0
+    const-string v2, "gesture_settings"
+
+    invoke-virtual {p0, v2, v1}, Landroid/content/Context;->getSharedPreferences(Ljava/lang/String;I)Landroid/content/SharedPreferences;
+
+    move-result-object v0
+
+    const-string v2, "hide_icon_label_enabled_saved"
+
+    invoke-interface {v0, v2, v1}, Landroid/content/SharedPreferences;->getBoolean(Ljava/lang/String;Z)Z
+
+    move-result v1
+
+    return v1
+.end method

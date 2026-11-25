@@ -162,6 +162,26 @@
 
     invoke-virtual {v6, v0}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
 
+    invoke-static {p1}, Lnet/oneplus/h2launcher/CustomizationSettingsFragment;->access$000(Lnet/oneplus/h2launcher/CustomizationSettingsFragment;)Ljava/util/ArrayList;
+
+    move-result-object v6
+
+    new-instance v0, Lnet/oneplus/h2launcher/CustomizationSettingsFragment$SettingEntry;
+
+    const/16 v2, 0x9
+
+    const v3, 0x7f020279
+
+    const v4, 0x7f0b013e
+
+    const v5, 0x7f0b013f
+
+    move-object v1, p1
+
+    invoke-direct/range {v0 .. v5}, Lnet/oneplus/h2launcher/CustomizationSettingsFragment$SettingEntry;-><init>(Lnet/oneplus/h2launcher/CustomizationSettingsFragment;IIII)V
+
+    invoke-virtual {v6, v0}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
+
     .line 194
     invoke-static {p1}, Lnet/oneplus/h2launcher/CustomizationSettingsFragment;->access$100(Lnet/oneplus/h2launcher/CustomizationSettingsFragment;)V
 

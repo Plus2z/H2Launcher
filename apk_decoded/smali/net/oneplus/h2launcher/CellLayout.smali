@@ -6226,6 +6226,25 @@
 
     if-nez v2, :cond_4
 
+    invoke-virtual {p0}, Lnet/oneplus/h2launcher/CellLayout;->getParent()Landroid/view/ViewParent;
+
+    move-result-object v2
+
+    instance-of v2, v2, Lnet/oneplus/h2launcher/Workspace;
+
+    if-eqz v2, :cond_show_label
+
+    invoke-virtual {p0}, Lnet/oneplus/h2launcher/CellLayout;->getContext()Landroid/content/Context;
+
+    move-result-object v2
+
+    invoke-static {v2}, Lnet/oneplus/h2launcher/Utilities;->isHideIconLabelEnabled(Landroid/content/Context;)Z
+
+    move-result v2
+
+    if-nez v2, :cond_4
+
+    :cond_show_label
     move v2, v3
 
     :goto_0

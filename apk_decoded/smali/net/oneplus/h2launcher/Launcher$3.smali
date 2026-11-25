@@ -131,6 +131,25 @@
     .prologue
     const/4 v1, 0x1
 
+    const-string v0, "hide_icon_label_enabled_saved"
+
+    invoke-virtual {v0, p2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_not_hide_label
+
+    iget-object v0, p0, Lnet/oneplus/h2launcher/Launcher$3;->this$0:Lnet/oneplus/h2launcher/Launcher;
+
+    iget-object v0, v0, Lnet/oneplus/h2launcher/Launcher;->mWorkspace:Lnet/oneplus/h2launcher/Workspace;
+
+    if-eqz v0, :goto_1
+
+    invoke-virtual {v0}, Lnet/oneplus/h2launcher/Workspace;->updateWorkspaceIconTextVisibility()V
+
+    goto :goto_1
+
+    :cond_not_hide_label
     .line 671
     const/4 v0, -0x1
 

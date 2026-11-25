@@ -6588,8 +6588,24 @@
     .line 1176
     check-cast v5, Lnet/oneplus/h2launcher/FolderIcon;
 
+    invoke-virtual/range {p0 .. p0}, Lnet/oneplus/h2launcher/Workspace;->getContext()Landroid/content/Context;
+
+    move-result-object v6
+
+    invoke-static {v6}, Lnet/oneplus/h2launcher/Utilities;->isHideIconLabelEnabled(Landroid/content/Context;)Z
+
+    move-result v6
+
+    if-nez v6, :cond_hide_folder_label
+
     const/4 v6, 0x1
 
+    goto :goto_folder_label
+
+    :cond_hide_folder_label
+    const/4 v6, 0x0
+
+    :goto_folder_label
     invoke-virtual {v5, v6}, Lnet/oneplus/h2launcher/FolderIcon;->setTextVisible(Z)V
 
     .line 1178
@@ -21264,6 +21280,117 @@
     invoke-virtual {p0, v0}, Lnet/oneplus/h2launcher/Workspace;->updateShortcutsWithPackageName(Ljava/lang/String;)V
 
     .line 4992
+    return-void
+.end method
+
+.method public updateWorkspaceIconTextVisibility()V
+    .locals 8
+
+    .prologue
+    invoke-virtual {p0}, Lnet/oneplus/h2launcher/Workspace;->getContext()Landroid/content/Context;
+
+    move-result-object v7
+
+    invoke-static {v7}, Lnet/oneplus/h2launcher/Utilities;->isHideIconLabelEnabled(Landroid/content/Context;)Z
+
+    move-result v7
+
+    if-nez v7, :cond_hide
+
+    const/4 v6, 0x1
+
+    :goto_show
+    invoke-virtual {p0}, Lnet/oneplus/h2launcher/Workspace;->getChildCount()I
+
+    move-result v5
+
+    const/4 v2, 0x0
+
+    :goto_page
+    if-ge v2, v5, :cond_done
+
+    invoke-virtual {p0, v2}, Lnet/oneplus/h2launcher/Workspace;->getChildAt(I)Landroid/view/View;
+
+    move-result-object v4
+
+    instance-of v7, v4, Lnet/oneplus/h2launcher/CellLayout;
+
+    if-eqz v7, :cond_next_page
+
+    check-cast v4, Lnet/oneplus/h2launcher/CellLayout;
+
+    invoke-virtual {v4}, Lnet/oneplus/h2launcher/CellLayout;->isHotseat()Z
+
+    move-result v7
+
+    if-nez v7, :cond_next_page
+
+    invoke-virtual {v4}, Lnet/oneplus/h2launcher/CellLayout;->getShortcutsAndWidgets()Lnet/oneplus/h2launcher/ShortcutAndWidgetContainer;
+
+    move-result-object v1
+
+    if-eqz v1, :cond_next_page
+
+    invoke-virtual {v1}, Lnet/oneplus/h2launcher/ShortcutAndWidgetContainer;->getChildCount()I
+
+    move-result v0
+
+    const/4 v3, 0x0
+
+    :goto_child
+    if-ge v3, v0, :cond_next_page
+
+    invoke-virtual {v1, v3}, Lnet/oneplus/h2launcher/ShortcutAndWidgetContainer;->getChildAt(I)Landroid/view/View;
+
+    move-result-object v7
+
+    instance-of v7, v7, Lnet/oneplus/h2launcher/BubbleTextView;
+
+    if-eqz v7, :cond_check_folder
+
+    invoke-virtual {v1, v3}, Lnet/oneplus/h2launcher/ShortcutAndWidgetContainer;->getChildAt(I)Landroid/view/View;
+
+    move-result-object v7
+
+    check-cast v7, Lnet/oneplus/h2launcher/BubbleTextView;
+
+    invoke-virtual {v7, v6}, Lnet/oneplus/h2launcher/BubbleTextView;->setTextVisibility(Z)V
+
+    :cond_next_child
+    add-int/lit8 v3, v3, 0x1
+
+    goto :goto_child
+
+    :cond_check_folder
+    invoke-virtual {v1, v3}, Lnet/oneplus/h2launcher/ShortcutAndWidgetContainer;->getChildAt(I)Landroid/view/View;
+
+    move-result-object v7
+
+    instance-of v7, v7, Lnet/oneplus/h2launcher/FolderIcon;
+
+    if-eqz v7, :cond_next_child
+
+    invoke-virtual {v1, v3}, Lnet/oneplus/h2launcher/ShortcutAndWidgetContainer;->getChildAt(I)Landroid/view/View;
+
+    move-result-object v7
+
+    check-cast v7, Lnet/oneplus/h2launcher/FolderIcon;
+
+    invoke-virtual {v7, v6}, Lnet/oneplus/h2launcher/FolderIcon;->setTextVisible(Z)V
+
+    goto :cond_next_child
+
+    :cond_next_page
+    add-int/lit8 v2, v2, 0x1
+
+    goto :goto_page
+
+    :cond_hide
+    const/4 v6, 0x0
+
+    goto :goto_show
+
+    :cond_done
     return-void
 .end method
 
