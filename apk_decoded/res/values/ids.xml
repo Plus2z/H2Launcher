@@ -517,4 +517,6 @@
     <id name="pressed" />
     <id name="unpressed" />
     <id name="menu_crop" />
+    <id name="layout_3x5" />
+    <id name="layout_4x5" />
 </resources>

@@ -162,6 +162,27 @@
 
     .line 302
     :cond_1
+    iget-object v3, p0, Lnet/oneplus/h2launcher/customizations/IconCustomizationCard$1;->this$0:Lnet/oneplus/h2launcher/customizations/IconCustomizationCard;
+
+    invoke-static {v3}, Lnet/oneplus/h2launcher/customizations/IconCustomizationCard;->access$gridLayoutChanged(Lnet/oneplus/h2launcher/customizations/IconCustomizationCard;)Z
+
+    move-result v3
+
+    if-eqz v3, :cond_after_grid_layout
+
+    const-string v3, "desktop_grid_columns"
+
+    iget-object v4, p0, Lnet/oneplus/h2launcher/customizations/IconCustomizationCard$1;->this$0:Lnet/oneplus/h2launcher/customizations/IconCustomizationCard;
+
+    invoke-static {v4}, Lnet/oneplus/h2launcher/customizations/IconCustomizationCard;->access$selectedGridColumns(Lnet/oneplus/h2launcher/customizations/IconCustomizationCard;)I
+
+    move-result v4
+
+    invoke-interface {v1, v3, v4}, Landroid/content/SharedPreferences$Editor;->putInt(Ljava/lang/String;I)Landroid/content/SharedPreferences$Editor;
+
+    invoke-interface {v1}, Landroid/content/SharedPreferences$Editor;->commit()Z
+
+    :cond_after_grid_layout
     invoke-static {}, Lnet/oneplus/h2launcher/util/AnalyticHelper;->get()Lnet/oneplus/h2launcher/util/AnalyticHelper;
 
     move-result-object v3

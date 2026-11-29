@@ -483,6 +483,10 @@
 
 .field public static final layout:I = 0x7f110133
 
+.field public static final layout_3x5:I = 0x7f110205
+
+.field public static final layout_4x5:I = 0x7f110206
+
 .field public static final layout_subtitle:I = 0x7f1101be
 
 .field public static final layout_title:I = 0x7f1101bd

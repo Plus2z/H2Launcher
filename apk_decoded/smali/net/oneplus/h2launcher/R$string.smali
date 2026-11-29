@@ -227,6 +227,12 @@
 
 .field public static final denied_permission_reminder:I = 0x7f0b004c
 
+.field public static final desktop_layout_3x5:I = 0x7f0b0141
+
+.field public static final desktop_layout_4x5:I = 0x7f0b0142
+
+.field public static final desktop_layout_title:I = 0x7f0b0140
+
 .field public static final edit_dialog_app_label:I = 0x7f0b004d
 
 .field public static final edit_dialog_no_icon_packs:I = 0x7f0b004e

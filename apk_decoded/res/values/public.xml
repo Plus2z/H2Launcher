@@ -2724,6 +2724,9 @@
     <public type="string" name="ucrop_error_input_data_is_absent" id="0x7f0b013d" />
     <public type="string" name="pref_hide_icon_label" id="0x7f0b013e" />
     <public type="string" name="content_hide_icon_label" id="0x7f0b013f" />
+    <public type="string" name="desktop_layout_title" id="0x7f0b0140" />
+    <public type="string" name="desktop_layout_3x5" id="0x7f0b0141" />
+    <public type="string" name="desktop_layout_4x5" id="0x7f0b0142" />
     <public type="dimen" name="abc_alert_dialog_button_bar_height" id="0x7f0c0000" />
     <public type="dimen" name="abc_action_bar_default_height_material" id="0x7f0c0001" />
     <public type="dimen" name="abc_action_bar_progress_bar_size" id="0x7f0c0002" />
@@ -5197,6 +5200,8 @@
     <public type="id" name="pressed" id="0x7f110202" />
     <public type="id" name="unpressed" id="0x7f110203" />
     <public type="id" name="menu_crop" id="0x7f110204" />
+    <public type="id" name="layout_3x5" id="0x7f110205" />
+    <public type="id" name="layout_4x5" id="0x7f110206" />
     <public type="menu" name="setting_activity_menu" id="0x7f120000" />
     <public type="menu" name="ucrop_menu_activity" id="0x7f120001" />
 </resources>

@@ -41,6 +41,8 @@
 
 .field private static final KEY_CURRENT_ICON_SIZE:Ljava/lang/String; = "current_icon_size"
 
+.field private static final KEY_DESKTOP_GRID_COLUMNS:Ljava/lang/String; = "desktop_grid_columns"
+
 .field private static final KEY_TEMP_ICON_PACK:Ljava/lang/String; = "current_icon_pack"
 
 .field private static final TAG:Ljava/lang/String;
@@ -48,6 +50,8 @@
 
 # instance fields
 .field private mCurrentIconPackValue:Ljava/lang/String;
+
+.field private mGridLayoutChanged:Z
 
 .field private mGridView:Landroid/widget/GridView;
 
@@ -61,9 +65,17 @@
 
 .field private mLargeIconButton:Lnet/oneplus/h2launcher/customizations/OptionButton;
 
+.field private mLayout3x5Button:Lnet/oneplus/h2launcher/customizations/OptionButton;
+
+.field private mLayout4x5Button:Lnet/oneplus/h2launcher/customizations/OptionButton;
+
+.field private mSelectedGridColumns:I
+
 .field private mSelectedIconButton:Lnet/oneplus/h2launcher/customizations/OptionButton;
 
 .field private mSelectedIconSize:I
+
+.field private mSelectedLayoutButton:Lnet/oneplus/h2launcher/customizations/OptionButton;
 
 .field private mSmallIconButton:Lnet/oneplus/h2launcher/customizations/OptionButton;
 
@@ -300,6 +312,47 @@
     return p1
 .end method
 
+.method static synthetic access$gridLayoutChanged(Lnet/oneplus/h2launcher/customizations/IconCustomizationCard;)Z
+    .locals 1
+    .param p0, "x0"    # Lnet/oneplus/h2launcher/customizations/IconCustomizationCard;
+
+    .prologue
+    iget-boolean v0, p0, Lnet/oneplus/h2launcher/customizations/IconCustomizationCard;->mGridLayoutChanged:Z
+
+    return v0
+.end method
+
+.method static synthetic access$selectedGridColumns(Lnet/oneplus/h2launcher/customizations/IconCustomizationCard;)I
+    .locals 1
+    .param p0, "x0"    # Lnet/oneplus/h2launcher/customizations/IconCustomizationCard;
+
+    .prologue
+    iget v0, p0, Lnet/oneplus/h2launcher/customizations/IconCustomizationCard;->mSelectedGridColumns:I
+
+    return v0
+.end method
+
+.method private getSelectedLayoutButton()Lnet/oneplus/h2launcher/customizations/OptionButton;
+    .locals 2
+
+    .prologue
+    iget v0, p0, Lnet/oneplus/h2launcher/customizations/IconCustomizationCard;->mSelectedGridColumns:I
+
+    const/4 v1, 0x4
+
+    if-ne v0, v1, :cond_0
+
+    iget-object v0, p0, Lnet/oneplus/h2launcher/customizations/IconCustomizationCard;->mLayout4x5Button:Lnet/oneplus/h2launcher/customizations/OptionButton;
+
+    :goto_0
+    return-object v0
+
+    :cond_0
+    iget-object v0, p0, Lnet/oneplus/h2launcher/customizations/IconCustomizationCard;->mLayout3x5Button:Lnet/oneplus/h2launcher/customizations/OptionButton;
+
+    goto :goto_0
+.end method
+
 .method private getSelectedButton()Lnet/oneplus/h2launcher/customizations/OptionButton;
     .locals 1
 
@@ -462,6 +515,38 @@
     iget-object v0, p0, Lnet/oneplus/h2launcher/customizations/IconCustomizationCard;->mLargeIconButton:Lnet/oneplus/h2launcher/customizations/OptionButton;
 
     const/4 v1, 0x3
+
+    invoke-direct {p0, v0, v1}, Lnet/oneplus/h2launcher/customizations/IconCustomizationCard;->setupIconButton(Landroid/widget/Button;I)V
+
+    const v0, 0x7f110205
+
+    invoke-virtual {p1, v0}, Landroid/view/View;->findViewById(I)Landroid/view/View;
+
+    move-result-object v0
+
+    check-cast v0, Lnet/oneplus/h2launcher/customizations/OptionButton;
+
+    iput-object v0, p0, Lnet/oneplus/h2launcher/customizations/IconCustomizationCard;->mLayout3x5Button:Lnet/oneplus/h2launcher/customizations/OptionButton;
+
+    const v0, 0x7f110206
+
+    invoke-virtual {p1, v0}, Landroid/view/View;->findViewById(I)Landroid/view/View;
+
+    move-result-object v0
+
+    check-cast v0, Lnet/oneplus/h2launcher/customizations/OptionButton;
+
+    iput-object v0, p0, Lnet/oneplus/h2launcher/customizations/IconCustomizationCard;->mLayout4x5Button:Lnet/oneplus/h2launcher/customizations/OptionButton;
+
+    iget-object v0, p0, Lnet/oneplus/h2launcher/customizations/IconCustomizationCard;->mLayout3x5Button:Lnet/oneplus/h2launcher/customizations/OptionButton;
+
+    const/4 v1, 0x3
+
+    invoke-direct {p0, v0, v1}, Lnet/oneplus/h2launcher/customizations/IconCustomizationCard;->setupIconButton(Landroid/widget/Button;I)V
+
+    iget-object v0, p0, Lnet/oneplus/h2launcher/customizations/IconCustomizationCard;->mLayout4x5Button:Lnet/oneplus/h2launcher/customizations/OptionButton;
+
+    const/4 v1, 0x4
 
     invoke-direct {p0, v0, v1}, Lnet/oneplus/h2launcher/customizations/IconCustomizationCard;->setupIconButton(Landroid/widget/Button;I)V
 
@@ -836,6 +921,23 @@
     :goto_1
     iput-boolean v1, p0, Lnet/oneplus/h2launcher/customizations/IconCustomizationCard;->mIconSizeChanged:Z
 
+    iget v0, p0, Lnet/oneplus/h2launcher/customizations/IconCustomizationCard;->mSelectedGridColumns:I
+
+    invoke-virtual {p0}, Lnet/oneplus/h2launcher/customizations/IconCustomizationCard;->getContext()Landroid/content/Context;
+
+    move-result-object v3
+
+    invoke-static {v3}, Lnet/oneplus/h2launcher/Utilities;->getDesktopGridColumns(Landroid/content/Context;)I
+
+    move-result v3
+
+    if-eq v0, v3, :cond_layout_unchanged
+
+    const/4 v0, 0x1
+
+    :goto_layout_changed
+    iput-boolean v0, p0, Lnet/oneplus/h2launcher/customizations/IconCustomizationCard;->mGridLayoutChanged:Z
+
     .line 272
     iget-boolean v0, p0, Lnet/oneplus/h2launcher/customizations/IconCustomizationCard;->mIconPackChanged:Z
 
@@ -845,12 +947,21 @@
 
     if-nez v0, :cond_2
 
+    iget-boolean v0, p0, Lnet/oneplus/h2launcher/customizations/IconCustomizationCard;->mGridLayoutChanged:Z
+
+    if-nez v0, :cond_2
+
     .line 273
     const/4 v0, 0x0
 
     .line 276
     :goto_2
     return-object v0
+
+    :cond_layout_unchanged
+    const/4 v0, 0x0
+
+    goto :goto_layout_changed
 
     :cond_0
     move v0, v2
@@ -892,6 +1003,47 @@
     .prologue
     const/4 v2, 0x1
 
+    iget-object v0, p0, Lnet/oneplus/h2launcher/customizations/IconCustomizationCard;->mLayout3x5Button:Lnet/oneplus/h2launcher/customizations/OptionButton;
+
+    if-eq p1, v0, :cond_layout_btn
+
+    iget-object v0, p0, Lnet/oneplus/h2launcher/customizations/IconCustomizationCard;->mLayout4x5Button:Lnet/oneplus/h2launcher/customizations/OptionButton;
+
+    if-ne p1, v0, :cond_icon_size_btn
+
+    :cond_layout_btn
+    iget-object v0, p0, Lnet/oneplus/h2launcher/customizations/IconCustomizationCard;->mSelectedLayoutButton:Lnet/oneplus/h2launcher/customizations/OptionButton;
+
+    if-eqz v0, :cond_layout_deselected
+
+    const/4 v1, 0x0
+
+    invoke-virtual {v0, v1}, Lnet/oneplus/h2launcher/customizations/OptionButton;->setSelected(Z)V
+
+    :cond_layout_deselected
+    move-object v0, p1
+
+    check-cast v0, Lnet/oneplus/h2launcher/customizations/OptionButton;
+
+    iput-object v0, p0, Lnet/oneplus/h2launcher/customizations/IconCustomizationCard;->mSelectedLayoutButton:Lnet/oneplus/h2launcher/customizations/OptionButton;
+
+    invoke-virtual {v0, v2}, Lnet/oneplus/h2launcher/customizations/OptionButton;->setSelected(Z)V
+
+    invoke-virtual {p1}, Landroid/view/View;->getTag()Ljava/lang/Object;
+
+    move-result-object v0
+
+    check-cast v0, Ljava/lang/Integer;
+
+    invoke-virtual {v0}, Ljava/lang/Integer;->intValue()I
+
+    move-result v0
+
+    iput v0, p0, Lnet/oneplus/h2launcher/customizations/IconCustomizationCard;->mSelectedGridColumns:I
+
+    return-void
+
+    :cond_icon_size_btn
     .line 130
     iget-object v0, p0, Lnet/oneplus/h2launcher/customizations/IconCustomizationCard;->mSelectedIconButton:Lnet/oneplus/h2launcher/customizations/OptionButton;
 
@@ -1426,6 +1578,36 @@
 
     .line 264
     :cond_5
+    invoke-virtual {p0}, Lnet/oneplus/h2launcher/customizations/IconCustomizationCard;->getContext()Landroid/content/Context;
+
+    move-result-object v1
+
+    invoke-static {v1}, Lnet/oneplus/h2launcher/Utilities;->getDesktopGridColumns(Landroid/content/Context;)I
+
+    move-result v1
+
+    iget-object v2, p0, Lnet/oneplus/h2launcher/customizations/IconCustomizationCard;->mSelectedLayoutButton:Lnet/oneplus/h2launcher/customizations/OptionButton;
+
+    if-eqz v2, :cond_layout_reload_select
+
+    invoke-virtual {v2, v4}, Lnet/oneplus/h2launcher/customizations/OptionButton;->setSelected(Z)V
+
+    :cond_layout_reload_select
+    iput v1, p0, Lnet/oneplus/h2launcher/customizations/IconCustomizationCard;->mSelectedGridColumns:I
+
+    invoke-direct {p0}, Lnet/oneplus/h2launcher/customizations/IconCustomizationCard;->getSelectedLayoutButton()Lnet/oneplus/h2launcher/customizations/OptionButton;
+
+    move-result-object v2
+
+    iput-object v2, p0, Lnet/oneplus/h2launcher/customizations/IconCustomizationCard;->mSelectedLayoutButton:Lnet/oneplus/h2launcher/customizations/OptionButton;
+
+    if-eqz v2, :cond_layout_reload_done
+
+    invoke-virtual {v2, v5}, Lnet/oneplus/h2launcher/customizations/OptionButton;->setSelected(Z)V
+
+    :cond_layout_reload_done
+    iput-boolean v4, p0, Lnet/oneplus/h2launcher/customizations/IconCustomizationCard;->mGridLayoutChanged:Z
+
     return-void
 
     .line 248

@@ -231,4 +231,7 @@
     <string name="undo">@string/action_undo</string>
     <string name="pref_hide_icon_label">隱藏桌面圖示文字</string>
     <string name="content_hide_icon_label">隱藏桌面應用程式圖示與資料夾名稱</string>
+    <string name="desktop_layout_title">桌面版面</string>
+    <string name="desktop_layout_3x5">3×5</string>
+    <string name="desktop_layout_4x5">4×5</string>
 </resources>

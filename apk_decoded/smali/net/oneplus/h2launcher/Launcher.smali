@@ -18527,6 +18527,58 @@
 
     .line 3821
     :cond_3
+    invoke-static {p0}, Lnet/oneplus/h2launcher/Utilities;->getDesktopGridColumns(Landroid/content/Context;)I
+
+    move-result v0
+
+    invoke-static {}, Lnet/oneplus/h2launcher/LauncherAppState;->getInstance()Lnet/oneplus/h2launcher/LauncherAppState;
+
+    move-result-object v1
+
+    invoke-virtual {v1}, Lnet/oneplus/h2launcher/LauncherAppState;->getInvariantDeviceProfile()Lnet/oneplus/h2launcher/InvariantDeviceProfile;
+
+    move-result-object v2
+
+    if-eqz v2, :cond_grid_done
+
+    iget v3, v2, Lnet/oneplus/h2launcher/InvariantDeviceProfile;->numColumns:I
+
+    if-eq v3, v0, :cond_grid_done
+
+    new-instance v2, Lnet/oneplus/h2launcher/InvariantDeviceProfile;
+
+    invoke-virtual {p0}, Lnet/oneplus/h2launcher/Launcher;->getApplicationContext()Landroid/content/Context;
+
+    move-result-object v3
+
+    invoke-direct {v2, v3}, Lnet/oneplus/h2launcher/InvariantDeviceProfile;-><init>(Landroid/content/Context;)V
+
+    invoke-virtual {v1, v2}, Lnet/oneplus/h2launcher/LauncherAppState;->setInvariantDeviceProfile(Lnet/oneplus/h2launcher/InvariantDeviceProfile;)V
+
+    iget-object v2, p0, Lnet/oneplus/h2launcher/Launcher;->mModel:Lnet/oneplus/h2launcher/LauncherModel;
+
+    if-eqz v2, :cond_grid_recreate
+
+    const/4 v3, 0x1
+
+    invoke-virtual {v2, v3, v3}, Lnet/oneplus/h2launcher/LauncherModel;->resetLoadedState(ZZ)V
+
+    :cond_grid_recreate
+    invoke-virtual {p0}, Lnet/oneplus/h2launcher/Launcher;->isFinishing()Z
+
+    move-result v2
+
+    if-nez v2, :cond_grid_done
+
+    invoke-virtual {p0}, Lnet/oneplus/h2launcher/Launcher;->isDestroyed()Z
+
+    move-result v2
+
+    if-nez v2, :cond_grid_done
+
+    invoke-virtual {p0}, Lnet/oneplus/h2launcher/Launcher;->recreate()V
+
+    :cond_grid_done
     return-void
 .end method
 

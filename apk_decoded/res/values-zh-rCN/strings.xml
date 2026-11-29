@@ -238,4 +238,7 @@
     <string name="skip_button_label">跳过</string>
     <string name="pref_hide_icon_label">隐藏桌面图标文字</string>
     <string name="content_hide_icon_label">隐藏桌面应用图标和文件夹的名称</string>
+    <string name="desktop_layout_title">桌面布局</string>
+    <string name="desktop_layout_3x5">3×5</string>
+    <string name="desktop_layout_4x5">4×5</string>
 </resources>

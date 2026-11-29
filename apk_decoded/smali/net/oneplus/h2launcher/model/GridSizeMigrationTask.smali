@@ -3740,6 +3740,68 @@
 
     .line 389
     .local v1, "item":Lnet/oneplus/h2launcher/model/GridSizeMigrationTask$DbEntry;
+    iget v6, v1, Lnet/oneplus/h2launcher/model/GridSizeMigrationTask$DbEntry;->itemType:I
+
+    const/4 v7, 0x5
+
+    if-ne v6, v7, :cond_not_custom_widget
+
+    iget v6, v1, Lnet/oneplus/h2launcher/model/GridSizeMigrationTask$DbEntry;->spanX:I
+
+    iget v7, p0, Lnet/oneplus/h2launcher/model/GridSizeMigrationTask;->mTrgX:I
+
+    if-le v6, v7, :cond_cw_spanx_ok
+
+    iput v7, v1, Lnet/oneplus/h2launcher/model/GridSizeMigrationTask$DbEntry;->spanX:I
+
+    :cond_cw_spanx_ok
+    iget v6, v1, Lnet/oneplus/h2launcher/model/GridSizeMigrationTask$DbEntry;->spanY:I
+
+    iget v7, p0, Lnet/oneplus/h2launcher/model/GridSizeMigrationTask;->mTrgY:I
+
+    if-le v6, v7, :cond_cw_spany_ok
+
+    iput v7, v1, Lnet/oneplus/h2launcher/model/GridSizeMigrationTask$DbEntry;->spanY:I
+
+    :cond_cw_spany_ok
+    iget v6, v1, Lnet/oneplus/h2launcher/model/GridSizeMigrationTask$DbEntry;->cellX:I
+
+    if-ltz v6, :cond_cw_reset_x
+
+    iget v7, v1, Lnet/oneplus/h2launcher/model/GridSizeMigrationTask$DbEntry;->spanX:I
+
+    add-int/2addr v6, v7
+
+    iget v7, p0, Lnet/oneplus/h2launcher/model/GridSizeMigrationTask;->mTrgX:I
+
+    if-le v6, v7, :cond_cw_cellx_ok
+
+    :cond_cw_reset_x
+    const/4 v6, 0x0
+
+    iput v6, v1, Lnet/oneplus/h2launcher/model/GridSizeMigrationTask$DbEntry;->cellX:I
+
+    :cond_cw_cellx_ok
+    iget v6, v1, Lnet/oneplus/h2launcher/model/GridSizeMigrationTask$DbEntry;->cellY:I
+
+    if-ltz v6, :cond_cw_reset_y
+
+    iget v7, v1, Lnet/oneplus/h2launcher/model/GridSizeMigrationTask$DbEntry;->spanY:I
+
+    add-int/2addr v6, v7
+
+    iget v7, p0, Lnet/oneplus/h2launcher/model/GridSizeMigrationTask;->mTrgY:I
+
+    if-le v6, v7, :cond_8
+
+    :cond_cw_reset_y
+    const/4 v6, 0x0
+
+    iput v6, v1, Lnet/oneplus/h2launcher/model/GridSizeMigrationTask$DbEntry;->cellY:I
+
+    goto :cond_8
+
+    :cond_not_custom_widget
     iget v6, v1, Lnet/oneplus/h2launcher/model/GridSizeMigrationTask$DbEntry;->cellX:I
 
     if-gt v6, p1, :cond_1
