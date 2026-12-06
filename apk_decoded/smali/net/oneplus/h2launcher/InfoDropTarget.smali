@@ -68,8 +68,18 @@
     .end local p0    # "info":Ljava/lang/Object;
     iget-object v1, p0, Lnet/oneplus/h2launcher/ItemInfo;->user:Lnet/oneplus/h2launcher/compat/UserHandleCompat;
 
-    .line 60
+    .line 56
     .local v1, "user":Lnet/oneplus/h2launcher/compat/UserHandleCompat;
+    if-nez v1, :cond_5
+
+    .line 57
+    :cond_4
+    invoke-static {}, Lnet/oneplus/h2launcher/compat/UserHandleCompat;->myUserHandle()Lnet/oneplus/h2launcher/compat/UserHandleCompat;
+
+    move-result-object v1
+
+    .line 60
+    :cond_5
     :goto_1
     if-eqz v0, :cond_1
 
@@ -93,9 +103,7 @@
     .line 49
     check-cast v2, Lnet/oneplus/h2launcher/ShortcutInfo;
 
-    iget-object v2, v2, Lnet/oneplus/h2launcher/ShortcutInfo;->intent:Landroid/content/Intent;
-
-    invoke-virtual {v2}, Landroid/content/Intent;->getComponent()Landroid/content/ComponentName;
+    invoke-virtual {v2}, Lnet/oneplus/h2launcher/ShortcutInfo;->getTargetComponent()Landroid/content/ComponentName;
 
     move-result-object v0
 
@@ -115,40 +123,77 @@
     iget-object v0, v2, Lnet/oneplus/h2launcher/PendingAddItemInfo;->componentName:Landroid/content/ComponentName;
 
     goto :goto_0
-
-    .line 57
-    :cond_4
-    invoke-static {}, Lnet/oneplus/h2launcher/compat/UserHandleCompat;->myUserHandle()Lnet/oneplus/h2launcher/compat/UserHandleCompat;
-
-    move-result-object v1
-
-    .restart local v1    # "user":Lnet/oneplus/h2launcher/compat/UserHandleCompat;
-    goto :goto_1
 .end method
 
 .method public static supportsDrop(Landroid/content/Context;Ljava/lang/Object;)Z
-    .locals 1
+    .locals 2
     .param p0, "context"    # Landroid/content/Context;
     .param p1, "info"    # Ljava/lang/Object;
 
     .prologue
+    const/4 v0, 0x0
+
     .line 71
-    instance-of v0, p1, Lnet/oneplus/h2launcher/AppInfo;
+    instance-of v1, p1, Lnet/oneplus/h2launcher/AppInfo;
 
-    if-nez v0, :cond_0
+    if-eqz v1, :cond_1
 
-    instance-of v0, p1, Lnet/oneplus/h2launcher/PendingAddItemInfo;
+    .line 72
+    check-cast p1, Lnet/oneplus/h2launcher/AppInfo;
 
-    if-eqz v0, :cond_1
+    .end local p1    # "info":Ljava/lang/Object;
+    iget-object v1, p1, Lnet/oneplus/h2launcher/AppInfo;->componentName:Landroid/content/ComponentName;
 
-    :cond_0
+    if-eqz v1, :cond_0
+
     const/4 v0, 0x1
 
+    .line 82
+    :cond_0
     :goto_0
     return v0
 
+    .line 74
+    .restart local p1    # "info":Ljava/lang/Object;
     :cond_1
-    const/4 v0, 0x0
+    instance-of v1, p1, Lnet/oneplus/h2launcher/PendingAddItemInfo;
+
+    if-eqz v1, :cond_2
+
+    .line 75
+    check-cast p1, Lnet/oneplus/h2launcher/PendingAddItemInfo;
+
+    .end local p1    # "info":Ljava/lang/Object;
+    iget-object v1, p1, Lnet/oneplus/h2launcher/PendingAddItemInfo;->componentName:Landroid/content/ComponentName;
+
+    if-eqz v1, :cond_0
+
+    const/4 v0, 0x1
+
+    goto :goto_0
+
+    .line 77
+    .restart local p1    # "info":Ljava/lang/Object;
+    :cond_2
+    instance-of v1, p1, Lnet/oneplus/h2launcher/ShortcutInfo;
+
+    if-eqz v1, :cond_0
+
+    .line 78
+    check-cast p1, Lnet/oneplus/h2launcher/ShortcutInfo;
+
+    .end local p1    # "info":Ljava/lang/Object;
+    iget v1, p1, Lnet/oneplus/h2launcher/ShortcutInfo;->itemType:I
+
+    if-nez v1, :cond_0
+
+    invoke-virtual {p1}, Lnet/oneplus/h2launcher/ShortcutInfo;->getTargetComponent()Landroid/content/ComponentName;
+
+    move-result-object v1
+
+    if-eqz v1, :cond_0
+
+    const/4 v0, 0x1
 
     goto :goto_0
 .end method
@@ -171,6 +216,31 @@
     invoke-static {v0, v1}, Lnet/oneplus/h2launcher/InfoDropTarget;->startDetailsActivityForInfo(Ljava/lang/Object;Lnet/oneplus/h2launcher/Launcher;)V
 
     .line 78
+    return-void
+.end method
+
+.method public onDrop(Lnet/oneplus/h2launcher/DropTarget$DragObject;)V
+    .locals 2
+    .param p1, "d"    # Lnet/oneplus/h2launcher/DropTarget$DragObject;
+
+    .prologue
+    const/4 v1, 0x1
+
+    .line 82
+    const/4 v0, 0x0
+
+    iput-boolean v0, p1, Lnet/oneplus/h2launcher/DropTarget$DragObject;->remove:Z
+
+    .line 83
+    iput-boolean v1, p1, Lnet/oneplus/h2launcher/DropTarget$DragObject;->edit:Z
+
+    .line 84
+    iput-boolean v1, p1, Lnet/oneplus/h2launcher/DropTarget$DragObject;->cancelled:Z
+
+    .line 85
+    invoke-super {p0, p1}, Lnet/oneplus/h2launcher/ButtonDropTarget;->onDrop(Lnet/oneplus/h2launcher/DropTarget$DragObject;)V
+
+    .line 86
     return-void
 .end method
 

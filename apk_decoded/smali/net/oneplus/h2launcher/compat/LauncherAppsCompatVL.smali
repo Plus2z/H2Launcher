@@ -435,24 +435,80 @@
 .end method
 
 .method public showAppDetailsForProfile(Landroid/content/ComponentName;Lnet/oneplus/h2launcher/compat/UserHandleCompat;)V
-    .locals 3
+    .locals 5
     .param p1, "component"    # Landroid/content/ComponentName;
     .param p2, "user"    # Lnet/oneplus/h2launcher/compat/UserHandleCompat;
 
     .prologue
-    const/4 v2, 0x0
+    const/4 v4, 0x0
 
     .line 84
-    iget-object v0, p0, Lnet/oneplus/h2launcher/compat/LauncherAppsCompatVL;->mLauncherApps:Landroid/content/pm/LauncherApps;
+    if-eqz p2, :cond_0
 
     invoke-virtual {p2}, Lnet/oneplus/h2launcher/compat/UserHandleCompat;->getUser()Landroid/os/UserHandle;
 
     move-result-object v1
 
-    invoke-virtual {v0, p1, v1, v2, v2}, Landroid/content/pm/LauncherApps;->startAppDetailsActivity(Landroid/content/ComponentName;Landroid/os/UserHandle;Landroid/graphics/Rect;Landroid/os/Bundle;)V
-
     .line 85
+    .local v1, "userHandle":Landroid/os/UserHandle;
+    :goto_0
+    :try_start_0
+    iget-object v2, p0, Lnet/oneplus/h2launcher/compat/LauncherAppsCompatVL;->mLauncherApps:Landroid/content/pm/LauncherApps;
+
+    const/4 v3, 0x0
+
+    invoke-virtual {v2, p1, v1, v3, v3}, Landroid/content/pm/LauncherApps;->startAppDetailsActivity(Landroid/content/ComponentName;Landroid/os/UserHandle;Landroid/graphics/Rect;Landroid/os/Bundle;)V
+    :try_end_0
+    .catch Ljava/lang/RuntimeException; {:try_start_0 .. :try_end_0} :catch_0
+
+    .line 93
+    :goto_1
     return-void
+
+    .line 84
+    .end local v1    # "userHandle":Landroid/os/UserHandle;
+    :cond_0
+    invoke-static {}, Landroid/os/Process;->myUserHandle()Landroid/os/UserHandle;
+
+    move-result-object v1
+
+    goto :goto_0
+
+    .line 86
+    .restart local v1    # "userHandle":Landroid/os/UserHandle;
+    :catch_0
+    move-exception v0
+
+    .line 87
+    .local v0, "e":Ljava/lang/RuntimeException;
+    invoke-virtual {p1}, Landroid/content/ComponentName;->getPackageName()Ljava/lang/String;
+
+    move-result-object v2
+
+    const-string v3, "package"
+
+    invoke-static {v3, v2, v4}, Landroid/net/Uri;->fromParts(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Landroid/net/Uri;
+
+    move-result-object v2
+
+    new-instance v3, Landroid/content/Intent;
+
+    const-string v4, "android.settings.APPLICATION_DETAILS_SETTINGS"
+
+    invoke-direct {v3, v4, v2}, Landroid/content/Intent;-><init>(Ljava/lang/String;Landroid/net/Uri;)V
+
+    .line 89
+    .local v3, "intent":Landroid/content/Intent;
+    const v2, 0x10808000
+
+    invoke-virtual {v3, v2}, Landroid/content/Intent;->setFlags(I)Landroid/content/Intent;
+
+    .line 90
+    iget-object v2, p0, Lnet/oneplus/h2launcher/compat/LauncherAppsCompatVL;->mContext:Landroid/content/Context;
+
+    invoke-virtual {v2, v3}, Landroid/content/Context;->startActivity(Landroid/content/Intent;)V
+
+    goto :goto_1
 .end method
 
 .method public startActivityForProfile(Landroid/content/ComponentName;Lnet/oneplus/h2launcher/compat/UserHandleCompat;Landroid/graphics/Rect;Landroid/os/Bundle;)V

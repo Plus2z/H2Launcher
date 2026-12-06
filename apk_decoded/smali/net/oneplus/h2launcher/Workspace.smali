@@ -16669,6 +16669,8 @@
     :cond_4
     iget-object v1, p0, Lnet/oneplus/h2launcher/Workspace;->mDragInfo:Lnet/oneplus/h2launcher/CellLayout$CellInfo;
 
+    if-eqz v1, :cond_5
+
     iget-object v1, v1, Lnet/oneplus/h2launcher/CellLayout$CellInfo;->cell:Landroid/view/View;
 
     if-eqz v1, :cond_5
@@ -21073,7 +21075,7 @@
 
     .prologue
     .line 4257
-    const/4 v0, 0x0
+    const/4 v0, 0x1
 
     return v0
 .end method

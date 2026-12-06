@@ -281,54 +281,6 @@
 
     iput-object v3, p0, Lnet/oneplus/h2launcher/internalwidget/clock/ClockViewGroup;->mGestureDetector:Landroid/view/GestureDetector;
 
-    .line 117
-    new-instance v3, Landroid/content/Intent;
-
-    invoke-direct {v3}, Landroid/content/Intent;-><init>()V
-
-    iput-object v3, p0, Lnet/oneplus/h2launcher/internalwidget/clock/ClockViewGroup;->mIntentClock:Landroid/content/Intent;
-
-    .line 118
-    new-instance v0, Landroid/content/ComponentName;
-
-    const-string v3, "com.oneplus.deskclock"
-
-    const-string v4, "com.oneplus.deskclock.DeskClock"
-
-    invoke-direct {v0, v3, v4}, Landroid/content/ComponentName;-><init>(Ljava/lang/String;Ljava/lang/String;)V
-
-    .line 119
-    .local v0, "cn":Landroid/content/ComponentName;
-    iget-object v3, p0, Lnet/oneplus/h2launcher/internalwidget/clock/ClockViewGroup;->mIntentClock:Landroid/content/Intent;
-
-    invoke-virtual {v3, v0}, Landroid/content/Intent;->setComponent(Landroid/content/ComponentName;)Landroid/content/Intent;
-
-    .line 120
-    iget-object v3, p0, Lnet/oneplus/h2launcher/internalwidget/clock/ClockViewGroup;->mIntentClock:Landroid/content/Intent;
-
-    const/high16 v4, 0x10200000
-
-    invoke-virtual {v3, v4}, Landroid/content/Intent;->setFlags(I)Landroid/content/Intent;
-
-    .line 121
-    iget-object v3, p0, Lnet/oneplus/h2launcher/internalwidget/clock/ClockViewGroup;->mIntentClock:Landroid/content/Intent;
-
-    const-string v4, "android.intent.action.MAIN"
-
-    invoke-virtual {v3, v4}, Landroid/content/Intent;->setAction(Ljava/lang/String;)Landroid/content/Intent;
-
-    .line 122
-    iget-object v3, p0, Lnet/oneplus/h2launcher/internalwidget/clock/ClockViewGroup;->mIntentClock:Landroid/content/Intent;
-
-    const-string v4, "android.intent.category.LAUNCHER"
-
-    invoke-virtual {v3, v4}, Landroid/content/Intent;->addCategory(Ljava/lang/String;)Landroid/content/Intent;
-
-    .line 123
-    iget-object v3, p0, Lnet/oneplus/h2launcher/internalwidget/clock/ClockViewGroup;->mIntentClock:Landroid/content/Intent;
-
-    invoke-virtual {v3, v6}, Landroid/content/Intent;->setPackage(Ljava/lang/String;)Landroid/content/Intent;
-
     .line 124
     return-void
 .end method
@@ -591,6 +543,430 @@
     invoke-static {v1, v2}, Lnet/oneplus/h2launcher/util/Logger;->d(Ljava/lang/String;Ljava/lang/String;)V
 
     goto :goto_0
+.end method
+
+.method private findClockLaunchIntentByAction(Landroid/content/pm/PackageManager;Ljava/lang/String;)Landroid/content/Intent;
+    .locals 7
+    .param p1, "pm"    # Landroid/content/pm/PackageManager;
+    .param p2, "action"    # Ljava/lang/String;
+
+    .prologue
+    const/high16 v6, 0x10000
+
+    .line 336
+    new-instance v0, Landroid/content/Intent;
+
+    invoke-direct {v0, p2}, Landroid/content/Intent;-><init>(Ljava/lang/String;)V
+
+    .line 337
+    .local v0, "probe":Landroid/content/Intent;
+    invoke-virtual {p1, v0, v6}, Landroid/content/pm/PackageManager;->resolveActivity(Landroid/content/Intent;I)Landroid/content/pm/ResolveInfo;
+
+    move-result-object v1
+
+    .line 338
+    .local v1, "resolved":Landroid/content/pm/ResolveInfo;
+    if-eqz v1, :cond_0
+
+    iget-object v2, v1, Landroid/content/pm/ResolveInfo;->activityInfo:Landroid/content/pm/ActivityInfo;
+
+    if-eqz v2, :cond_0
+
+    .line 339
+    iget-object v2, v1, Landroid/content/pm/ResolveInfo;->activityInfo:Landroid/content/pm/ActivityInfo;
+
+    iget-object v2, v2, Landroid/content/pm/ActivityInfo;->packageName:Ljava/lang/String;
+
+    .line 340
+    .local v2, "pkg":Ljava/lang/String;
+    if-eqz v2, :cond_0
+
+    const-string v5, "android"
+
+    invoke-virtual {v5, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v5
+
+    if-nez v5, :cond_0
+
+    .line 341
+    invoke-virtual {p1, v2}, Landroid/content/pm/PackageManager;->getLaunchIntentForPackage(Ljava/lang/String;)Landroid/content/Intent;
+
+    move-result-object v5
+
+    .line 342
+    .local v5, "launch":Landroid/content/Intent;
+    if-eqz v5, :cond_0
+
+    .line 343
+    const/high16 v6, 0x10200000
+
+    invoke-virtual {v5, v6}, Landroid/content/Intent;->addFlags(I)Landroid/content/Intent;
+
+    .line 369
+    .end local v1    # "resolved":Landroid/content/pm/ResolveInfo;
+    .end local v2    # "pkg":Ljava/lang/String;
+    .end local v5    # "launch":Landroid/content/Intent;
+    :goto_0
+    return-object v5
+
+    .line 348
+    .restart local v1    # "resolved":Landroid/content/pm/ResolveInfo;
+    :cond_0
+    invoke-virtual {p1, v0, v6}, Landroid/content/pm/PackageManager;->queryIntentActivities(Landroid/content/Intent;I)Ljava/util/List;
+
+    move-result-object v1
+
+    .line 349
+    .local v1, "list":Ljava/util/List;, "Ljava/util/List<Landroid/content/pm/ResolveInfo;>;"
+    const/4 v3, 0x0
+
+    .line 350
+    .local v3, "firstAny":Landroid/content/Intent;
+    if-eqz v1, :cond_3
+
+    .line 351
+    invoke-interface {v1}, Ljava/util/List;->iterator()Ljava/util/Iterator;
+
+    move-result-object v4
+
+    .line 352
+    .local v4, "it":Ljava/util/Iterator;, "Ljava/util/Iterator<Landroid/content/pm/ResolveInfo;>;"
+    :cond_1
+    :goto_1
+    invoke-interface {v4}, Ljava/util/Iterator;->hasNext()Z
+
+    move-result v5
+
+    if-eqz v5, :cond_3
+
+    .line 353
+    invoke-interface {v4}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+
+    move-result-object v5
+
+    check-cast v5, Landroid/content/pm/ResolveInfo;
+
+    .line 354
+    .local v5, "ri":Landroid/content/pm/ResolveInfo;
+    if-eqz v5, :cond_1
+
+    iget-object v6, v5, Landroid/content/pm/ResolveInfo;->activityInfo:Landroid/content/pm/ActivityInfo;
+
+    if-eqz v6, :cond_1
+
+    .line 357
+    iget-object v6, v5, Landroid/content/pm/ResolveInfo;->activityInfo:Landroid/content/pm/ActivityInfo;
+
+    iget-object v2, v6, Landroid/content/pm/ActivityInfo;->packageName:Ljava/lang/String;
+
+    .line 358
+    .restart local v2    # "pkg":Ljava/lang/String;
+    if-eqz v2, :cond_1
+
+    const-string v6, "android"
+
+    invoke-virtual {v6, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v6
+
+    if-nez v6, :cond_1
+
+    .line 361
+    invoke-virtual {p1, v2}, Landroid/content/pm/PackageManager;->getLaunchIntentForPackage(Ljava/lang/String;)Landroid/content/Intent;
+
+    move-result-object v6
+
+    .line 362
+    .local v6, "launch":Landroid/content/Intent;
+    if-eqz v6, :cond_1
+
+    .line 365
+    iget-object v5, v5, Landroid/content/pm/ResolveInfo;->activityInfo:Landroid/content/pm/ActivityInfo;
+
+    .end local v5    # "ri":Landroid/content/pm/ResolveInfo;
+    iget-object v5, v5, Landroid/content/pm/ActivityInfo;->applicationInfo:Landroid/content/pm/ApplicationInfo;
+
+    if-eqz v5, :cond_2
+
+    iget v5, v5, Landroid/content/pm/ApplicationInfo;->flags:I
+
+    and-int/lit8 v5, v5, 0x1
+
+    if-eqz v5, :cond_2
+
+    .line 366
+    const/high16 v5, 0x10200000
+
+    invoke-virtual {v6, v5}, Landroid/content/Intent;->addFlags(I)Landroid/content/Intent;
+
+    move-object v5, v6
+
+    .line 367
+    goto :goto_0
+
+    .line 369
+    :cond_2
+    if-nez v3, :cond_1
+
+    .line 370
+    move-object v3, v6
+
+    goto :goto_1
+
+    .line 374
+    .end local v2    # "pkg":Ljava/lang/String;
+    .end local v4    # "it":Ljava/util/Iterator;, "Ljava/util/Iterator<Landroid/content/pm/ResolveInfo;>;"
+    .end local v6    # "launch":Landroid/content/Intent;
+    :cond_3
+    if-eqz v3, :cond_4
+
+    .line 375
+    const/high16 v5, 0x10200000
+
+    invoke-virtual {v3, v5}, Landroid/content/Intent;->addFlags(I)Landroid/content/Intent;
+
+    move-object v5, v3
+
+    .line 376
+    goto :goto_0
+
+    .line 378
+    :cond_4
+    const/4 v5, 0x0
+
+    goto :goto_0
+.end method
+
+.method private resolveClockIntent()Landroid/content/Intent;
+    .locals 5
+
+    .prologue
+    .line 382
+    iget-object v4, p0, Lnet/oneplus/h2launcher/internalwidget/clock/ClockViewGroup;->mContext:Landroid/content/Context;
+
+    invoke-virtual {v4}, Landroid/content/Context;->getPackageManager()Landroid/content/pm/PackageManager;
+
+    move-result-object v0
+
+    .line 383
+    .local v0, "pm":Landroid/content/pm/PackageManager;
+    if-eqz v0, :cond_4
+
+    .line 384
+    const/4 v4, 0x3
+
+    new-array v1, v4, [Ljava/lang/String;
+
+    const/4 v4, 0x0
+
+    const-string v2, "android.intent.action.SHOW_ALARMS"
+
+    aput-object v2, v1, v4
+
+    const/4 v4, 0x1
+
+    const-string v2, "android.intent.action.SET_ALARM"
+
+    aput-object v2, v1, v4
+
+    const/4 v4, 0x2
+
+    const-string v2, "android.intent.action.SHOW_TIMERS"
+
+    aput-object v2, v1, v4
+
+    .line 389
+    .local v1, "actions":[Ljava/lang/String;
+    array-length v2, v1
+
+    .line 390
+    .local v2, "len":I
+    const/4 v3, 0x0
+
+    .line 391
+    .local v3, "i":I
+    :goto_0
+    if-ge v3, v2, :cond_1
+
+    .line 392
+    aget-object v4, v1, v3
+
+    invoke-direct {p0, v0, v4}, Lnet/oneplus/h2launcher/internalwidget/clock/ClockViewGroup;->findClockLaunchIntentByAction(Landroid/content/pm/PackageManager;Ljava/lang/String;)Landroid/content/Intent;
+
+    move-result-object v4
+
+    .line 393
+    .local v4, "launch":Landroid/content/Intent;
+    if-eqz v4, :cond_0
+
+    .line 416
+    .end local v1    # "actions":[Ljava/lang/String;
+    .end local v2    # "len":I
+    .end local v3    # "i":I
+    .end local v4    # "launch":Landroid/content/Intent;
+    :goto_1
+    return-object v4
+
+    .line 391
+    .restart local v1    # "actions":[Ljava/lang/String;
+    .restart local v2    # "len":I
+    .restart local v3    # "i":I
+    .restart local v4    # "launch":Landroid/content/Intent;
+    :cond_0
+    add-int/lit8 v3, v3, 0x1
+
+    goto :goto_0
+
+    .line 398
+    .end local v4    # "launch":Landroid/content/Intent;
+    :cond_1
+    const/16 v4, 0xe
+
+    new-array v1, v4, [Ljava/lang/String;
+
+    .end local v1    # "actions":[Ljava/lang/String;
+    const/4 v4, 0x0
+
+    const-string v2, "com.google.android.deskclock"
+
+    aput-object v2, v1, v4
+
+    const/4 v4, 0x1
+
+    const-string v2, "com.android.deskclock"
+
+    aput-object v2, v1, v4
+
+    const/4 v4, 0x2
+
+    const-string v2, "com.coloros.alarmclock"
+
+    aput-object v2, v1, v4
+
+    const/4 v4, 0x3
+
+    const-string v2, "com.oneplus.deskclock"
+
+    aput-object v2, v1, v4
+
+    const/4 v4, 0x4
+
+    const-string v2, "com.android.BBKClock"
+
+    aput-object v2, v1, v4
+
+    const/4 v4, 0x5
+
+    const-string v2, "com.sec.android.app.clockpackage"
+
+    aput-object v2, v1, v4
+
+    const/4 v4, 0x6
+
+    const-string v2, "com.huawei.deskclock"
+
+    aput-object v2, v1, v4
+
+    const/4 v4, 0x7
+
+    const-string v2, "com.hihonor.deskclock"
+
+    aput-object v2, v1, v4
+
+    const/16 v4, 0x8
+
+    const-string v2, "com.android.alarmclock"
+
+    aput-object v2, v1, v4
+
+    const/16 v4, 0x9
+
+    const-string v2, "com.asus.deskclock"
+
+    aput-object v2, v1, v4
+
+    const/16 v4, 0xa
+
+    const-string v2, "com.sonyericsson.organizer"
+
+    aput-object v2, v1, v4
+
+    const/16 v4, 0xb
+
+    const-string v2, "cn.nubia.deskclock.preset"
+
+    aput-object v2, v1, v4
+
+    const/16 v4, 0xc
+
+    const-string v2, "com.zte.alarmclock"
+
+    aput-object v2, v1, v4
+
+    const/16 v4, 0xd
+
+    const-string v2, "com.lenovo.deskclock"
+
+    aput-object v2, v1, v4
+
+    .line 403
+    .local v1, "pkgs":[Ljava/lang/String;
+    array-length v2, v1
+
+    .line 404
+    const/4 v3, 0x0
+
+    .line 405
+    :goto_2
+    if-ge v3, v2, :cond_4
+
+    .line 406
+    aget-object v4, v1, v3
+
+    invoke-virtual {v0, v4}, Landroid/content/pm/PackageManager;->getLaunchIntentForPackage(Ljava/lang/String;)Landroid/content/Intent;
+
+    move-result-object v4
+
+    .line 407
+    .restart local v4    # "launch":Landroid/content/Intent;
+    if-eqz v4, :cond_2
+
+    .line 408
+    const/high16 v2, 0x10200000
+
+    invoke-virtual {v4, v2}, Landroid/content/Intent;->addFlags(I)Landroid/content/Intent;
+
+    goto :goto_1
+
+    .line 405
+    :cond_2
+    add-int/lit8 v3, v3, 0x1
+
+    goto :goto_2
+
+    .line 414
+    .end local v1    # "pkgs":[Ljava/lang/String;
+    .end local v2    # "len":I
+    .end local v3    # "i":I
+    .end local v4    # "launch":Landroid/content/Intent;
+    :cond_4
+    new-instance v1, Landroid/content/Intent;
+
+    const-string v2, "android.intent.action.SHOW_ALARMS"
+
+    invoke-direct {v1, v2}, Landroid/content/Intent;-><init>(Ljava/lang/String;)V
+
+    .line 415
+    .local v1, "fallback":Landroid/content/Intent;
+    const/high16 v2, 0x10000000
+
+    invoke-virtual {v1, v2}, Landroid/content/Intent;->addFlags(I)Landroid/content/Intent;
+
+    move-object v4, v1
+
+    .line 416
+    goto :goto_1
 .end method
 
 .method private updateContentDescription(Ljava/util/Calendar;)V
@@ -1103,15 +1479,19 @@
 
     .prologue
     .line 314
-    iget-object v0, p0, Lnet/oneplus/h2launcher/internalwidget/clock/ClockViewGroup;->mLauncher:Lnet/oneplus/h2launcher/Launcher;
+    invoke-direct {p0}, Lnet/oneplus/h2launcher/internalwidget/clock/ClockViewGroup;->resolveClockIntent()Landroid/content/Intent;
 
-    iget-object v1, p0, Lnet/oneplus/h2launcher/internalwidget/clock/ClockViewGroup;->mIntentClock:Landroid/content/Intent;
+    move-result-object v1
+
+    .line 315
+    .local v1, "intent":Landroid/content/Intent;
+    iget-object v0, p0, Lnet/oneplus/h2launcher/internalwidget/clock/ClockViewGroup;->mLauncher:Lnet/oneplus/h2launcher/Launcher;
 
     const/4 v2, 0x0
 
     invoke-virtual {v0, p0, v1, v2}, Lnet/oneplus/h2launcher/Launcher;->startActivitySafely(Landroid/view/View;Landroid/content/Intent;Ljava/lang/Object;)Z
 
-    .line 315
+    .line 316
     return-void
 .end method
 

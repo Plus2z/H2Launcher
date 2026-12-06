@@ -111,7 +111,7 @@
     <string name="icon_selector_error_loading">無法載入圖示套件</string>
     <string name="icon_selector_matches">推薦圖示</string>
     <string name="icon_size_title">圖示尺寸</string>
-    <string name="info_target_label">應用程式資訊</string>
+    <string name="info_target_label">資訊</string>
     <string name="invalid_url">無效的URL</string>
     <string name="item_added_to_workspace">已將項目新增到主畫面</string>
     <string name="item_moved">已移動項目</string>

@@ -112,7 +112,7 @@
     <string name="icon_selector_error_loading">无法加载图标包资源</string>
     <string name="icon_selector_matches">推荐图标</string>
     <string name="icon_size_title">图标尺寸</string>
-    <string name="info_target_label">应用信息</string>
+    <string name="info_target_label">信息</string>
     <string name="invalid_url">链接错误</string>
     <string name="item_added_to_workspace">已将项目添加到主屏幕</string>
     <string name="item_moved">已移动项目</string>

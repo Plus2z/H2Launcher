@@ -112,7 +112,7 @@
     <string name="icon_selector_error_loading">Could not load icon pack resources</string>
     <string name="icon_selector_matches">Similar matches</string>
     <string name="icon_size_title">Icon size</string>
-    <string name="info_target_label">App info</string>
+    <string name="info_target_label">Info</string>
     <string name="invalid_url">URL is not valid</string>
     <string name="item_added_to_workspace">Item added to home screen</string>
     <string name="item_moved">Item moved</string>
