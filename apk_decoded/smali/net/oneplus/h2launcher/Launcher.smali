@@ -18531,6 +18531,10 @@
 
     move-result v0
 
+    invoke-static {p0}, Lnet/oneplus/h2launcher/Utilities;->getDesktopGridRows(Landroid/content/Context;)I
+
+    move-result v3
+
     invoke-static {}, Lnet/oneplus/h2launcher/LauncherAppState;->getInstance()Lnet/oneplus/h2launcher/LauncherAppState;
 
     move-result-object v1
@@ -18541,9 +18545,24 @@
 
     if-eqz v2, :cond_grid_done
 
-    iget v3, v2, Lnet/oneplus/h2launcher/InvariantDeviceProfile;->numColumns:I
+    iget v2, v2, Lnet/oneplus/h2launcher/InvariantDeviceProfile;->numColumns:I
 
-    if-eq v3, v0, :cond_grid_done
+    if-ne v2, v0, :cond_grid_changed
+
+    invoke-virtual {v1}, Lnet/oneplus/h2launcher/LauncherAppState;->getInvariantDeviceProfile()Lnet/oneplus/h2launcher/InvariantDeviceProfile;
+
+    move-result-object v2
+
+    iget v2, v2, Lnet/oneplus/h2launcher/InvariantDeviceProfile;->numRows:I
+
+    if-eq v2, v3, :cond_grid_done
+
+    :cond_grid_changed
+    const/4 v2, 0x0
+
+    sput-object v2, Lnet/oneplus/h2launcher/Workspace;->mPortraitCellLayoutMetrics:Landroid/graphics/Rect;
+
+    sput-object v2, Lnet/oneplus/h2launcher/Workspace;->mLandscapeCellLayoutMetrics:Landroid/graphics/Rect;
 
     new-instance v2, Lnet/oneplus/h2launcher/InvariantDeviceProfile;
 

@@ -595,6 +595,18 @@
     return v0
 .end method
 
+.method public getPortraitBlurMask()Z
+    .locals 1
+
+    iget-object v0, p0, Lnet/oneplus/h2launcher/customizations/WallpaperPreview;->mModel:Lnet/oneplus/h2launcher/customizations/WallpaperPreview$Model;
+
+    invoke-virtual {v0}, Lnet/oneplus/h2launcher/customizations/WallpaperPreview$Model;->getPortraitBlurMask()Z
+
+    move-result v0
+
+    return v0
+.end method
+
 .method public getPreviewCover(I)Landroid/graphics/Bitmap;
     .locals 1
     .param p1, "screen"    # I
@@ -1005,6 +1017,17 @@
     invoke-virtual {v0, p1}, Lnet/oneplus/h2launcher/customizations/WallpaperPreview$Model;->setMaskColor(I)V
 
     .line 202
+    return-void
+.end method
+
+.method public setPortraitBlurMask(Z)V
+    .locals 1
+    .param p1, "enabled"    # Z
+
+    iget-object v0, p0, Lnet/oneplus/h2launcher/customizations/WallpaperPreview;->mModel:Lnet/oneplus/h2launcher/customizations/WallpaperPreview$Model;
+
+    invoke-virtual {v0, p1}, Lnet/oneplus/h2launcher/customizations/WallpaperPreview$Model;->setPortraitBlurMask(Z)V
+
     return-void
 .end method
 

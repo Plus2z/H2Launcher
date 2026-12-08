@@ -316,6 +316,14 @@
 
     if-nez v10, :cond_1
 
+    iget-object v10, p0, Lnet/oneplus/h2launcher/customizations/WallpaperPreviewItem;->mWallpaperPreview:Lnet/oneplus/h2launcher/customizations/WallpaperPreview;
+
+    invoke-virtual {v10}, Lnet/oneplus/h2launcher/customizations/WallpaperPreview;->getPortraitBlurMask()Z
+
+    move-result v10
+
+    if-nez v10, :cond_1
+
     .line 147
     sget-object v9, Lnet/oneplus/h2launcher/customizations/WallpaperPreviewItem;->TAG:Ljava/lang/String;
 
@@ -435,6 +443,21 @@
     .line 167
     .end local v5    # "masked":Landroid/graphics/Bitmap;
     :cond_3
+    iget-object v10, p0, Lnet/oneplus/h2launcher/customizations/WallpaperPreviewItem;->mWallpaperPreview:Lnet/oneplus/h2launcher/customizations/WallpaperPreview;
+
+    invoke-virtual {v10}, Lnet/oneplus/h2launcher/customizations/WallpaperPreview;->getPortraitBlurMask()Z
+
+    move-result v10
+
+    if-eqz v10, :cond_3_color
+
+    invoke-static {v2, v0, v4}, Lnet/oneplus/h2launcher/util/WallpaperComposer;->paintPortraitBlurMask(Landroid/content/Context;Landroid/graphics/Bitmap;I)Landroid/graphics/Bitmap;
+
+    move-result-object v5
+
+    goto :goto_1
+
+    :cond_3_color
     invoke-static {v2, v0, v4, v6}, Lnet/oneplus/h2launcher/util/WallpaperUtils;->paintWallpaperColorMask(Landroid/content/Context;Landroid/graphics/Bitmap;II)Landroid/graphics/Bitmap;
 
     move-result-object v5

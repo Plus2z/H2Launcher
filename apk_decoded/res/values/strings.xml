@@ -319,4 +319,6 @@
     <string name="desktop_layout_title">Desktop layout</string>
     <string name="desktop_layout_3x5">3×5</string>
     <string name="desktop_layout_4x5">4×5</string>
+    <string name="desktop_layout_4x7">4×7</string>
+    <string name="portrait_blur_mask">Portrait frosted gradient</string>
 </resources>

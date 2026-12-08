@@ -231,6 +231,8 @@
 
 .field public static final desktop_layout_4x5:I = 0x7f0b0142
 
+.field public static final desktop_layout_4x7:I = 0x7f0b0143
+
 .field public static final desktop_layout_title:I = 0x7f0b0140
 
 .field public static final edit_dialog_app_label:I = 0x7f0b004d
@@ -462,6 +464,8 @@
 .field public static final pick_shot_on_oneplus:I = 0x7f0b0126
 
 .field public static final place_automatically:I = 0x7f0b0098
+
+.field public static final portrait_blur_mask:I = 0x7f0b0144
 
 .field public static final pref_double_tap_to_lock:I = 0x7f0b00e6
 

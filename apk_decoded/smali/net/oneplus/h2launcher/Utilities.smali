@@ -7476,3 +7476,47 @@
     :cond_3
     return v3
 .end method
+
+.method public static getDesktopGridRows(Landroid/content/Context;)I
+    .locals 5
+    .param p0, "context"    # Landroid/content/Context;
+
+    .prologue
+    const/4 v4, 0x5
+
+    const/4 v3, 0x7
+
+    if-nez p0, :cond_0
+
+    return v4
+
+    :cond_0
+    const-string v1, "icon_pack_shared_preferences"
+
+    const/4 v2, 0x0
+
+    invoke-virtual {p0, v1, v2}, Landroid/content/Context;->getSharedPreferences(Ljava/lang/String;I)Landroid/content/SharedPreferences;
+
+    move-result-object v0
+
+    const-string v1, "desktop_grid_rows"
+
+    invoke-interface {v0, v1, v2}, Landroid/content/SharedPreferences;->getInt(Ljava/lang/String;I)I
+
+    move-result v1
+
+    if-ne v1, v3, :cond_1
+
+    invoke-static {p0}, Lnet/oneplus/h2launcher/Utilities;->getDesktopGridColumns(Landroid/content/Context;)I
+
+    move-result v2
+
+    const/4 v1, 0x4
+
+    if-ne v2, v1, :cond_1
+
+    return v3
+
+    :cond_1
+    return v4
+.end method

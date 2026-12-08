@@ -12,6 +12,8 @@
 
 .field private static final KEY_ORIENTATION:Ljava/lang/String; = "orientation"
 
+.field private static final KEY_PORTRAIT_BLUR_MASK:Ljava/lang/String; = "portrait_blur_mask"
+
 .field private static final KEY_SCROLL_MODE:Ljava/lang/String; = "scroll_mode"
 
 .field private static final SCROLL_MODE_CUSTOMIZED:I = 0x1
@@ -29,6 +31,8 @@
 .field public notify:Z
 
 .field public orientation:I
+
+.field public portraitBlurMask:Z
 
 .field public scrollMode:I
 
@@ -68,6 +72,8 @@
     iput-boolean v1, p0, Lnet/oneplus/h2launcher/customizations/wallpaper/BlurWallpaperSettings;->blurEnabled:Z
 
     .line 41
+    iput-boolean v1, p0, Lnet/oneplus/h2launcher/customizations/wallpaper/BlurWallpaperSettings;->portraitBlurMask:Z
+
     iput v1, p0, Lnet/oneplus/h2launcher/customizations/wallpaper/BlurWallpaperSettings;->maskColor:I
 
     .line 42
@@ -184,6 +190,16 @@
     move-result v3
 
     iput v3, v1, Lnet/oneplus/h2launcher/customizations/wallpaper/BlurWallpaperSettings;->scrollMode:I
+
+    const-string v3, "portrait_blur_mask"
+
+    iget-boolean v4, v1, Lnet/oneplus/h2launcher/customizations/wallpaper/BlurWallpaperSettings;->portraitBlurMask:Z
+
+    invoke-virtual {v2, v3, v4}, Lorg/json/JSONObject;->optBoolean(Ljava/lang/String;Z)Z
+
+    move-result v3
+
+    iput-boolean v3, v1, Lnet/oneplus/h2launcher/customizations/wallpaper/BlurWallpaperSettings;->portraitBlurMask:Z
     :try_end_0
     .catch Lorg/json/JSONException; {:try_start_0 .. :try_end_0} :catch_0
 
@@ -266,6 +282,12 @@
     iget v3, p0, Lnet/oneplus/h2launcher/customizations/wallpaper/BlurWallpaperSettings;->scrollMode:I
 
     invoke-virtual {v1, v2, v3}, Lorg/json/JSONObject;->put(Ljava/lang/String;I)Lorg/json/JSONObject;
+
+    const-string v2, "portrait_blur_mask"
+
+    iget-boolean v3, p0, Lnet/oneplus/h2launcher/customizations/wallpaper/BlurWallpaperSettings;->portraitBlurMask:Z
+
+    invoke-virtual {v1, v2, v3}, Lorg/json/JSONObject;->put(Ljava/lang/String;Z)Lorg/json/JSONObject;
     :try_end_0
     .catch Lorg/json/JSONException; {:try_start_0 .. :try_end_0} :catch_0
 
@@ -313,6 +335,12 @@
     iget v0, p0, Lnet/oneplus/h2launcher/customizations/wallpaper/BlurWallpaperSettings;->maskColor:I
 
     iget v1, p1, Lnet/oneplus/h2launcher/customizations/wallpaper/BlurWallpaperSettings;->maskColor:I
+
+    if-ne v0, v1, :cond_0
+
+    iget-boolean v0, p0, Lnet/oneplus/h2launcher/customizations/wallpaper/BlurWallpaperSettings;->portraitBlurMask:Z
+
+    iget-boolean v1, p1, Lnet/oneplus/h2launcher/customizations/wallpaper/BlurWallpaperSettings;->portraitBlurMask:Z
 
     if-ne v0, v1, :cond_0
 

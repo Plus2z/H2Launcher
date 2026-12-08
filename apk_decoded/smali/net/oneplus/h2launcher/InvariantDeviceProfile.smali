@@ -283,7 +283,7 @@
 
     iget v4, v0, Lnet/oneplus/h2launcher/InvariantDeviceProfile;->numColumns:I
 
-    if-eq v3, v4, :cond_skip_grid_override
+    if-eq v3, v4, :cond_skip_cols_override
 
     iput v3, v0, Lnet/oneplus/h2launcher/InvariantDeviceProfile;->numColumns:I
 
@@ -295,15 +295,30 @@
 
     iput v4, v0, Lnet/oneplus/h2launcher/InvariantDeviceProfile;->defaultLayoutId:I
 
-    goto :goto_grid_override_done
+    goto :goto_cols_override_done
 
     :cond_grid_3x5
     const v4, 0x7f08000a
 
     iput v4, v0, Lnet/oneplus/h2launcher/InvariantDeviceProfile;->defaultLayoutId:I
 
+    :cond_skip_cols_override
+    :goto_cols_override_done
+    move-object/from16 v3, p1
+
+    invoke-static {v3}, Lnet/oneplus/h2launcher/Utilities;->getDesktopGridRows(Landroid/content/Context;)I
+
+    move-result v3
+
+    move-object/from16 v0, p0
+
+    iget v4, v0, Lnet/oneplus/h2launcher/InvariantDeviceProfile;->numRows:I
+
+    if-eq v3, v4, :cond_skip_grid_override
+
+    iput v3, v0, Lnet/oneplus/h2launcher/InvariantDeviceProfile;->numRows:I
+
     :cond_skip_grid_override
-    :goto_grid_override_done
     .line 146
     move-object/from16 v0, v18
 

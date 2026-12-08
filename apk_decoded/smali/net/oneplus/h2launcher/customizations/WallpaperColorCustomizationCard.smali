@@ -42,6 +42,12 @@
 
 .field private mOnColorCircleClickListener:Landroid/view/View$OnClickListener;
 
+.field private mPortraitBlurMaskBox:Landroid/view/ViewGroup;
+
+.field private mPortraitBlurMaskSwitch:Landroid/widget/Switch;
+
+.field private mSuppressPortraitBlurCallback:Z
+
 .field private mPreviewItemChangeListener:Lnet/oneplus/h2launcher/customizations/WallpaperPreview$OnPageChangeListenerAdapter;
 
 .field private mSelectedCircle:Lnet/oneplus/h2launcher/customizations/ColorCircleView;
@@ -746,6 +752,47 @@
 
     .line 189
     :cond_0
+    const v4, 0x7f110208
+
+    invoke-virtual {p1, v4}, Landroid/view/View;->findViewById(I)Landroid/view/View;
+
+    move-result-object v4
+
+    check-cast v4, Landroid/view/ViewGroup;
+
+    iput-object v4, p0, Lnet/oneplus/h2launcher/customizations/WallpaperColorCustomizationCard;->mPortraitBlurMaskBox:Landroid/view/ViewGroup;
+
+    iget-object v4, p0, Lnet/oneplus/h2launcher/customizations/WallpaperColorCustomizationCard;->mPortraitBlurMaskBox:Landroid/view/ViewGroup;
+
+    if-eqz v4, :cond_portrait_box_done
+
+    new-instance v5, Lnet/oneplus/h2launcher/customizations/WallpaperColorCustomizationCard$PortraitBlurBoxClickListener;
+
+    invoke-direct {v5, p0}, Lnet/oneplus/h2launcher/customizations/WallpaperColorCustomizationCard$PortraitBlurBoxClickListener;-><init>(Lnet/oneplus/h2launcher/customizations/WallpaperColorCustomizationCard;)V
+
+    invoke-virtual {v4, v5}, Landroid/view/ViewGroup;->setOnClickListener(Landroid/view/View$OnClickListener;)V
+
+    const v5, 0x7f11020a
+
+    invoke-virtual {v4, v5}, Landroid/view/ViewGroup;->findViewById(I)Landroid/view/View;
+
+    move-result-object v4
+
+    check-cast v4, Landroid/widget/Switch;
+
+    iput-object v4, p0, Lnet/oneplus/h2launcher/customizations/WallpaperColorCustomizationCard;->mPortraitBlurMaskSwitch:Landroid/widget/Switch;
+
+    iget-object v4, p0, Lnet/oneplus/h2launcher/customizations/WallpaperColorCustomizationCard;->mPortraitBlurMaskSwitch:Landroid/widget/Switch;
+
+    if-eqz v4, :cond_portrait_box_done
+
+    new-instance v5, Lnet/oneplus/h2launcher/customizations/WallpaperColorCustomizationCard$PortraitBlurCheckedListener;
+
+    invoke-direct {v5, p0}, Lnet/oneplus/h2launcher/customizations/WallpaperColorCustomizationCard$PortraitBlurCheckedListener;-><init>(Lnet/oneplus/h2launcher/customizations/WallpaperColorCustomizationCard;)V
+
+    invoke-virtual {v4, v5}, Landroid/widget/Switch;->setOnCheckedChangeListener(Landroid/widget/CompoundButton$OnCheckedChangeListener;)V
+
+    :cond_portrait_box_done
     const v4, 0x7f1100dc
 
     invoke-virtual {p1, v4}, Landroid/view/View;->findViewById(I)Landroid/view/View;
@@ -1191,6 +1238,19 @@
 
     .line 167
     :cond_0
+    iget-object v0, p0, Lnet/oneplus/h2launcher/customizations/WallpaperColorCustomizationCard;->mPortraitBlurMaskSwitch:Landroid/widget/Switch;
+
+    if-eqz v0, :cond_pbm_saved
+
+    iget-object v1, p0, Lnet/oneplus/h2launcher/customizations/WallpaperColorCustomizationCard;->mBlurWallpaperSettings:Lnet/oneplus/h2launcher/customizations/wallpaper/BlurWallpaperSettings;
+
+    invoke-virtual {v0}, Landroid/widget/Switch;->isChecked()Z
+
+    move-result v0
+
+    iput-boolean v0, v1, Lnet/oneplus/h2launcher/customizations/wallpaper/BlurWallpaperSettings;->portraitBlurMask:Z
+
+    :cond_pbm_saved
     iget-object v0, p0, Lnet/oneplus/h2launcher/customizations/WallpaperColorCustomizationCard;->mSelectedColor:Lnet/oneplus/h2launcher/customizations/wallpaper/WallpaperColor;
 
     if-eqz v0, :cond_1
@@ -1437,6 +1497,31 @@
     invoke-direct {p0, v1}, Lnet/oneplus/h2launcher/customizations/WallpaperColorCustomizationCard;->updateBlurSwitch(Z)V
 
     .line 258
+    invoke-direct {p0}, Lnet/oneplus/h2launcher/customizations/WallpaperColorCustomizationCard;->getWallpaperPreview()Lnet/oneplus/h2launcher/customizations/WallpaperPreview;
+
+    move-result-object v3
+
+    if-eqz v3, :cond_skip_pbm_changed
+
+    iget-object v0, p0, Lnet/oneplus/h2launcher/customizations/WallpaperColorCustomizationCard;->mPortraitBlurMaskSwitch:Landroid/widget/Switch;
+
+    if-eqz v0, :cond_pbm_false
+
+    invoke-virtual {v0}, Landroid/widget/Switch;->isChecked()Z
+
+    move-result v0
+
+    goto :goto_set_pbm
+
+    :cond_pbm_false
+    move v0, v2
+
+    :goto_set_pbm
+    invoke-virtual {v3, v0}, Lnet/oneplus/h2launcher/customizations/WallpaperPreview;->setPortraitBlurMask(Z)V
+
+    :cond_skip_pbm_changed
+    invoke-virtual {p0}, Lnet/oneplus/h2launcher/customizations/WallpaperColorCustomizationCard;->updatePortraitBlurMaskSwitch()V
+
     new-array v0, v1, [Lnet/oneplus/h2launcher/customizations/WallpaperColorCustomizationCard$Component;
 
     sget-object v3, Lnet/oneplus/h2launcher/customizations/WallpaperColorCustomizationCard$Component;->CARD:Lnet/oneplus/h2launcher/customizations/WallpaperColorCustomizationCard$Component;
@@ -1520,6 +1605,17 @@
     iput-object v3, p0, Lnet/oneplus/h2launcher/customizations/WallpaperColorCustomizationCard;->mBlurWallpaperSettings:Lnet/oneplus/h2launcher/customizations/wallpaper/BlurWallpaperSettings;
 
     .line 108
+    invoke-direct {p0}, Lnet/oneplus/h2launcher/customizations/WallpaperColorCustomizationCard;->getWallpaperPreview()Lnet/oneplus/h2launcher/customizations/WallpaperPreview;
+
+    move-result-object v4
+
+    if-eqz v4, :cond_skip_portrait_sync
+
+    iget-boolean v3, v3, Lnet/oneplus/h2launcher/customizations/wallpaper/BlurWallpaperSettings;->portraitBlurMask:Z
+
+    invoke-virtual {v4, v3}, Lnet/oneplus/h2launcher/customizations/WallpaperPreview;->setPortraitBlurMask(Z)V
+
+    :cond_skip_portrait_sync
     iget-object v3, p0, Lnet/oneplus/h2launcher/customizations/WallpaperColorCustomizationCard;->mSelectedTileInfo:Lnet/oneplus/h2launcher/customizations/wallpaper/tileInfo/WallpaperTileInfo;
 
     if-eqz v3, :cond_1
@@ -1678,4 +1774,193 @@
     invoke-super {p0, p1}, Lnet/oneplus/h2launcher/customizations/BaseCustomizationCard;->setEnabled(Z)V
 
     goto :goto_0
+.end method
+
+.method public togglePortraitBlurMaskSwitch()V
+    .locals 1
+
+    iget-object v0, p0, Lnet/oneplus/h2launcher/customizations/WallpaperColorCustomizationCard;->mPortraitBlurMaskSwitch:Landroid/widget/Switch;
+
+    if-eqz v0, :cond_0
+
+    invoke-virtual {v0}, Landroid/widget/Switch;->isEnabled()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_0
+
+    iget-object v0, p0, Lnet/oneplus/h2launcher/customizations/WallpaperColorCustomizationCard;->mPortraitBlurMaskSwitch:Landroid/widget/Switch;
+
+    invoke-virtual {v0}, Landroid/widget/Switch;->toggle()V
+
+    :cond_0
+    return-void
+.end method
+
+.method public onPortraitBlurMaskToggled(Z)V
+    .locals 3
+    .param p1, "isChecked"    # Z
+
+    iget-boolean v0, p0, Lnet/oneplus/h2launcher/customizations/WallpaperColorCustomizationCard;->mSuppressPortraitBlurCallback:Z
+
+    if-eqz v0, :cond_0
+
+    return-void
+
+    :cond_0
+    iget-object v0, p0, Lnet/oneplus/h2launcher/customizations/WallpaperColorCustomizationCard;->mBlurWallpaperSettings:Lnet/oneplus/h2launcher/customizations/wallpaper/BlurWallpaperSettings;
+
+    if-eqz v0, :cond_1
+
+    iput-boolean p1, v0, Lnet/oneplus/h2launcher/customizations/wallpaper/BlurWallpaperSettings;->portraitBlurMask:Z
+
+    :cond_1
+    invoke-direct {p0}, Lnet/oneplus/h2launcher/customizations/WallpaperColorCustomizationCard;->getWallpaperPreview()Lnet/oneplus/h2launcher/customizations/WallpaperPreview;
+
+    move-result-object v0
+
+    if-eqz v0, :cond_2
+
+    invoke-virtual {v0, p1}, Lnet/oneplus/h2launcher/customizations/WallpaperPreview;->setPortraitBlurMask(Z)V
+
+    :cond_2
+    iget-object v1, p0, Lnet/oneplus/h2launcher/customizations/WallpaperColorCustomizationCard;->mSelectedTileInfo:Lnet/oneplus/h2launcher/customizations/wallpaper/tileInfo/WallpaperTileInfo;
+
+    if-eqz v1, :cond_3
+
+    if-eqz v0, :cond_3
+
+    invoke-virtual {v0}, Lnet/oneplus/h2launcher/customizations/WallpaperPreview;->getCurrentPage()I
+
+    move-result v0
+
+    invoke-direct {p0}, Lnet/oneplus/h2launcher/customizations/WallpaperColorCustomizationCard;->getWallpaperCard()Lnet/oneplus/h2launcher/customizations/WallpaperCard;
+
+    move-result-object v2
+
+    const/4 p1, 0x1
+
+    invoke-virtual {v1, v2, v0, p1}, Lnet/oneplus/h2launcher/customizations/wallpaper/tileInfo/WallpaperTileInfo;->onClick(Lnet/oneplus/h2launcher/customizations/WallpaperCard;IZ)V
+
+    :cond_3
+    return-void
+.end method
+
+.method public syncPortraitBlurMaskSwitchFromSettings(Z)V
+    .locals 2
+    .param p1, "checked"    # Z
+
+    iget-object v0, p0, Lnet/oneplus/h2launcher/customizations/WallpaperColorCustomizationCard;->mPortraitBlurMaskSwitch:Landroid/widget/Switch;
+
+    if-eqz v0, :cond_0
+
+    const/4 v1, 0x1
+
+    iput-boolean v1, p0, Lnet/oneplus/h2launcher/customizations/WallpaperColorCustomizationCard;->mSuppressPortraitBlurCallback:Z
+
+    invoke-virtual {v0, p1}, Landroid/widget/Switch;->setChecked(Z)V
+
+    const/4 v1, 0x0
+
+    iput-boolean v1, p0, Lnet/oneplus/h2launcher/customizations/WallpaperColorCustomizationCard;->mSuppressPortraitBlurCallback:Z
+
+    :cond_0
+    invoke-virtual {p0}, Lnet/oneplus/h2launcher/customizations/WallpaperColorCustomizationCard;->updatePortraitBlurMaskSwitch()V
+
+    return-void
+.end method
+
+.method public updatePortraitBlurMaskSwitch()V
+    .locals 5
+
+    const/4 v1, 0x1
+
+    const/4 v2, 0x0
+
+    iget-object v0, p0, Lnet/oneplus/h2launcher/customizations/WallpaperColorCustomizationCard;->mSelectedTileInfo:Lnet/oneplus/h2launcher/customizations/wallpaper/tileInfo/WallpaperTileInfo;
+
+    if-eqz v0, :cond_check_settings
+
+    invoke-virtual {v0}, Lnet/oneplus/h2launcher/customizations/wallpaper/tileInfo/WallpaperTileInfo;->getOrientation()I
+
+    move-result v0
+
+    if-nez v0, :cond_not_portrait
+
+    move v0, v1
+
+    goto :goto_check_live
+
+    :cond_check_settings
+    iget-object v0, p0, Lnet/oneplus/h2launcher/customizations/WallpaperColorCustomizationCard;->mBlurWallpaperSettings:Lnet/oneplus/h2launcher/customizations/wallpaper/BlurWallpaperSettings;
+
+    if-eqz v0, :cond_not_portrait
+
+    iget v0, v0, Lnet/oneplus/h2launcher/customizations/wallpaper/BlurWallpaperSettings;->orientation:I
+
+    if-nez v0, :cond_not_portrait
+
+    move v0, v1
+
+    goto :goto_check_live
+
+    :cond_not_portrait
+    move v0, v2
+
+    :goto_check_live
+    if-eqz v0, :cond_final_false
+
+    invoke-virtual {p0}, Lnet/oneplus/h2launcher/customizations/WallpaperColorCustomizationCard;->getContext()Landroid/content/Context;
+
+    move-result-object v3
+
+    if-eqz v3, :cond_final_false
+
+    invoke-static {v3}, Lnet/oneplus/h2launcher/util/WallpaperUtils;->isNormalLiveWallpaper(Landroid/content/Context;)Z
+
+    move-result v4
+
+    if-nez v4, :cond_final_false
+
+    invoke-static {v3}, Lnet/oneplus/h2launcher/util/WallpaperUtils;->isOnePlusLiveWallpaper(Landroid/content/Context;)Z
+
+    move-result v4
+
+    if-nez v4, :cond_final_false
+
+    goto :goto_apply
+
+    :cond_final_false
+    move v1, v2
+
+    :goto_apply
+    iget-object v0, p0, Lnet/oneplus/h2launcher/customizations/WallpaperColorCustomizationCard;->mPortraitBlurMaskSwitch:Landroid/widget/Switch;
+
+    if-eqz v0, :cond_box
+
+    invoke-virtual {v0, v1}, Landroid/widget/Switch;->setEnabled(Z)V
+
+    invoke-virtual {v0, v1}, Landroid/widget/Switch;->setClickable(Z)V
+
+    :cond_box
+    iget-object v0, p0, Lnet/oneplus/h2launcher/customizations/WallpaperColorCustomizationCard;->mPortraitBlurMaskBox:Landroid/view/ViewGroup;
+
+    if-eqz v0, :cond_done
+
+    invoke-virtual {v0, v1}, Landroid/view/ViewGroup;->setClickable(Z)V
+
+    if-eqz v1, :cond_alpha_disabled
+
+    const/high16 v2, 0x3f800000    # 1.0f
+
+    goto :goto_set_alpha
+
+    :cond_alpha_disabled
+    const v2, 0x3e851eb8    # 0.26f
+
+    :goto_set_alpha
+    invoke-virtual {v0, v2}, Landroid/view/ViewGroup;->setAlpha(F)V
+
+    :cond_done
+    return-void
 .end method

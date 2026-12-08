@@ -22,6 +22,8 @@
 
 .field mIsBlurWallpaper:Z
 
+.field mIsPortraitBlurMask:Z
+
 .field final synthetic this$0:Lnet/oneplus/h2launcher/customizations/WallpaperColorCustomizationCard;
 
 
@@ -81,6 +83,16 @@
 
     iput-boolean v0, p0, Lnet/oneplus/h2launcher/customizations/WallpaperColorCustomizationCard$4;->mIsBlurEnabled:Z
 
+    iget-object v0, p0, Lnet/oneplus/h2launcher/customizations/WallpaperColorCustomizationCard$4;->this$0:Lnet/oneplus/h2launcher/customizations/WallpaperColorCustomizationCard;
+
+    invoke-static {v0}, Lnet/oneplus/h2launcher/customizations/WallpaperColorCustomizationCard;->access$700(Lnet/oneplus/h2launcher/customizations/WallpaperColorCustomizationCard;)Lnet/oneplus/h2launcher/customizations/wallpaper/BlurWallpaperSettings;
+
+    move-result-object v0
+
+    iget-boolean v0, v0, Lnet/oneplus/h2launcher/customizations/wallpaper/BlurWallpaperSettings;->portraitBlurMask:Z
+
+    iput-boolean v0, p0, Lnet/oneplus/h2launcher/customizations/WallpaperColorCustomizationCard$4;->mIsPortraitBlurMask:Z
+
     return-void
 .end method
 
@@ -119,5 +131,11 @@
 
     .line 139
     :cond_0
+    iget-object v0, p0, Lnet/oneplus/h2launcher/customizations/WallpaperColorCustomizationCard$4;->this$0:Lnet/oneplus/h2launcher/customizations/WallpaperColorCustomizationCard;
+
+    iget-boolean v1, p0, Lnet/oneplus/h2launcher/customizations/WallpaperColorCustomizationCard$4;->mIsPortraitBlurMask:Z
+
+    invoke-virtual {v0, v1}, Lnet/oneplus/h2launcher/customizations/WallpaperColorCustomizationCard;->syncPortraitBlurMaskSwitchFromSettings(Z)V
+
     return-void
 .end method

@@ -533,11 +533,30 @@
     invoke-virtual {v7, v2, v14, v10, v11}, Landroid/graphics/Canvas;->drawBitmap(Landroid/graphics/Bitmap;Landroid/graphics/Rect;Landroid/graphics/Rect;Landroid/graphics/Paint;)V
 
     .line 117
+    invoke-static {v1}, Lnet/oneplus/h2launcher/config/PreferencesHelper;->getBlurWallpaperSettings(Landroid/content/Context;)Lnet/oneplus/h2launcher/customizations/wallpaper/BlurWallpaperSettings;
+
+    move-result-object v7
+
+    if-eqz v7, :cond_portrait_color_mask
+
+    iget-boolean v7, v7, Lnet/oneplus/h2launcher/customizations/wallpaper/BlurWallpaperSettings;->portraitBlurMask:Z
+
+    if-eqz v7, :cond_portrait_color_mask
+
+    invoke-static {v1, v4, v0}, Lnet/oneplus/h2launcher/util/WallpaperComposer;->paintPortraitBlurMask(Landroid/content/Context;Landroid/graphics/Bitmap;I)Landroid/graphics/Bitmap;
+
+    move-result-object v1
+
+    goto :goto_portrait_masked
+
+    :cond_portrait_color_mask
     const/4 v15, 0x0
 
     invoke-static {v1, v4, v0, v15}, Lnet/oneplus/h2launcher/util/WallpaperUtils;->paintWallpaperColorMask(Landroid/content/Context;Landroid/graphics/Bitmap;II)Landroid/graphics/Bitmap;
 
     move-result-object v1
+
+    :goto_portrait_masked
 
     .line 118
     if-eqz v1, :cond_a
@@ -2946,4 +2965,297 @@
     move-result-object v0
 
     return-object v0
+.end method
+
+.method public static paintPortraitBlurMask(Landroid/content/Context;Landroid/graphics/Bitmap;I)Landroid/graphics/Bitmap;
+    .locals 13
+    .param p0, "context"    # Landroid/content/Context;
+    .param p1, "bitmap"    # Landroid/graphics/Bitmap;
+    .param p2, "maskColor"    # I
+
+    if-eqz p1, :cond_ret_orig
+
+    invoke-virtual {p1}, Landroid/graphics/Bitmap;->isRecycled()Z
+
+    move-result v0
+
+    if-nez v0, :cond_ret_orig
+
+    invoke-virtual {p1}, Landroid/graphics/Bitmap;->getWidth()I
+
+    move-result v0
+
+    if-lez v0, :cond_ret_orig
+
+    invoke-virtual {p1}, Landroid/graphics/Bitmap;->getHeight()I
+
+    move-result v0
+
+    if-gtz v0, :cond_start
+
+    :cond_ret_orig
+    return-object p1
+
+    :cond_start
+    :try_start_0
+    const/high16 v0, 0x3f800000    # 1.0f
+
+    if-eqz p0, :cond_scale_done
+
+    const/4 v1, 0x1
+
+    invoke-static {p0, v1}, Lnet/oneplus/h2launcher/Utilities;->getScreenDimensions(Landroid/content/Context;Z)Landroid/graphics/Point;
+
+    move-result-object v1
+
+    const/4 v2, 0x0
+
+    invoke-static {p0, v2}, Lnet/oneplus/h2launcher/Utilities;->getScreenDimensions(Landroid/content/Context;Z)Landroid/graphics/Point;
+
+    move-result-object v2
+
+    if-eqz v1, :cond_scale_done
+
+    if-eqz v2, :cond_scale_done
+
+    iget v3, v1, Landroid/graphics/Point;->y:I
+
+    if-lez v3, :cond_scale_done
+
+    iget v4, v2, Landroid/graphics/Point;->y:I
+
+    if-eq v4, v3, :cond_scale_done
+
+    int-to-float v0, v4
+
+    int-to-float v3, v3
+
+    div-float/2addr v0, v3
+
+    :cond_scale_done
+    sget-object v1, Landroid/graphics/Bitmap$Config;->ARGB_8888:Landroid/graphics/Bitmap$Config;
+
+    const/4 v2, 0x1
+
+    invoke-virtual {p1, v1, v2}, Landroid/graphics/Bitmap;->copy(Landroid/graphics/Bitmap$Config;Z)Landroid/graphics/Bitmap;
+
+    move-result-object v1
+
+    if-nez v1, :cond_copied
+
+    return-object p1
+
+    :cond_copied
+    invoke-virtual {v1}, Landroid/graphics/Bitmap;->getWidth()I
+
+    move-result v2
+
+    invoke-virtual {v1}, Landroid/graphics/Bitmap;->getHeight()I
+
+    move-result v3
+
+    int-to-float v4, v3
+
+    const v5, 0x3ed1eb85    # 0.41f
+
+    mul-float/2addr v4, v5
+
+    mul-float/2addr v4, v0
+
+    int-to-float v5, v3
+
+    const v6, 0x3f28f5c3    # 0.66f
+
+    mul-float/2addr v5, v6
+
+    mul-float/2addr v5, v0
+
+    const/16 v6, 0x258
+
+    if-lt v2, v6, :cond_div2
+
+    const/4 v6, 0x4
+
+    goto :goto_div_ready
+
+    :cond_div2
+    const/4 v6, 0x2
+
+    :goto_div_ready
+    div-int v7, v2, v6
+
+    const/16 v8, 0x10
+
+    invoke-static {v8, v7}, Ljava/lang/Math;->max(II)I
+
+    move-result v7
+
+    div-int v8, v3, v6
+
+    const/16 v9, 0x10
+
+    invoke-static {v9, v8}, Ljava/lang/Math;->max(II)I
+
+    move-result v8
+
+    const/4 v9, 0x1
+
+    invoke-static {p1, v7, v8, v9}, Landroid/graphics/Bitmap;->createScaledBitmap(Landroid/graphics/Bitmap;IIZ)Landroid/graphics/Bitmap;
+
+    move-result-object v6
+
+    const/16 v7, 0xe
+
+    const/4 v8, 0x1
+
+    invoke-static {v6, v7, v8}, Lnet/oneplus/h2launcher/util/WallpaperComposer;->fastBlur(Landroid/graphics/Bitmap;IZ)Landroid/graphics/Bitmap;
+
+    move-result-object v7
+
+    if-nez v7, :cond_blurred_ok
+
+    move-object v7, v6
+
+    :cond_blurred_ok
+    sget-object v8, Landroid/graphics/Bitmap$Config;->ARGB_8888:Landroid/graphics/Bitmap$Config;
+
+    invoke-static {v2, v3, v8}, Landroid/graphics/Bitmap;->createBitmap(IILandroid/graphics/Bitmap$Config;)Landroid/graphics/Bitmap;
+
+    move-result-object v8
+
+    new-instance v9, Landroid/graphics/Canvas;
+
+    invoke-direct {v9, v8}, Landroid/graphics/Canvas;-><init>(Landroid/graphics/Bitmap;)V
+
+    new-instance v10, Landroid/graphics/Rect;
+
+    const/4 v11, 0x0
+
+    invoke-direct {v10, v11, v11, v2, v3}, Landroid/graphics/Rect;-><init>(IIII)V
+
+    new-instance v11, Landroid/graphics/Paint;
+
+    const/4 v12, 0x2
+
+    invoke-direct {v11, v12}, Landroid/graphics/Paint;-><init>(I)V
+
+    const/4 v12, 0x0
+
+    invoke-virtual {v9, v7, v12, v10, v11}, Landroid/graphics/Canvas;->drawBitmap(Landroid/graphics/Bitmap;Landroid/graphics/Rect;Landroid/graphics/Rect;Landroid/graphics/Paint;)V
+
+    if-eqz v7, :cond_no_recycle_blurred
+
+    invoke-virtual {v7}, Landroid/graphics/Bitmap;->isRecycled()Z
+
+    move-result v10
+
+    if-nez v10, :cond_no_recycle_blurred
+
+    invoke-virtual {v7}, Landroid/graphics/Bitmap;->recycle()V
+
+    :cond_no_recycle_blurred
+    if-eqz v6, :cond_no_recycle_small
+
+    if-eq v6, v7, :cond_no_recycle_small
+
+    invoke-virtual {v6}, Landroid/graphics/Bitmap;->isRecycled()Z
+
+    move-result v10
+
+    if-nez v10, :cond_no_recycle_small
+
+    invoke-virtual {v6}, Landroid/graphics/Bitmap;->recycle()V
+
+    :cond_no_recycle_small
+    if-eqz p2, :cond_no_tint
+
+    const v10, 0xffffff
+
+    and-int/2addr v10, p2
+
+    const/high16 v11, 0x38000000
+
+    or-int/2addr v10, v11
+
+    invoke-virtual {v9, v10}, Landroid/graphics/Canvas;->drawColor(I)V
+
+    :cond_no_tint
+    move-object v10, v1
+
+    move v11, v2
+
+    move v12, v3
+
+    new-instance v0, Landroid/graphics/LinearGradient;
+
+    const/4 v1, 0x0
+
+    move v2, v4
+
+    const/4 v3, 0x0
+
+    move v4, v5
+
+    const/4 v5, 0x0
+
+    const/high16 v6, -0x1000000
+
+    sget-object v7, Landroid/graphics/Shader$TileMode;->CLAMP:Landroid/graphics/Shader$TileMode;
+
+    invoke-direct/range {v0 .. v7}, Landroid/graphics/LinearGradient;-><init>(FFFFIILandroid/graphics/Shader$TileMode;)V
+
+    new-instance v1, Landroid/graphics/Paint;
+
+    invoke-direct {v1}, Landroid/graphics/Paint;-><init>()V
+
+    new-instance v2, Landroid/graphics/PorterDuffXfermode;
+
+    sget-object v3, Landroid/graphics/PorterDuff$Mode;->DST_IN:Landroid/graphics/PorterDuff$Mode;
+
+    invoke-direct {v2, v3}, Landroid/graphics/PorterDuffXfermode;-><init>(Landroid/graphics/PorterDuff$Mode;)V
+
+    invoke-virtual {v1, v2}, Landroid/graphics/Paint;->setXfermode(Landroid/graphics/Xfermode;)Landroid/graphics/Xfermode;
+
+    invoke-virtual {v1, v0}, Landroid/graphics/Paint;->setShader(Landroid/graphics/Shader;)Landroid/graphics/Shader;
+
+    move-object v5, v1
+
+    move-object v0, v9
+
+    const/4 v1, 0x0
+
+    const/4 v2, 0x0
+
+    int-to-float v3, v11
+
+    int-to-float v4, v12
+
+    invoke-virtual/range {v0 .. v5}, Landroid/graphics/Canvas;->drawRect(FFFFLandroid/graphics/Paint;)V
+
+    new-instance v0, Landroid/graphics/Canvas;
+
+    invoke-direct {v0, v10}, Landroid/graphics/Canvas;-><init>(Landroid/graphics/Bitmap;)V
+
+    const/4 v1, 0x0
+
+    const/4 v2, 0x0
+
+    invoke-virtual {v0, v8, v1, v1, v2}, Landroid/graphics/Canvas;->drawBitmap(Landroid/graphics/Bitmap;FFLandroid/graphics/Paint;)V
+
+    invoke-virtual {v8}, Landroid/graphics/Bitmap;->recycle()V
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+
+    return-object v10
+
+    :catchall_0
+    move-exception v0
+
+    const-string v1, "WallpaperComposer"
+
+    const-string v2, "paintPortraitBlurMask failed"
+
+    invoke-static {v1, v2, v0}, Landroid/util/Log;->e(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
+
+    return-object p1
 .end method

@@ -241,4 +241,6 @@
     <string name="desktop_layout_title">桌面布局</string>
     <string name="desktop_layout_3x5">3×5</string>
     <string name="desktop_layout_4x5">4×5</string>
+    <string name="desktop_layout_4x7">4×7</string>
+    <string name="portrait_blur_mask">竖屏毛玻璃渐变</string>
 </resources>

@@ -170,13 +170,21 @@
 
     if-eqz v3, :cond_after_grid_layout
 
+    iget-object v3, p0, Lnet/oneplus/h2launcher/customizations/IconCustomizationCard$1;->this$0:Lnet/oneplus/h2launcher/customizations/IconCustomizationCard;
+
+    invoke-static {v3}, Lnet/oneplus/h2launcher/customizations/IconCustomizationCard;->access$selectedGridLayout(Lnet/oneplus/h2launcher/customizations/IconCustomizationCard;)I
+
+    move-result v2
+
     const-string v3, "desktop_grid_columns"
 
-    iget-object v4, p0, Lnet/oneplus/h2launcher/customizations/IconCustomizationCard$1;->this$0:Lnet/oneplus/h2launcher/customizations/IconCustomizationCard;
+    div-int/lit8 v4, v2, 0xa
 
-    invoke-static {v4}, Lnet/oneplus/h2launcher/customizations/IconCustomizationCard;->access$selectedGridColumns(Lnet/oneplus/h2launcher/customizations/IconCustomizationCard;)I
+    invoke-interface {v1, v3, v4}, Landroid/content/SharedPreferences$Editor;->putInt(Ljava/lang/String;I)Landroid/content/SharedPreferences$Editor;
 
-    move-result v4
+    const-string v3, "desktop_grid_rows"
+
+    rem-int/lit8 v4, v2, 0xa
 
     invoke-interface {v1, v3, v4}, Landroid/content/SharedPreferences$Editor;->putInt(Ljava/lang/String;I)Landroid/content/SharedPreferences$Editor;
 

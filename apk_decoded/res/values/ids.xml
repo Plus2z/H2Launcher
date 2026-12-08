@@ -519,4 +519,8 @@
     <id name="menu_crop" />
     <id name="layout_3x5" />
     <id name="layout_4x5" />
+    <id name="layout_4x7" />
+    <id name="portrait_blur_mask_box" />
+    <id name="portrait_blur_mask_icon" />
+    <id name="portrait_blur_mask_switch" />
 </resources>

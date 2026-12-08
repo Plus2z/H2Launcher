@@ -98,6 +98,14 @@
 
     iget v2, v2, Lnet/oneplus/h2launcher/customizations/wallpaper/BlurWallpaperSettings;->orientation:I
 
+    if-ne v1, v2, :cond_need_reapply
+
+    iget-boolean v1, v5, Lnet/oneplus/h2launcher/customizations/wallpaper/BlurWallpaperSettings;->portraitBlurMask:Z
+
+    iget-object v2, p0, Lnet/oneplus/h2launcher/customizations/WallpaperCard$5;->val$settings:Lnet/oneplus/h2launcher/customizations/wallpaper/BlurWallpaperSettings;
+
+    iget-boolean v2, v2, Lnet/oneplus/h2launcher/customizations/wallpaper/BlurWallpaperSettings;->portraitBlurMask:Z
+
     if-eq v1, v2, :cond_save_blur
 
     :cond_need_reapply

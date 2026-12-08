@@ -33,6 +33,8 @@
 
 .field mMaskColor:I
 
+.field mPortraitBlurMask:Z
+
 .field private mOnWallpaperPreloadFinishRunnable:Ljava/lang/Runnable;
 
 .field private mPreloadWallpaperCallback:Lnet/oneplus/h2launcher/customizations/WallpaperPreview$Model$LoadSystemWallpaperCallback;
@@ -55,6 +57,8 @@
 
     .line 327
     iput v1, p0, Lnet/oneplus/h2launcher/customizations/WallpaperPreview$Model;->mMaskColor:I
+
+    iput-boolean v1, p0, Lnet/oneplus/h2launcher/customizations/WallpaperPreview$Model;->mPortraitBlurMask:Z
 
     .line 330
     const/4 v0, 0x2
@@ -871,6 +875,14 @@
     return v0
 .end method
 
+.method public getPortraitBlurMask()Z
+    .locals 1
+
+    iget-boolean v0, p0, Lnet/oneplus/h2launcher/customizations/WallpaperPreview$Model;->mPortraitBlurMask:Z
+
+    return v0
+.end method
+
 .method public invalidateWallpaper(Landroid/content/Context;I)V
     .locals 4
     .param p1, "context"    # Landroid/content/Context;
@@ -1346,6 +1358,15 @@
     iput p1, p0, Lnet/oneplus/h2launcher/customizations/WallpaperPreview$Model;->mMaskColor:I
 
     .line 373
+    return-void
+.end method
+
+.method public setPortraitBlurMask(Z)V
+    .locals 0
+    .param p1, "enabled"    # Z
+
+    iput-boolean p1, p0, Lnet/oneplus/h2launcher/customizations/WallpaperPreview$Model;->mPortraitBlurMask:Z
+
     return-void
 .end method
 

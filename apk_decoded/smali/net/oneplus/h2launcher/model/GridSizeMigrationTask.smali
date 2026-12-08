@@ -2059,6 +2059,368 @@
     return-void
 .end method
 
+.method private static expandClockWidgetForTallGrid(Landroid/content/Context;Landroid/graphics/Point;)Z
+    .locals 13
+    .param p0, "context"    # Landroid/content/Context;
+    .param p1, "targetSize"    # Landroid/graphics/Point;
+
+    .prologue
+    const/4 v12, 0x0
+
+    if-eqz p0, :cond_0
+
+    if-nez p1, :cond_1
+
+    :cond_0
+    return v12
+
+    :cond_1
+    invoke-virtual {p0}, Landroid/content/Context;->getContentResolver()Landroid/content/ContentResolver;
+
+    move-result-object v0
+
+    .local v0, "cr":Landroid/content/ContentResolver;
+    const/4 v1, 0x0
+
+    .local v1, "c":Landroid/database/Cursor;
+    :try_start_0
+    sget-object v3, Lnet/oneplus/h2launcher/LauncherSettings$Favorites;->CONTENT_URI:Landroid/net/Uri;
+
+    const/4 v2, 0x3
+
+    new-array v4, v2, [Ljava/lang/String;
+
+    const/4 v2, 0x0
+
+    const-string v5, "_id"
+
+    aput-object v5, v4, v2
+
+    const/4 v2, 0x1
+
+    const-string v5, "screen"
+
+    aput-object v5, v4, v2
+
+    const/4 v2, 0x2
+
+    const-string v5, "spanY"
+
+    aput-object v5, v4, v2
+
+    const-string v5, "container = -100 AND itemType = 5"
+
+    const/4 v6, 0x0
+
+    const/4 v7, 0x0
+
+    move-object v2, v0
+
+    invoke-virtual/range {v2 .. v7}, Landroid/content/ContentResolver;->query(Landroid/net/Uri;[Ljava/lang/String;Ljava/lang/String;[Ljava/lang/String;Ljava/lang/String;)Landroid/database/Cursor;
+
+    move-result-object v1
+
+    if-eqz v1, :cond_2
+
+    invoke-interface {v1}, Landroid/database/Cursor;->moveToFirst()Z
+    :try_end_0
+    .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+
+    move-result v2
+
+    if-nez v2, :cond_4
+
+    :cond_2
+    if-eqz v1, :cond_3
+
+    invoke-interface {v1}, Landroid/database/Cursor;->close()V
+
+    :cond_3
+    return v12
+
+    :cond_4
+    const/4 v2, 0x0
+
+    :try_start_1
+    invoke-interface {v1, v2}, Landroid/database/Cursor;->getLong(I)J
+
+    move-result-wide v7
+
+    .local v7, "clockId":J
+    const/4 v2, 0x1
+
+    invoke-interface {v1, v2}, Landroid/database/Cursor;->getInt(I)I
+
+    move-result v9
+
+    .local v9, "clockScreen":I
+    const/4 v2, 0x2
+
+    invoke-interface {v1, v2}, Landroid/database/Cursor;->getInt(I)I
+
+    move-result v10
+
+    .local v10, "clockSpanY":I
+    invoke-interface {v1}, Landroid/database/Cursor;->close()V
+
+    const/4 v1, 0x0
+
+    const/4 v2, 0x3
+
+    if-lt v10, v2, :cond_6
+
+    if-eqz v1, :cond_5
+
+    invoke-interface {v1}, Landroid/database/Cursor;->close()V
+
+    :cond_5
+    return v12
+
+    :cond_6
+    new-instance v11, Ljava/util/ArrayList;
+
+    invoke-direct {v11}, Ljava/util/ArrayList;-><init>()V
+
+    .local v11, "ops":Ljava/util/ArrayList;, "Ljava/util/ArrayList<Landroid/content/ContentProviderOperation;>;"
+    new-instance v6, Landroid/content/ContentValues;
+
+    invoke-direct {v6}, Landroid/content/ContentValues;-><init>()V
+
+    .local v6, "cv":Landroid/content/ContentValues;
+    const-string v2, "cellX"
+
+    const/4 v3, 0x0
+
+    invoke-static {v3}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object v3
+
+    invoke-virtual {v6, v2, v3}, Landroid/content/ContentValues;->put(Ljava/lang/String;Ljava/lang/Integer;)V
+
+    const-string v2, "cellY"
+
+    const/4 v3, 0x0
+
+    invoke-static {v3}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object v3
+
+    invoke-virtual {v6, v2, v3}, Landroid/content/ContentValues;->put(Ljava/lang/String;Ljava/lang/Integer;)V
+
+    const-string v2, "spanX"
+
+    iget v3, p1, Landroid/graphics/Point;->x:I
+
+    invoke-static {v3}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object v3
+
+    invoke-virtual {v6, v2, v3}, Landroid/content/ContentValues;->put(Ljava/lang/String;Ljava/lang/Integer;)V
+
+    const-string v2, "spanY"
+
+    const/4 v3, 0x3
+
+    invoke-static {v3}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object v3
+
+    invoke-virtual {v6, v2, v3}, Landroid/content/ContentValues;->put(Ljava/lang/String;Ljava/lang/Integer;)V
+
+    invoke-static {v7, v8}, Lnet/oneplus/h2launcher/LauncherSettings$Favorites;->getContentUri(J)Landroid/net/Uri;
+
+    move-result-object v2
+
+    invoke-static {v2}, Landroid/content/ContentProviderOperation;->newUpdate(Landroid/net/Uri;)Landroid/content/ContentProviderOperation$Builder;
+
+    move-result-object v2
+
+    invoke-virtual {v2, v6}, Landroid/content/ContentProviderOperation$Builder;->withValues(Landroid/content/ContentValues;)Landroid/content/ContentProviderOperation$Builder;
+
+    move-result-object v2
+
+    invoke-virtual {v2}, Landroid/content/ContentProviderOperation$Builder;->build()Landroid/content/ContentProviderOperation;
+
+    move-result-object v2
+
+    invoke-virtual {v11, v2}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
+
+    sget-object v3, Lnet/oneplus/h2launcher/LauncherSettings$Favorites;->CONTENT_URI:Landroid/net/Uri;
+
+    const/4 v2, 0x3
+
+    new-array v4, v2, [Ljava/lang/String;
+
+    const/4 v2, 0x0
+
+    const-string v5, "_id"
+
+    aput-object v5, v4, v2
+
+    const/4 v2, 0x1
+
+    const-string v5, "cellY"
+
+    aput-object v5, v4, v2
+
+    const/4 v2, 0x2
+
+    const-string v5, "spanY"
+
+    aput-object v5, v4, v2
+
+    new-instance v2, Ljava/lang/StringBuilder;
+
+    invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
+
+    const-string v5, "container = -100 AND itemType != 5 AND cellY >= 2 AND screen = "
+
+    invoke-virtual {v2, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v2
+
+    invoke-virtual {v2, v9}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    move-result-object v2
+
+    invoke-virtual {v2}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v5
+
+    const/4 v6, 0x0
+
+    const/4 v7, 0x0
+
+    move-object v2, v0
+
+    invoke-virtual/range {v2 .. v7}, Landroid/content/ContentResolver;->query(Landroid/net/Uri;[Ljava/lang/String;Ljava/lang/String;[Ljava/lang/String;Ljava/lang/String;)Landroid/database/Cursor;
+
+    move-result-object v1
+
+    if-eqz v1, :cond_8
+
+    :cond_7
+    :goto_0
+    invoke-interface {v1}, Landroid/database/Cursor;->moveToNext()Z
+
+    move-result v2
+
+    if-eqz v2, :cond_9
+
+    const/4 v2, 0x0
+
+    invoke-interface {v1, v2}, Landroid/database/Cursor;->getLong(I)J
+
+    move-result-wide v7
+
+    .local v7, "itemId":J
+    const/4 v2, 0x1
+
+    invoke-interface {v1, v2}, Landroid/database/Cursor;->getInt(I)I
+
+    move-result v9
+
+    .local v9, "itemCellY":I
+    const/4 v2, 0x2
+
+    invoke-interface {v1, v2}, Landroid/database/Cursor;->getInt(I)I
+
+    move-result v10
+
+    .local v10, "itemSpanY":I
+    add-int v2, v9, v10
+
+    iget v3, p1, Landroid/graphics/Point;->y:I
+
+    if-ge v2, v3, :cond_7
+
+    new-instance v6, Landroid/content/ContentValues;
+
+    invoke-direct {v6}, Landroid/content/ContentValues;-><init>()V
+
+    const-string v2, "cellY"
+
+    add-int/lit8 v3, v9, 0x1
+
+    invoke-static {v3}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object v3
+
+    invoke-virtual {v6, v2, v3}, Landroid/content/ContentValues;->put(Ljava/lang/String;Ljava/lang/Integer;)V
+
+    invoke-static {v7, v8}, Lnet/oneplus/h2launcher/LauncherSettings$Favorites;->getContentUri(J)Landroid/net/Uri;
+
+    move-result-object v2
+
+    invoke-static {v2}, Landroid/content/ContentProviderOperation;->newUpdate(Landroid/net/Uri;)Landroid/content/ContentProviderOperation$Builder;
+
+    move-result-object v2
+
+    invoke-virtual {v2, v6}, Landroid/content/ContentProviderOperation$Builder;->withValues(Landroid/content/ContentValues;)Landroid/content/ContentProviderOperation$Builder;
+
+    move-result-object v2
+
+    invoke-virtual {v2}, Landroid/content/ContentProviderOperation$Builder;->build()Landroid/content/ContentProviderOperation;
+
+    move-result-object v2
+
+    invoke-virtual {v11, v2}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
+
+    goto :goto_0
+
+    :cond_9
+    invoke-interface {v1}, Landroid/database/Cursor;->close()V
+
+    const/4 v1, 0x0
+
+    :cond_8
+    sget-object v2, Lnet/oneplus/h2launcher/LauncherProvider;->AUTHORITY:Ljava/lang/String;
+
+    invoke-virtual {v0, v2, v11}, Landroid/content/ContentResolver;->applyBatch(Ljava/lang/String;Ljava/util/ArrayList;)[Landroid/content/ContentProviderResult;
+    :try_end_1
+    .catch Ljava/lang/Exception; {:try_start_1 .. :try_end_1} :catch_0
+    .catchall {:try_start_1 .. :try_end_1} :catchall_0
+
+    const/4 v2, 0x1
+
+    if-eqz v1, :cond_a
+
+    invoke-interface {v1}, Landroid/database/Cursor;->close()V
+
+    :cond_a
+    return v2
+
+    :catch_0
+    move-exception v2
+
+    :try_start_2
+    const-string v3, "GridSizeMigrationTask"
+
+    const-string v4, "Failed to expand clock widget for tall grid"
+
+    invoke-static {v3, v4, v2}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
+    :try_end_2
+    .catchall {:try_start_2 .. :try_end_2} :catchall_0
+
+    if-eqz v1, :cond_b
+
+    invoke-interface {v1}, Landroid/database/Cursor;->close()V
+
+    :cond_b
+    return v12
+
+    :catchall_0
+    move-exception v2
+
+    if-eqz v1, :cond_c
+
+    invoke-interface {v1}, Landroid/database/Cursor;->close()V
+
+    :cond_c
+    throw v2
+.end method
+
 .method public static migrateGridIfNeeded(Landroid/content/Context;)Z
     .locals 34
     .param p0, "context"    # Landroid/content/Context;
@@ -2551,119 +2913,29 @@
     if-nez v2, :cond_9
 
     .line 984
-    new-instance v18, Ljava/util/ArrayList;
+    move-object/from16 v0, v29
 
-    invoke-direct/range {v18 .. v18}, Ljava/util/ArrayList;-><init>()V
+    iget v2, v0, Landroid/graphics/Point;->x:I
 
-    .line 985
-    .local v18, "gridSizeSteps":Ljava/util/ArrayList;, "Ljava/util/ArrayList<Landroid/graphics/Point;>;"
-    new-instance v2, Landroid/graphics/Point;
+    if-lez v2, :cond_5
 
-    const/4 v3, 0x3
+    move-object/from16 v0, v29
 
-    const/4 v4, 0x5
+    iget v2, v0, Landroid/graphics/Point;->y:I
 
-    invoke-direct {v2, v3, v4}, Landroid/graphics/Point;-><init>(II)V
+    if-lez v2, :cond_5
 
-    move-object/from16 v0, v18
+    move-object/from16 v0, v32
 
-    invoke-virtual {v0, v2}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
+    iget v2, v0, Landroid/graphics/Point;->x:I
 
-    .line 986
-    new-instance v2, Landroid/graphics/Point;
+    if-lez v2, :cond_5
 
-    const/4 v3, 0x4
+    move-object/from16 v0, v32
 
-    const/4 v4, 0x5
+    iget v2, v0, Landroid/graphics/Point;->y:I
 
-    invoke-direct {v2, v3, v4}, Landroid/graphics/Point;-><init>(II)V
-
-    move-object/from16 v0, v18
-
-    invoke-virtual {v0, v2}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
-
-    .line 987
-    new-instance v2, Landroid/graphics/Point;
-
-    const/4 v3, 0x5
-
-    const/4 v4, 0x5
-
-    invoke-direct {v2, v3, v4}, Landroid/graphics/Point;-><init>(II)V
-
-    move-object/from16 v0, v18
-
-    invoke-virtual {v0, v2}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
-
-    .line 989
-    move-object/from16 v0, v18
-
-    move-object/from16 v1, v29
-
-    invoke-virtual {v0, v1}, Ljava/util/ArrayList;->indexOf(Ljava/lang/Object;)I
-
-    move-result v30
-
-    .line 990
-    .local v30, "sourceSizeIndex":I
-    move-object/from16 v0, v18
-
-    move-object/from16 v1, v32
-
-    invoke-virtual {v0, v1}, Ljava/util/ArrayList;->indexOf(Ljava/lang/Object;)I
-
-    move-result v33
-
-    .line 992
-    .local v33, "targetSizeIndex":I
-    const-string v2, "GridSizeMigrationTask"
-
-    new-instance v3, Ljava/lang/StringBuilder;
-
-    invoke-direct {v3}, Ljava/lang/StringBuilder;-><init>()V
-
-    const-string v4, "[migrateGridIfNeeded] sourceSizeIndex = "
-
-    invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v3
-
-    move/from16 v0, v30
-
-    invoke-virtual {v3, v0}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
-
-    move-result-object v3
-
-    const-string v4, ", targetSizeIndex = "
-
-    invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v3
-
-    move/from16 v0, v33
-
-    invoke-virtual {v3, v0}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
-
-    move-result-object v3
-
-    invoke-virtual {v3}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
-
-    move-result-object v3
-
-    invoke-static {v2, v3}, Lnet/oneplus/h2launcher/util/Logger;->d(Ljava/lang/String;Ljava/lang/String;)V
-
-    .line 995
-    const/4 v2, -0x1
-
-    move/from16 v0, v30
-
-    if-le v0, v2, :cond_5
-
-    const/4 v2, -0x1
-
-    move/from16 v0, v33
-
-    if-gt v0, v2, :cond_6
+    if-gtz v2, :cond_6
 
     .line 996
     :cond_5
@@ -2869,41 +3141,62 @@
     .end local v26    # "parts":[Ljava/lang/String;
     .end local v28    # "s":Ljava/lang/String;
     :cond_7
+    new-instance v7, Landroid/graphics/Point;
+
+    move-object/from16 v0, v29
+
+    invoke-direct {v7, v0}, Landroid/graphics/Point;-><init>(Landroid/graphics/Point;)V
+
+    .line 1010
+    .local v7, "curSize":Landroid/graphics/Point;
     :goto_3
-    move/from16 v0, v33
+    iget v2, v7, Landroid/graphics/Point;->x:I
 
-    move/from16 v1, v30
+    move-object/from16 v0, v32
 
-    if-ge v0, v1, :cond_9
+    iget v3, v0, Landroid/graphics/Point;->x:I
+
+    if-gt v2, v3, :cond_step_shrink
+
+    iget v2, v7, Landroid/graphics/Point;->y:I
+
+    move-object/from16 v0, v32
+
+    iget v3, v0, Landroid/graphics/Point;->y:I
+
+    if-le v2, v3, :cond_after_shrink
+
+    :cond_step_shrink
+    new-instance v8, Landroid/graphics/Point;
+
+    invoke-direct {v8, v7}, Landroid/graphics/Point;-><init>(Landroid/graphics/Point;)V
 
     .line 1012
-    add-int/lit8 v2, v30, -0x1
-
-    move-object/from16 v0, v18
-
-    invoke-virtual {v0, v2}, Ljava/util/ArrayList;->get(I)Ljava/lang/Object;
-
-    move-result-object v8
-
-    check-cast v8, Landroid/graphics/Point;
-
-    .line 1013
     .local v8, "stepTargetSize":Landroid/graphics/Point;
-    move-object/from16 v0, v18
+    iget v2, v7, Landroid/graphics/Point;->y:I
 
-    move/from16 v1, v30
+    move-object/from16 v0, v32
 
-    invoke-virtual {v0, v1}, Ljava/util/ArrayList;->get(I)Ljava/lang/Object;
+    iget v3, v0, Landroid/graphics/Point;->y:I
 
-    move-result-object v7
+    if-le v2, v3, :cond_shrink_x
 
-    check-cast v7, Landroid/graphics/Point;
+    add-int/lit8 v2, v2, -0x1
 
-    .line 1015
-    .local v7, "stepSourceSize":Landroid/graphics/Point;
+    iput v2, v8, Landroid/graphics/Point;->y:I
+
+    goto :goto_run_step
+
+    :cond_shrink_x
+    iget v2, v7, Landroid/graphics/Point;->x:I
+
+    add-int/lit8 v2, v2, -0x1
+
+    iput v2, v8, Landroid/graphics/Point;->x:I
+
+    :goto_run_step
     new-instance v2, Lnet/oneplus/h2launcher/model/GridSizeMigrationTask;
 
-    .line 1016
     invoke-static {}, Lnet/oneplus/h2launcher/LauncherAppState;->getInstance()Lnet/oneplus/h2launcher/LauncherAppState;
 
     move-result-object v3
@@ -2916,30 +3209,53 @@
 
     invoke-direct/range {v2 .. v8}, Lnet/oneplus/h2launcher/model/GridSizeMigrationTask;-><init>(Landroid/content/Context;Lnet/oneplus/h2launcher/InvariantDeviceProfile;Ljava/util/HashSet;Ljava/util/HashMap;Landroid/graphics/Point;Landroid/graphics/Point;)V
 
-    .line 1018
     invoke-virtual {v2}, Lnet/oneplus/h2launcher/model/GridSizeMigrationTask;->migrateWorkspace()Z
 
     move-result v2
 
     if-eqz v2, :cond_8
 
-    .line 1019
     const/16 v16, 0x1
 
-    .line 1021
     :cond_8
-    add-int/lit8 v30, v30, -0x1
+    move-object v7, v8
 
-    .line 1022
     goto :goto_3
+
+    :cond_after_shrink
+    move-object/from16 v0, v29
+
+    iget v2, v0, Landroid/graphics/Point;->y:I
+
+    const/4 v3, 0x7
+
+    if-ge v2, v3, :cond_9
+
+    move-object/from16 v0, v32
+
+    iget v2, v0, Landroid/graphics/Point;->y:I
+
+    if-lt v2, v3, :cond_9
+
+    move-object/from16 v0, p0
+
+    move-object/from16 v1, v32
+
+    invoke-static {v0, v1}, Lnet/oneplus/h2launcher/model/GridSizeMigrationTask;->expandClockWidgetForTallGrid(Landroid/content/Context;Landroid/graphics/Point;)Z
+
+    move-result v2
+
+    if-eqz v2, :cond_9
+
+    const/16 v16, 0x1
 
     .line 1025
     .end local v6    # "widgetMinSize":Ljava/util/HashMap;, "Ljava/util/HashMap<Ljava/lang/String;Landroid/graphics/Point;>;"
-    .end local v7    # "stepSourceSize":Landroid/graphics/Point;
+    .end local v7    # "curSize":Landroid/graphics/Point;
     .end local v8    # "stepTargetSize":Landroid/graphics/Point;
-    .end local v18    # "gridSizeSteps":Ljava/util/ArrayList;, "Ljava/util/ArrayList<Landroid/graphics/Point;>;"
-    .end local v30    # "sourceSizeIndex":I
-    .end local v33    # "targetSizeIndex":I
+    .end local v29    # "sourceSize":Landroid/graphics/Point;
+    .end local v31    # "srcHotseatSize":Landroid/graphics/Point;
+    .end local v32    # "targetSize":Landroid/graphics/Point;
     :cond_9
     if-eqz v16, :cond_a
 
@@ -3746,6 +4062,42 @@
 
     if-ne v6, v7, :cond_not_custom_widget
 
+    iget v6, p0, Lnet/oneplus/h2launcher/model/GridSizeMigrationTask;->mTrgY:I
+
+    const/4 v7, 0x7
+
+    if-lt v6, v7, :cond_cw_target_2
+
+    const/4 v3, 0x3
+
+    goto :goto_cw_target_set
+
+    :cond_cw_target_2
+    const/4 v3, 0x2
+
+    :goto_cw_target_set
+    if-le v3, v6, :cond_cw_target_clamped
+
+    move v3, v6
+
+    :cond_cw_target_clamped
+    iget-boolean v6, p0, Lnet/oneplus/h2launcher/model/GridSizeMigrationTask;->mShouldRemoveY:Z
+
+    if-eqz v6, :cond_cw_row_ok
+
+    if-ge p2, v3, :cond_cw_row_ok
+
+    const v6, 0x7f7fffff    # Float.MAX_VALUE
+
+    const/4 v7, 0x0
+
+    aput v6, p4, v7
+
+    aput v6, p4, v8
+
+    return-object v0
+
+    :cond_cw_row_ok
     iget v6, v1, Lnet/oneplus/h2launcher/model/GridSizeMigrationTask$DbEntry;->spanX:I
 
     iget v7, p0, Lnet/oneplus/h2launcher/model/GridSizeMigrationTask;->mTrgX:I
@@ -3755,15 +4107,8 @@
     iput v7, v1, Lnet/oneplus/h2launcher/model/GridSizeMigrationTask$DbEntry;->spanX:I
 
     :cond_cw_spanx_ok
-    iget v6, v1, Lnet/oneplus/h2launcher/model/GridSizeMigrationTask$DbEntry;->spanY:I
+    iput v3, v1, Lnet/oneplus/h2launcher/model/GridSizeMigrationTask$DbEntry;->spanY:I
 
-    iget v7, p0, Lnet/oneplus/h2launcher/model/GridSizeMigrationTask;->mTrgY:I
-
-    if-le v6, v7, :cond_cw_spany_ok
-
-    iput v7, v1, Lnet/oneplus/h2launcher/model/GridSizeMigrationTask$DbEntry;->spanY:I
-
-    :cond_cw_spany_ok
     iget v6, v1, Lnet/oneplus/h2launcher/model/GridSizeMigrationTask$DbEntry;->cellX:I
 
     if-ltz v6, :cond_cw_reset_x

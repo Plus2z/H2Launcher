@@ -487,6 +487,8 @@
 
 .field public static final layout_4x5:I = 0x7f110206
 
+.field public static final layout_4x7:I = 0x7f110207
+
 .field public static final layout_subtitle:I = 0x7f1101be
 
 .field public static final layout_title:I = 0x7f1101bd
@@ -658,6 +660,12 @@
 .field public static final parentPanel:I = 0x7f11007e
 
 .field public static final pin:I = 0x7f110046
+
+.field public static final portrait_blur_mask_box:I = 0x7f110208
+
+.field public static final portrait_blur_mask_icon:I = 0x7f110209
+
+.field public static final portrait_blur_mask_switch:I = 0x7f11020a
 
 .field public static final prefs:I = 0x7f110198
 
