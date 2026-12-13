@@ -25,7 +25,7 @@
 
 .field private static final RECYCLER_VIEW_NUM_COLUMNS:I = 0x5
 
-.field private static final SEARCH_BAIDU_WEBSITE:Ljava/lang/String; = "http://m.baidu.com/s?from=1011934f&word="
+.field private static final SEARCH_BAIDU_WEBSITE:Ljava/lang/String; = "https://m.baidu.com/s?from=1011934f&word="
 
 .field private static final TAG:Ljava/lang/String; = "SearchResultAdapter"
 

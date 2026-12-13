@@ -45,7 +45,7 @@
     <uses-permission android:name="android.permission.SET_WALLPAPER_COMPONENT"/>
     <uses-permission android:name="android.permission.DEVICE_POWER"/>
     <meta-data android:name="android.support.VERSION" android:value="26.0.0-alpha1"/>
-    <application android:allowBackup="@bool/enable_backup" android:backupAgent="net.oneplus.h2launcher.LauncherBackupAgentHelper" android:hardwareAccelerated="true" android:icon="@drawable/ic_launcher_home" android:label="@string/application_name_oneplus" android:largeHeap="@bool/config_largeHeap" android:name="net.oneplus.h2launcher.LauncherApplication" android:restoreAnyVersion="true" android:supportsRtl="true">
+    <application android:allowBackup="@bool/enable_backup" android:backupAgent="net.oneplus.h2launcher.LauncherBackupAgentHelper" android:hardwareAccelerated="true" android:icon="@drawable/ic_launcher_home" android:label="@string/application_name_oneplus" android:largeHeap="@bool/config_largeHeap" android:name="net.oneplus.h2launcher.LauncherApplication" android:restoreAnyVersion="true" android:supportsRtl="true" android:usesCleartextTraffic="false">
         <meta-data android:name="use_common_accent_color" android:value="true"/>
         <activity android:clearTaskOnLaunch="true" android:configChanges="mcc|mnc|orientation|screenLayout|screenSize" android:enabled="true" android:excludeFromRecents="true" android:exported="true" android:launchMode="singleTask" android:name="net.oneplus.h2launcher.Launcher" android:resumeWhilePausing="true" android:screenOrientation="nosensor" android:stateNotNeeded="true" android:taskAffinity="" android:theme="@style/MainTheme" android:windowSoftInputMode="adjustPan">
             <intent-filter>

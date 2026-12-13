@@ -114,6 +114,11 @@
 
     .line 521
     .local v2, "keyWord":Ljava/lang/String;
+    if-nez v2, :cond_0
+
+    const-string v2, ""
+
+    :cond_0
     new-instance v1, Landroid/content/Intent;
 
     const-string v3, "android.intent.action.VIEW"
@@ -122,13 +127,17 @@
 
     invoke-direct {v4}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v5, "http://m.baidu.com/s?from=1011934f&word="
+    const-string v5, "https://m.baidu.com/s?from=1011934f&word="
 
     invoke-virtual {v4, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     move-result-object v4
 
-    invoke-virtual {v4, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-static {v2}, Landroid/net/Uri;->encode(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v5
+
+    invoke-virtual {v4, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     move-result-object v4
 
