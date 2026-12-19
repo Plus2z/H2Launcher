@@ -32,15 +32,16 @@ find_aapt2() {
     return 0
   fi
 
-  local sdk_root="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
-  if [ -d "${sdk_root}/build-tools" ]; then
-    local found
-    found="$(find "${sdk_root}/build-tools" -maxdepth 2 -type f -name aapt2 2>/dev/null | sort -V | tail -n 1 || true)"
-    if [ -n "$found" ]; then
-      printf '%s\n' "$found"
-      return 0
+  local sdk_root found
+  for sdk_root in "${ANDROID_HOME:-}" "${ANDROID_SDK_ROOT:-}" "/usr/local/lib/android/sdk" "${HOME}/Android/Sdk"; do
+    if [ -n "$sdk_root" ] && [ -d "${sdk_root}/build-tools" ]; then
+      found="$(find "${sdk_root}/build-tools" -maxdepth 2 -type f -name aapt2 2>/dev/null | sort -V | tail -n 1 || true)"
+      if [ -n "$found" ]; then
+        printf '%s\n' "$found"
+        return 0
+      fi
     fi
-  fi
+  done
 
   return 1
 }
@@ -55,14 +56,17 @@ if [ -n "$AAPT2_BIN" ]; then
 
   grep -q "package: name='net.oneplus.h2launcher'" <<<"$BADGING" || {
     echo "错误: 包名校验失败，未匹配 net.oneplus.h2launcher" >&2
+    printf '%s\n' "$BADGING" | head -n 10 >&2
     exit 1
   }
-  grep -q "sdkVersion:'26'" <<<"$BADGING" || {
+  grep -qE "^(minSdkVersion|sdkVersion):'26'" <<<"$BADGING" || {
     echo "错误: minSdkVersion 校验失败，期望 26" >&2
+    printf '%s\n' "$BADGING" | head -n 10 >&2
     exit 1
   }
   grep -q "targetSdkVersion:'26'" <<<"$BADGING" || {
     echo "错误: targetSdkVersion 校验失败，期望 26" >&2
+    printf '%s\n' "$BADGING" | head -n 10 >&2
     exit 1
   }
 
@@ -73,11 +77,11 @@ if [ -n "$AAPT2_BIN" ]; then
 
   # Launcher declares CATEGORY_HOME (not CATEGORY_LAUNCHER), so verify via xmltree
   XMLTREE="$("$AAPT2_BIN" dump xmltree "$APK_PATH" --file AndroidManifest.xml)"
-  grep -q "net.oneplus.h2launcher.Launcher" <<<"$XMLTREE" || {
+  grep -q '"net.oneplus.h2launcher.Launcher"' <<<"$XMLTREE" || {
     echo "错误: AndroidManifest.xml 中未找到 net.oneplus.h2launcher.Launcher" >&2
     exit 1
   }
-  grep -q "android.intent.category.HOME" <<<"$XMLTREE" || {
+  grep -q '"android.intent.category.HOME"' <<<"$XMLTREE" || {
     echo "错误: AndroidManifest.xml 中未找到 android.intent.category.HOME" >&2
     exit 1
   }
