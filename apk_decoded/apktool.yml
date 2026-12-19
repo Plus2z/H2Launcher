@@ -16,6 +16,7 @@ doNotCompress:
 - arsc
 - jpg
 - png
+- webp
 - themes/oneplus_1/color.net.oneplus.h2launcher.apk
 - themes/oneplus_10/color.net.oneplus.h2launcher.apk
 - themes/oneplus_11/color.net.oneplus.h2launcher.apk
