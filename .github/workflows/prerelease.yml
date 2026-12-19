@@ -1,0 +1,115 @@
+name: Pre-release Build (main)
+
+on:
+  push:
+    branches:
+      - main
+    paths-ignore:
+      - 'README.md'
+      - 'card_home.png'
+  workflow_dispatch:
+
+concurrency:
+  group: prerelease-main
+  cancel-in-progress: true
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-prerelease:
+    name: Build & Update Rolling Pre-release
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup APK build tools
+        uses: ./.github/actions/setup-apk-tools
+
+      - name: Build and sign pre-release APK
+        run: |
+          set -euo pipefail
+          chmod +x build_apk.sh
+          ./build_apk.sh r-prerelease
+          mv -f H2Launcher_1.6.1-android16-preview-r-prerelease.apk \
+            H2Launcher_1.6.1-android16-preview-prerelease.apk
+          if [ -f H2Launcher_1.6.1-android16-preview-r-prerelease.apk.idsig ]; then
+            mv -f H2Launcher_1.6.1-android16-preview-r-prerelease.apk.idsig \
+              H2Launcher_1.6.1-android16-preview-prerelease.apk.idsig
+          fi
+
+      - name: Verify APK signature, alignment and manifest
+        id: verify
+        run: |
+          set -euo pipefail
+          chmod +x .github/scripts/verify_apk.sh
+          ./.github/scripts/verify_apk.sh H2Launcher_1.6.1-android16-preview-prerelease.apk
+
+      - name: Generate SHA256SUMS.txt and release notes
+        env:
+          APK_SIZE_MB: ${{ steps.verify.outputs.apk_size_mb }}
+          APK_SHA256: ${{ steps.verify.outputs.apk_sha256 }}
+        run: |
+          set -euo pipefail
+          APK_NAME="H2Launcher_1.6.1-android16-preview-prerelease.apk"
+          sha256sum "$APK_NAME" > SHA256SUMS.txt
+
+          SHORT_SHA="$(git rev-parse --short HEAD)"
+          BUILD_DATE="$(date -u '+%Y-%m-%d %H:%M UTC')"
+          LAST_TAG="$(git tag -l 'H2Launcher_1.6.1-android16-preview-r*' | sort -V | tail -n 1 || true)"
+
+          if [ -n "$LAST_TAG" ]; then
+            CHANGES="$(git log --no-merges --pretty=format:'- %h %s' "${LAST_TAG}..HEAD" || true)"
+            RANGE_DESC="自 \`${LAST_TAG}\` 以来的提交记录"
+          else
+            CHANGES="$(git log --no-merges -n 10 --pretty=format:'- %h %s')"
+            RANGE_DESC="最近 10 条提交记录"
+          fi
+
+          if [ -z "$CHANGES" ]; then
+            CHANGES="- 当前与基准提交一致，无新增提交"
+          fi
+
+          cat > prerelease_notes.md <<EOF
+          > **滚动预发布版（Pre-release）**：每次合入 \`main\` 自动构建并覆盖更新，不占用正式版本号。
+          > 正式版本请手动推送 \`H2Launcher_1.6.1-android16-preview-r*\` Tag 或手动触发 \`Release APK\` 工作流。
+
+          - **构建提交**: \`${SHORT_SHA}\`
+          - **构建时间**: ${BUILD_DATE}
+          - **APK 文件**: \`${APK_NAME}\` (${APK_SIZE_MB} MiB)
+          - **SHA-256**: \`${APK_SHA256}\`
+          - **签名说明**: 沿用 \`uber-apk-signer 1.3.0\` 内置调试签名，可直接覆盖安装
+
+          ### ${RANGE_DESC}
+
+          ${CHANGES}
+
+          ### 安装命令（Android 14+ / 16）
+
+          \`\`\`bash
+          adb install --bypass-low-target-sdk-block -r ${APK_NAME}
+          \`\`\`
+          EOF
+
+      - name: Force-update rolling prerelease tag
+        run: |
+          set -euo pipefail
+          git tag -f prerelease HEAD
+          git push origin refs/tags/prerelease --force
+
+      - name: Publish rolling Pre-release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: prerelease
+          name: 'H2Launcher 1.6.1 Android 16 预发布版 (main)'
+          prerelease: true
+          make_latest: 'false'
+          body_path: prerelease_notes.md
+          files: |
+            H2Launcher_1.6.1-android16-preview-prerelease.apk
+            SHA256SUMS.txt
