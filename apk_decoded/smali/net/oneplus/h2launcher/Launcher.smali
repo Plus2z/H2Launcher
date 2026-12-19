@@ -1826,6 +1826,11 @@
     .line 2095
     iget-object v0, p0, Lnet/oneplus/h2launcher/Launcher;->mDefaultKeySsb:Landroid/text/SpannableStringBuilder;
 
+    if-nez v0, :cond_has_ssb
+
+    return-void
+
+    :cond_has_ssb
     invoke-virtual {v0}, Landroid/text/SpannableStringBuilder;->clear()V
 
     .line 2096
@@ -22463,6 +22468,8 @@
 
     .line 2728
     iget-object v1, p0, Lnet/oneplus/h2launcher/Launcher;->mWorkspace:Lnet/oneplus/h2launcher/Workspace;
+
+    if-eqz v1, :cond_0
 
     invoke-virtual {v1}, Lnet/oneplus/h2launcher/Workspace;->getViewTreeObserver()Landroid/view/ViewTreeObserver;
 

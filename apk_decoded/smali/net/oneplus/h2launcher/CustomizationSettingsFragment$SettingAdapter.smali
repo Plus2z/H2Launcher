@@ -332,6 +332,67 @@
 
     invoke-virtual {v2, v5}, Landroid/widget/Switch;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
+    iget v2, v0, Lnet/oneplus/h2launcher/CustomizationSettingsFragment$SettingEntry;->type:I
+
+    const/16 v5, 0x9
+
+    if-ne v2, v5, :cond_row_enabled
+
+    iget-object v2, p0, Lnet/oneplus/h2launcher/CustomizationSettingsFragment$SettingAdapter;->this$0:Lnet/oneplus/h2launcher/CustomizationSettingsFragment;
+
+    invoke-virtual {v2}, Lnet/oneplus/h2launcher/CustomizationSettingsFragment;->getContext()Landroid/content/Context;
+
+    move-result-object v2
+
+    invoke-static {v2}, Lnet/oneplus/h2launcher/Utilities;->isDesktopGrid4x7(Landroid/content/Context;)Z
+
+    move-result v2
+
+    if-eqz v2, :cond_row_enabled
+
+    iget-object v2, p1, Lnet/oneplus/h2launcher/CustomizationSettingsFragment$SettingAdapter$ViewHolder;->mRowLayout:Landroid/widget/RelativeLayout;
+
+    if-eqz v2, :cond_lock_switch
+
+    invoke-virtual {v2, v3}, Landroid/widget/RelativeLayout;->setEnabled(Z)V
+
+    const/high16 v5, 0x3f000000    # 0.5f
+
+    invoke-virtual {v2, v5}, Landroid/widget/RelativeLayout;->setAlpha(F)V
+
+    :cond_lock_switch
+    iget-object v2, p1, Lnet/oneplus/h2launcher/CustomizationSettingsFragment$SettingAdapter$ViewHolder;->mSwitch:Landroid/widget/Switch;
+
+    const/4 v5, 0x1
+
+    invoke-virtual {v2, v5}, Landroid/widget/Switch;->setChecked(Z)V
+
+    invoke-virtual {v2, v3}, Landroid/widget/Switch;->setEnabled(Z)V
+
+    goto :goto_after_lock
+
+    :cond_row_enabled
+    iget-object v2, p1, Lnet/oneplus/h2launcher/CustomizationSettingsFragment$SettingAdapter$ViewHolder;->mRowLayout:Landroid/widget/RelativeLayout;
+
+    if-eqz v2, :cond_unlock_switch
+
+    const/4 v5, 0x1
+
+    invoke-virtual {v2, v5}, Landroid/widget/RelativeLayout;->setEnabled(Z)V
+
+    const/high16 v5, 0x3f800000    # 1.0f
+
+    invoke-virtual {v2, v5}, Landroid/widget/RelativeLayout;->setAlpha(F)V
+
+    :cond_unlock_switch
+    iget-object v2, p1, Lnet/oneplus/h2launcher/CustomizationSettingsFragment$SettingAdapter$ViewHolder;->mSwitch:Landroid/widget/Switch;
+
+    const/4 v5, 0x1
+
+    invoke-virtual {v2, v5}, Landroid/widget/Switch;->setEnabled(Z)V
+
+    :goto_after_lock
+
     .line 222
     invoke-virtual {p0}, Lnet/oneplus/h2launcher/CustomizationSettingsFragment$SettingAdapter;->getItemCount()I
 

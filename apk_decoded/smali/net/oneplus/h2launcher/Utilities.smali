@@ -4151,56 +4151,14 @@
 .end method
 
 .method public static getIconTopOffset(Landroid/content/Context;Lnet/oneplus/h2launcher/ItemInfo;)I
-    .locals 6
+    .locals 1
     .param p0, "context"    # Landroid/content/Context;
     .param p1, "itemInfo"    # Lnet/oneplus/h2launcher/ItemInfo;
 
     .prologue
     const/4 v0, 0x0
 
-    .line 1404
-    invoke-static {p0}, Lnet/oneplus/h2launcher/Utilities;->isBangsScreen(Landroid/content/Context;)Z
-
-    move-result v1
-
-    if-nez v1, :cond_1
-
-    .line 1416
-    :cond_0
-    :goto_0
     return v0
-
-    .line 1408
-    :cond_1
-    if-eqz p1, :cond_0
-
-    iget-wide v2, p1, Lnet/oneplus/h2launcher/ItemInfo;->container:J
-
-    const-wide/16 v4, -0x64
-
-    cmp-long v1, v2, v4
-
-    if-nez v1, :cond_0
-
-    .line 1412
-    sget v0, Lnet/oneplus/h2launcher/Utilities;->sBangsScreenDesktopIconTopOffset:I
-
-    if-nez v0, :cond_2
-
-    .line 1413
-    const v0, 0x7f0c022d
-
-    invoke-static {p0, v0}, Lnet/oneplus/h2launcher/Utilities;->getDimensionPixelNormalized(Landroid/content/Context;I)I
-
-    move-result v0
-
-    sput v0, Lnet/oneplus/h2launcher/Utilities;->sBangsScreenDesktopIconTopOffset:I
-
-    .line 1416
-    :cond_2
-    sget v0, Lnet/oneplus/h2launcher/Utilities;->sBangsScreenDesktopIconTopOffset:I
-
-    goto :goto_0
 .end method
 
 .method public static getOneplusPermissionState(Landroid/content/Context;)I
@@ -7414,6 +7372,17 @@
     return v1
 
     :cond_0
+    invoke-static {p0}, Lnet/oneplus/h2launcher/Utilities;->isDesktopGrid4x7(Landroid/content/Context;)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_not_4x7
+
+    const/4 v1, 0x1
+
+    return v1
+
+    :cond_not_4x7
     const-string v2, "gesture_settings"
 
     invoke-virtual {p0, v2, v1}, Landroid/content/Context;->getSharedPreferences(Ljava/lang/String;I)Landroid/content/SharedPreferences;
@@ -7427,6 +7396,40 @@
     move-result v1
 
     return v1
+.end method
+
+.method public static isDesktopGrid4x7(Landroid/content/Context;)Z
+    .locals 3
+    .param p0, "context"    # Landroid/content/Context;
+
+    .prologue
+    const/4 v0, 0x0
+
+    if-nez p0, :cond_0
+
+    return v0
+
+    :cond_0
+    invoke-static {p0}, Lnet/oneplus/h2launcher/Utilities;->getDesktopGridColumns(Landroid/content/Context;)I
+
+    move-result v1
+
+    const/4 v2, 0x4
+
+    if-ne v1, v2, :cond_1
+
+    invoke-static {p0}, Lnet/oneplus/h2launcher/Utilities;->getDesktopGridRows(Landroid/content/Context;)I
+
+    move-result v1
+
+    const/4 v2, 0x7
+
+    if-ne v1, v2, :cond_1
+
+    const/4 v0, 0x1
+
+    :cond_1
+    return v0
 .end method
 
 .method public static getDesktopGridColumns(Landroid/content/Context;)I
@@ -7484,8 +7487,6 @@
     .prologue
     const/4 v4, 0x5
 
-    const/4 v3, 0x7
-
     if-nez p0, :cond_0
 
     return v4
@@ -7505,17 +7506,24 @@
 
     move-result v1
 
+    const/4 v3, 0x6
+
+    if-eq v1, v3, :cond_check_cols
+
+    const/4 v3, 0x7
+
     if-ne v1, v3, :cond_1
 
+    :cond_check_cols
     invoke-static {p0}, Lnet/oneplus/h2launcher/Utilities;->getDesktopGridColumns(Landroid/content/Context;)I
 
     move-result v2
 
-    const/4 v1, 0x4
+    const/4 v3, 0x4
 
-    if-ne v2, v1, :cond_1
+    if-ne v2, v3, :cond_1
 
-    return v3
+    return v1
 
     :cond_1
     return v4

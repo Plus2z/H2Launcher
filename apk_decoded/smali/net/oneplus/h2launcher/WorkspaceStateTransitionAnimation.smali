@@ -1151,6 +1151,42 @@
 
     .line 349
     .local v31, "pageIndicator":Landroid/view/View;
+    if-eqz v31, :cond_after_pi_state
+
+    move-object/from16 v2, v31
+
+    move-object/from16 v0, p1
+
+    iget-boolean v3, v0, Lnet/oneplus/h2launcher/TransitionStates;->stateIsOverview:Z
+
+    if-nez v3, :cond_pi_edit_on
+
+    iget-boolean v3, v0, Lnet/oneplus/h2launcher/TransitionStates;->stateIsSpringLoaded:Z
+
+    if-eqz v3, :cond_pi_check_normal
+
+    :cond_pi_edit_on
+    const/4 v3, 0x1
+
+    invoke-virtual {v2, v3}, Lnet/oneplus/h2launcher/PageIndicator;->setEditModeVisible(Z)V
+
+    goto :cond_after_pi_state
+
+    :cond_pi_check_normal
+    iget-boolean v3, v0, Lnet/oneplus/h2launcher/TransitionStates;->stateIsNormal:Z
+
+    if-eqz v3, :cond_pi_hide_now
+
+    const/4 v3, 0x0
+
+    invoke-virtual {v2, v3}, Lnet/oneplus/h2launcher/PageIndicator;->setEditModeVisible(Z)V
+
+    goto :cond_after_pi_state
+
+    :cond_pi_hide_now
+    invoke-virtual {v2}, Lnet/oneplus/h2launcher/PageIndicator;->hideOverlayImmediate()V
+
+    :cond_after_pi_state
     move-object/from16 v0, p0
 
     iget-object v2, v0, Lnet/oneplus/h2launcher/WorkspaceStateTransitionAnimation;->mLauncher:Lnet/oneplus/h2launcher/Launcher;
@@ -1600,41 +1636,8 @@
     .end local v13    # "cl":Lnet/oneplus/h2launcher/CellLayout;
     .end local v14    # "currentAlpha":F
     :cond_2b
-    if-eqz v31, :cond_30
+    goto/16 :cond_30
 
-    .line 414
-    new-instance v2, Lnet/oneplus/h2launcher/LauncherViewPropertyAnimator;
-
-    move-object/from16 v0, v31
-
-    invoke-direct {v2, v0}, Lnet/oneplus/h2launcher/LauncherViewPropertyAnimator;-><init>(Landroid/view/View;)V
-
-    .line 415
-    move/from16 v0, v18
-
-    invoke-virtual {v2, v0}, Lnet/oneplus/h2launcher/LauncherViewPropertyAnimator;->alpha(F)Lnet/oneplus/h2launcher/LauncherViewPropertyAnimator;
-
-    move-result-object v2
-
-    invoke-virtual {v2}, Lnet/oneplus/h2launcher/LauncherViewPropertyAnimator;->withLayer()Lnet/oneplus/h2launcher/LauncherViewPropertyAnimator;
-
-    move-result-object v32
-
-    .line 416
-    .local v32, "pageIndicatorAlpha":Landroid/animation/Animator;
-    new-instance v2, Lnet/oneplus/h2launcher/AlphaUpdateListener;
-
-    move-object/from16 v0, v31
-
-    move/from16 v1, p6
-
-    invoke-direct {v2, v0, v1}, Lnet/oneplus/h2launcher/AlphaUpdateListener;-><init>(Landroid/view/View;Z)V
-
-    move-object/from16 v0, v32
-
-    invoke-virtual {v0, v2}, Landroid/animation/Animator;->addListener(Landroid/animation/Animator$AnimatorListener;)V
-
-    .line 424
     :goto_13
     if-eqz v22, :cond_31
 
@@ -2116,23 +2119,6 @@
 
     .line 517
     :cond_36
-    if-eqz v31, :cond_37
-
-    .line 518
-    move-object/from16 v0, v31
-
-    move/from16 v1, v18
-
-    invoke-virtual {v0, v1}, Landroid/view/View;->setAlpha(F)V
-
-    .line 519
-    move-object/from16 v0, v31
-
-    move/from16 v1, p6
-
-    invoke-static {v0, v1}, Lnet/oneplus/h2launcher/AlphaUpdateListener;->updateVisibility(Landroid/view/View;Z)V
-
-    .line 521
     :cond_37
     move-object/from16 v0, p0
 

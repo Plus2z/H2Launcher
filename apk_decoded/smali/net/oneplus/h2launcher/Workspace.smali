@@ -5191,7 +5191,7 @@
 
     sub-float/2addr v8, v4
 
-    invoke-virtual {v3, v8}, Lnet/oneplus/h2launcher/PageIndicator;->setAlpha(F)V
+    invoke-virtual {v3, v8}, Lnet/oneplus/h2launcher/PageIndicator;->setQuickPageAlphaFactor(F)V
 
     .line 1926
     :cond_8
@@ -17452,6 +17452,15 @@
 
     .line 1410
     :goto_0
+    invoke-virtual {p0}, Lnet/oneplus/h2launcher/Workspace;->getPageIndicator()Lnet/oneplus/h2launcher/PageIndicator;
+
+    move-result-object v0
+
+    if-eqz v0, :cond_pi_shown
+
+    invoke-virtual {v0}, Lnet/oneplus/h2launcher/PageIndicator;->showForScroll()V
+
+    :cond_pi_shown
     return-void
 
     .line 1401
@@ -17585,6 +17594,15 @@
 
     .line 1447
     :cond_4
+    invoke-virtual {p0}, Lnet/oneplus/h2launcher/Workspace;->getPageIndicator()Lnet/oneplus/h2launcher/PageIndicator;
+
+    move-result-object v0
+
+    if-eqz v0, :cond_pi_scheduled
+
+    invoke-virtual {v0}, Lnet/oneplus/h2launcher/PageIndicator;->scheduleAutoHide()V
+
+    :cond_pi_scheduled
     return-void
 
     .line 1418
@@ -21340,7 +21358,7 @@
     const/4 v3, 0x0
 
     :goto_child
-    if-ge v3, v0, :cond_next_page
+    if-ge v3, v0, :cond_page_relayout
 
     invoke-virtual {v1, v3}, Lnet/oneplus/h2launcher/ShortcutAndWidgetContainer;->getChildAt(I)Landroid/view/View;
 
@@ -21381,6 +21399,11 @@
     invoke-virtual {v7, v6}, Lnet/oneplus/h2launcher/FolderIcon;->setTextVisible(Z)V
 
     goto :cond_next_child
+
+    :cond_page_relayout
+    invoke-virtual {v1}, Lnet/oneplus/h2launcher/ShortcutAndWidgetContainer;->requestLayout()V
+
+    invoke-virtual {v4}, Lnet/oneplus/h2launcher/CellLayout;->requestLayout()V
 
     :cond_next_page
     add-int/lit8 v2, v2, 0x1

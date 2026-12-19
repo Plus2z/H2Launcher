@@ -242,7 +242,7 @@
     .prologue
     const-wide/16 v4, 0xaf
 
-    const/high16 v3, 0x3f800000    # 1.0f
+    const v3, 0x3ee66666    # 0.45f
 
     const/4 v2, 0x0
 

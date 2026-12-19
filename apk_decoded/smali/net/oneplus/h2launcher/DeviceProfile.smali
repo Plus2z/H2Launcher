@@ -1472,6 +1472,272 @@
     return v0
 .end method
 
+.method private computeH2WorkspacePadding(Landroid/graphics/Rect;II)V
+    .locals 12
+    .param p1, "padding"    # Landroid/graphics/Rect;
+    .param p2, "left"    # I
+    .param p3, "right"    # I
+
+    .prologue
+    const/4 v11, 0x0
+
+    iget-object v0, p0, Lnet/oneplus/h2launcher/DeviceProfile;->inv:Lnet/oneplus/h2launcher/InvariantDeviceProfile;
+
+    iget v1, v0, Lnet/oneplus/h2launcher/InvariantDeviceProfile;->numColumns:I
+
+    iget v2, v0, Lnet/oneplus/h2launcher/InvariantDeviceProfile;->numRows:I
+
+    if-lez v1, :cond_fallback
+
+    if-lez v2, :cond_fallback
+
+    iget v0, p0, Lnet/oneplus/h2launcher/DeviceProfile;->availableHeightPx:I
+
+    if-gtz v0, :cond_compute
+
+    :cond_fallback
+    invoke-virtual {p1, p2, v11, p3, v11}, Landroid/graphics/Rect;->set(IIII)V
+
+    return-void
+
+    :cond_compute
+    iget-object v0, p0, Lnet/oneplus/h2launcher/DeviceProfile;->mContext:Landroid/content/Context;
+
+    invoke-virtual {v0}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Landroid/content/res/Resources;->getDisplayMetrics()Landroid/util/DisplayMetrics;
+
+    move-result-object v0
+
+    iget v3, v0, Landroid/util/DisplayMetrics;->density:F
+
+    # innerW = max(0, availableWidthPx - left - right)
+    iget v0, p0, Lnet/oneplus/h2launcher/DeviceProfile;->availableWidthPx:I
+
+    sub-int/2addr v0, p2
+
+    sub-int/2addr v0, p3
+
+    invoke-static {v11, v0}, Ljava/lang/Math;->max(II)I
+
+    move-result v0
+
+    # cellW = innerW / cols
+    div-int v4, v0, v1
+
+    # visualIconPx = round(iconSizePx * iconScale)
+    iget-object v0, p0, Lnet/oneplus/h2launcher/DeviceProfile;->mContext:Landroid/content/Context;
+
+    invoke-static {v0}, Lnet/oneplus/h2launcher/Utilities;->getIconScaleValue(Landroid/content/Context;)F
+
+    move-result v0
+
+    iget v5, p0, Lnet/oneplus/h2launcher/DeviceProfile;->iconSizePx:I
+
+    int-to-float v5, v5
+
+    mul-float/2addr v5, v0
+
+    invoke-static {v5}, Ljava/lang/Math;->round(F)I
+
+    move-result v5
+
+    # G = max(0, cellW - visualIconPx)
+    sub-int/2addr v4, v5
+
+    invoke-static {v11, v4}, Ljava/lang/Math;->max(II)I
+
+    move-result v4
+
+    # isNoLabel = Utilities.isHideIconLabelEnabled(mContext)
+    iget-object v0, p0, Lnet/oneplus/h2launcher/DeviceProfile;->mContext:Landroid/content/Context;
+
+    invoke-static {v0}, Lnet/oneplus/h2launcher/Utilities;->isHideIconLabelEnabled(Landroid/content/Context;)Z
+
+    move-result v6
+
+    # targetTop = clamp(round(1.1f * G), round(28dp), round(36dp))
+    const/high16 v0, 0x41e00000    # 28.0f
+
+    mul-float/2addr v0, v3
+
+    invoke-static {v0}, Ljava/lang/Math;->round(F)I
+
+    move-result v7
+
+    const/high16 v0, 0x42100000    # 36.0f
+
+    mul-float/2addr v0, v3
+
+    invoke-static {v0}, Ljava/lang/Math;->round(F)I
+
+    move-result v8
+
+    int-to-float v0, v4
+
+    const v9, 0x3f8ccccd    # 1.1f
+
+    mul-float/2addr v0, v9
+
+    invoke-static {v0}, Ljava/lang/Math;->round(F)I
+
+    move-result v0
+
+    invoke-static {v8, v0}, Ljava/lang/Math;->min(II)I
+
+    move-result v0
+
+    invoke-static {v7, v0}, Ljava/lang/Math;->max(II)I
+
+    move-result v7
+
+    # v7 = targetTop
+    if-eqz v6, :cond_bot_labeled
+
+    const/high16 v0, 0x41c00000    # 24.0f
+
+    mul-float/2addr v0, v3
+
+    invoke-static {v0}, Ljava/lang/Math;->round(F)I
+
+    move-result v8
+
+    const/high16 v0, 0x41e00000    # 28.0f
+
+    mul-float/2addr v0, v3
+
+    invoke-static {v0}, Ljava/lang/Math;->round(F)I
+
+    move-result v9
+
+    const/high16 v10, 0x3f400000    # 0.75f
+
+    goto :goto_bot_calc
+
+    :cond_bot_labeled
+    const/high16 v0, 0x41900000    # 18.0f
+
+    mul-float/2addr v0, v3
+
+    invoke-static {v0}, Ljava/lang/Math;->round(F)I
+
+    move-result v8
+
+    const/high16 v0, 0x41b00000    # 22.0f
+
+    mul-float/2addr v0, v3
+
+    invoke-static {v0}, Ljava/lang/Math;->round(F)I
+
+    move-result v9
+
+    const v10, 0x3f266666    # 0.65f
+
+    :goto_bot_calc
+    int-to-float v0, v4
+
+    mul-float/2addr v0, v10
+
+    invoke-static {v0}, Ljava/lang/Math;->round(F)I
+
+    move-result v0
+
+    invoke-static {v9, v0}, Ljava/lang/Math;->min(II)I
+
+    move-result v0
+
+    invoke-static {v8, v0}, Ljava/lang/Math;->max(II)I
+
+    move-result v8
+
+    # v8 = targetBottom; cHeight = isNoLabel ? visualIconPx : cellHeightPx
+    if-eqz v6, :cond_ch_labeled
+
+    move v0, v5
+
+    goto :goto_ch_done
+
+    :cond_ch_labeled
+    iget v0, p0, Lnet/oneplus/h2launcher/DeviceProfile;->cellHeightPx:I
+
+    :goto_ch_done
+    # v0 = cHeight, v2 = rows, v4 = estInternal
+    mul-int v3, v2, v0
+
+    const/4 v4, 0x0
+
+    const/4 v5, 0x1
+
+    if-le v2, v5, :cond_internal_done
+
+    iget v6, p0, Lnet/oneplus/h2launcher/DeviceProfile;->availableHeightPx:I
+
+    sub-int/2addr v6, v7
+
+    sub-int/2addr v6, v8
+
+    sub-int/2addr v6, v3
+
+    add-int/lit8 v9, v2, -0x1
+
+    mul-int/lit8 v9, v9, 0x2
+
+    div-int/2addr v6, v9
+
+    invoke-static {v11, v6}, Ljava/lang/Math;->max(II)I
+
+    move-result v4
+
+    :cond_internal_done
+    # padBottom = max(0, targetBottom - estInternal)
+    sub-int v5, v8, v4
+
+    invoke-static {v11, v5}, Ljava/lang/Math;->max(II)I
+
+    move-result v5
+
+    # padTop = max(targetTop - targetBottom, targetTop - estInternal)
+    sub-int v6, v7, v8
+
+    sub-int/2addr v7, v4
+
+    invoke-static {v6, v7}, Ljava/lang/Math;->max(II)I
+
+    move-result v6
+
+    # maxTotalPad = max(0, availableHeightPx - rows * cHeight)
+    iget v0, p0, Lnet/oneplus/h2launcher/DeviceProfile;->availableHeightPx:I
+
+    sub-int/2addr v0, v3
+
+    invoke-static {v11, v0}, Ljava/lang/Math;->max(II)I
+
+    move-result v0
+
+    add-int v7, v6, v5
+
+    if-le v7, v0, :cond_set_pad
+
+    div-int/lit8 v7, v0, 0x3
+
+    invoke-static {v5, v7}, Ljava/lang/Math;->min(II)I
+
+    move-result v5
+
+    sub-int/2addr v0, v5
+
+    invoke-static {v6, v0}, Ljava/lang/Math;->min(II)I
+
+    move-result v6
+
+    :cond_set_pad
+    invoke-virtual {p1, p2, v6, p3, v5}, Landroid/graphics/Rect;->set(IIII)V
+
+    return-void
+.end method
+
 .method public getWorkspacePadding(Z)Landroid/graphics/Rect;
     .locals 21
     .param p1, "isLayoutRtl"    # Z
@@ -1814,6 +2080,25 @@
 
     .line 356
     .local v15, "showSearchBar":Z
+    if-nez v14, :cond_standard_phone
+
+    if-nez v15, :cond_standard_phone
+
+    move-object/from16 v0, p0
+
+    iget v8, v0, Lnet/oneplus/h2launcher/DeviceProfile;->desiredWorkspaceLeftRightMarginPx:I
+
+    move-object/from16 v0, p0
+
+    iget v12, v0, Lnet/oneplus/h2launcher/DeviceProfile;->desiredWorkspaceLeftRightMarginPx:I
+
+    move-object/from16 v0, p0
+
+    invoke-direct {v0, v9, v8, v12}, Lnet/oneplus/h2launcher/DeviceProfile;->computeH2WorkspacePadding(Landroid/graphics/Rect;II)V
+
+    goto/16 :goto_0
+
+    :cond_standard_phone
     if-eqz v14, :cond_4
 
     move-object/from16 v0, p0
@@ -2406,6 +2691,7 @@
 
     add-int/2addr v11, v12
 
+    :goto_pi_margin_done
     iput v11, v4, Landroid/widget/FrameLayout$LayoutParams;->bottomMargin:I
 
     .line 551
@@ -2417,9 +2703,33 @@
     :cond_6
     move-object/from16 v0, p0
 
-    iget v11, v0, Lnet/oneplus/h2launcher/DeviceProfile;->pageIndicatorBottomMargin:I
+    iget-object v11, v0, Lnet/oneplus/h2launcher/DeviceProfile;->mContext:Landroid/content/Context;
 
-    goto :goto_3
+    invoke-virtual {v11}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
+
+    move-result-object v11
+
+    invoke-virtual {v11}, Landroid/content/res/Resources;->getDisplayMetrics()Landroid/util/DisplayMetrics;
+
+    move-result-object v11
+
+    iget v11, v11, Landroid/util/DisplayMetrics;->density:F
+
+    const/high16 v12, 0x41300000    # 11.0f
+
+    mul-float/2addr v11, v12
+
+    invoke-static {v11}, Ljava/lang/Math;->round(F)I
+
+    move-result v11
+
+    invoke-virtual/range {p0 .. p0}, Lnet/oneplus/h2launcher/DeviceProfile;->getVirtualKeyHeight()I
+
+    move-result v12
+
+    add-int/2addr v11, v12
+
+    goto :goto_pi_margin_done
 .end method
 
 .method shouldFadeAdjacentWorkspaceScreens()Z

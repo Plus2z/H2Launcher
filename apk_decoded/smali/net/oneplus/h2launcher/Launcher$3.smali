@@ -143,9 +143,29 @@
 
     iget-object v0, v0, Lnet/oneplus/h2launcher/Launcher;->mWorkspace:Lnet/oneplus/h2launcher/Workspace;
 
-    if-eqz v0, :goto_1
+    if-eqz v0, :cond_reapply_layout
 
     invoke-virtual {v0}, Lnet/oneplus/h2launcher/Workspace;->updateWorkspaceIconTextVisibility()V
+
+    :cond_reapply_layout
+    iget-object v0, p0, Lnet/oneplus/h2launcher/Launcher$3;->this$0:Lnet/oneplus/h2launcher/Launcher;
+
+    invoke-virtual {v0}, Lnet/oneplus/h2launcher/Launcher;->getDeviceProfile()Lnet/oneplus/h2launcher/DeviceProfile;
+
+    move-result-object v1
+
+    if-eqz v1, :cond_hide_label_req_layout
+
+    invoke-virtual {v1, v0}, Lnet/oneplus/h2launcher/DeviceProfile;->layout(Lnet/oneplus/h2launcher/Launcher;)V
+
+    :cond_hide_label_req_layout
+    iget-object v0, p0, Lnet/oneplus/h2launcher/Launcher$3;->this$0:Lnet/oneplus/h2launcher/Launcher;
+
+    iget-object v0, v0, Lnet/oneplus/h2launcher/Launcher;->mWorkspace:Lnet/oneplus/h2launcher/Workspace;
+
+    if-eqz v0, :goto_1
+
+    invoke-virtual {v0}, Lnet/oneplus/h2launcher/Workspace;->requestLayout()V
 
     goto :goto_1
 

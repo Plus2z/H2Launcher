@@ -77,6 +77,15 @@
     .local v5, "viewHolder":Lnet/oneplus/h2launcher/CustomizationSettingsFragment$SettingAdapter$ViewHolder;
     iget-object v4, v5, Lnet/oneplus/h2launcher/CustomizationSettingsFragment$SettingAdapter$ViewHolder;->mSwitch:Landroid/widget/Switch;
 
+    invoke-virtual {v4}, Landroid/widget/Switch;->isEnabled()Z
+
+    move-result v6
+
+    if-nez v6, :cond_row_switch_enabled
+
+    return-void
+
+    :cond_row_switch_enabled
     .line 258
     invoke-virtual {v4}, Landroid/widget/Switch;->isChecked()Z
 
@@ -123,7 +132,13 @@
     .line 260
     check-cast v4, Landroid/widget/Switch;
 
-    goto :goto_1
+    invoke-virtual {v4}, Landroid/widget/Switch;->isEnabled()Z
+
+    move-result v6
+
+    if-nez v6, :cond_0
+
+    return-void
 
     .line 267
     :cond_4
@@ -144,6 +159,33 @@
     .local v0, "entry":Lnet/oneplus/h2launcher/CustomizationSettingsFragment$SettingEntry;
     if-eqz v0, :cond_1
 
+    iget v6, v0, Lnet/oneplus/h2launcher/CustomizationSettingsFragment$SettingEntry;->type:I
+
+    const/16 v7, 0x9
+
+    if-ne v6, v7, :cond_toggle_entry
+
+    iget-object v6, p0, Lnet/oneplus/h2launcher/CustomizationSettingsFragment$SettingAdapter$ItemClick;->this$1:Lnet/oneplus/h2launcher/CustomizationSettingsFragment$SettingAdapter;
+
+    iget-object v6, v6, Lnet/oneplus/h2launcher/CustomizationSettingsFragment$SettingAdapter;->this$0:Lnet/oneplus/h2launcher/CustomizationSettingsFragment;
+
+    invoke-virtual {v6}, Lnet/oneplus/h2launcher/CustomizationSettingsFragment;->getContext()Landroid/content/Context;
+
+    move-result-object v6
+
+    invoke-static {v6}, Lnet/oneplus/h2launcher/Utilities;->isDesktopGrid4x7(Landroid/content/Context;)Z
+
+    move-result v6
+
+    if-eqz v6, :cond_toggle_entry
+
+    const/4 v6, 0x1
+
+    invoke-virtual {v4, v6}, Landroid/widget/Switch;->setChecked(Z)V
+
+    goto :goto_2
+
+    :cond_toggle_entry
     .line 270
     invoke-virtual {v4}, Landroid/widget/Switch;->isChecked()Z
 

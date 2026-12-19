@@ -20,7 +20,11 @@
 # instance fields
 .field private mActiveMarkerIndex:I
 
+.field private mAutoHideRunnable:Ljava/lang/Runnable;
+
 .field private mColor:I
+
+.field private mEditModeVisible:Z
 
 .field private mLayoutInflater:Landroid/view/LayoutInflater;
 
@@ -36,6 +40,10 @@
 .end field
 
 .field private mMaxWindowSize:I
+
+.field private mOverlayAlpha:F
+
+.field private mQuickPageAlphaFactor:F
 
 .field private mWindowRange:[I
 
@@ -148,6 +156,26 @@
     const-wide/16 v2, 0xaf
 
     invoke-virtual {v1, v2, v3}, Landroid/animation/LayoutTransition;->setDuration(J)V
+
+    iput-boolean v4, p0, Lnet/oneplus/h2launcher/PageIndicator;->mEditModeVisible:Z
+
+    const/4 v2, 0x0
+
+    iput v2, p0, Lnet/oneplus/h2launcher/PageIndicator;->mOverlayAlpha:F
+
+    const/high16 v2, 0x3f800000    # 1.0f
+
+    iput v2, p0, Lnet/oneplus/h2launcher/PageIndicator;->mQuickPageAlphaFactor:F
+
+    new-instance v2, Lnet/oneplus/h2launcher/PageIndicator$AutoHideRunnable;
+
+    invoke-direct {v2, p0}, Lnet/oneplus/h2launcher/PageIndicator$AutoHideRunnable;-><init>(Lnet/oneplus/h2launcher/PageIndicator;)V
+
+    iput-object v2, p0, Lnet/oneplus/h2launcher/PageIndicator;->mAutoHideRunnable:Ljava/lang/Runnable;
+
+    const/4 v2, 0x0
+
+    invoke-virtual {p0, v2}, Lnet/oneplus/h2launcher/PageIndicator;->setAlpha(F)V
 
     .line 91
     return-void
@@ -1221,4 +1249,233 @@
 
     .line 202
     return-void
+.end method
+
+.method protected onDetachedFromWindow()V
+    .locals 1
+
+    .prologue
+    iget-object v0, p0, Lnet/oneplus/h2launcher/PageIndicator;->mAutoHideRunnable:Ljava/lang/Runnable;
+
+    if-eqz v0, :cond_0
+
+    invoke-virtual {p0, v0}, Lnet/oneplus/h2launcher/PageIndicator;->removeCallbacks(Ljava/lang/Runnable;)Z
+
+    :cond_0
+    invoke-virtual {p0}, Lnet/oneplus/h2launcher/PageIndicator;->animate()Landroid/view/ViewPropertyAnimator;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Landroid/view/ViewPropertyAnimator;->cancel()V
+
+    invoke-super {p0}, Landroid/widget/LinearLayout;->onDetachedFromWindow()V
+
+    return-void
+.end method
+
+.method public showForScroll()V
+    .locals 4
+
+    .prologue
+    iget-object v0, p0, Lnet/oneplus/h2launcher/PageIndicator;->mAutoHideRunnable:Ljava/lang/Runnable;
+
+    if-eqz v0, :cond_0
+
+    invoke-virtual {p0, v0}, Lnet/oneplus/h2launcher/PageIndicator;->removeCallbacks(Ljava/lang/Runnable;)Z
+
+    :cond_0
+    invoke-virtual {p0}, Lnet/oneplus/h2launcher/PageIndicator;->animate()Landroid/view/ViewPropertyAnimator;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Landroid/view/ViewPropertyAnimator;->cancel()V
+
+    const v0, 0x3f59999a    # 0.85f
+
+    iput v0, p0, Lnet/oneplus/h2launcher/PageIndicator;->mOverlayAlpha:F
+
+    iget v1, p0, Lnet/oneplus/h2launcher/PageIndicator;->mQuickPageAlphaFactor:F
+
+    mul-float/2addr v0, v1
+
+    invoke-virtual {p0}, Lnet/oneplus/h2launcher/PageIndicator;->animate()Landroid/view/ViewPropertyAnimator;
+
+    move-result-object v1
+
+    invoke-virtual {v1, v0}, Landroid/view/ViewPropertyAnimator;->alpha(F)Landroid/view/ViewPropertyAnimator;
+
+    move-result-object v1
+
+    const-wide/16 v2, 0x96
+
+    invoke-virtual {v1, v2, v3}, Landroid/view/ViewPropertyAnimator;->setDuration(J)Landroid/view/ViewPropertyAnimator;
+
+    move-result-object v1
+
+    invoke-virtual {v1}, Landroid/view/ViewPropertyAnimator;->start()V
+
+    return-void
+.end method
+
+.method public scheduleAutoHide()V
+    .locals 4
+
+    .prologue
+    iget-boolean v0, p0, Lnet/oneplus/h2launcher/PageIndicator;->mEditModeVisible:Z
+
+    if-eqz v0, :cond_0
+
+    return-void
+
+    :cond_0
+    iget-object v0, p0, Lnet/oneplus/h2launcher/PageIndicator;->mAutoHideRunnable:Ljava/lang/Runnable;
+
+    if-eqz v0, :cond_1
+
+    invoke-virtual {p0, v0}, Lnet/oneplus/h2launcher/PageIndicator;->removeCallbacks(Ljava/lang/Runnable;)Z
+
+    const-wide/16 v2, 0x44c
+
+    invoke-virtual {p0, v0, v2, v3}, Lnet/oneplus/h2launcher/PageIndicator;->postDelayed(Ljava/lang/Runnable;J)Z
+
+    :cond_1
+    return-void
+.end method
+
+.method public fadeOutOverlay()V
+    .locals 4
+
+    .prologue
+    iget-boolean v0, p0, Lnet/oneplus/h2launcher/PageIndicator;->mEditModeVisible:Z
+
+    if-eqz v0, :cond_0
+
+    return-void
+
+    :cond_0
+    const/4 v0, 0x0
+
+    iput v0, p0, Lnet/oneplus/h2launcher/PageIndicator;->mOverlayAlpha:F
+
+    invoke-virtual {p0}, Lnet/oneplus/h2launcher/PageIndicator;->animate()Landroid/view/ViewPropertyAnimator;
+
+    move-result-object v1
+
+    invoke-virtual {v1}, Landroid/view/ViewPropertyAnimator;->cancel()V
+
+    invoke-virtual {p0}, Lnet/oneplus/h2launcher/PageIndicator;->animate()Landroid/view/ViewPropertyAnimator;
+
+    move-result-object v1
+
+    invoke-virtual {v1, v0}, Landroid/view/ViewPropertyAnimator;->alpha(F)Landroid/view/ViewPropertyAnimator;
+
+    move-result-object v1
+
+    const-wide/16 v2, 0x12c
+
+    invoke-virtual {v1, v2, v3}, Landroid/view/ViewPropertyAnimator;->setDuration(J)Landroid/view/ViewPropertyAnimator;
+
+    move-result-object v1
+
+    invoke-virtual {v1}, Landroid/view/ViewPropertyAnimator;->start()V
+
+    return-void
+.end method
+
+.method public hideOverlayImmediate()V
+    .locals 2
+
+    .prologue
+    const/4 v0, 0x0
+
+    iput-boolean v0, p0, Lnet/oneplus/h2launcher/PageIndicator;->mEditModeVisible:Z
+
+    const/4 v0, 0x0
+
+    iput v0, p0, Lnet/oneplus/h2launcher/PageIndicator;->mOverlayAlpha:F
+
+    iget-object v1, p0, Lnet/oneplus/h2launcher/PageIndicator;->mAutoHideRunnable:Ljava/lang/Runnable;
+
+    if-eqz v1, :cond_0
+
+    invoke-virtual {p0, v1}, Lnet/oneplus/h2launcher/PageIndicator;->removeCallbacks(Ljava/lang/Runnable;)Z
+
+    :cond_0
+    invoke-virtual {p0}, Lnet/oneplus/h2launcher/PageIndicator;->animate()Landroid/view/ViewPropertyAnimator;
+
+    move-result-object v1
+
+    invoke-virtual {v1}, Landroid/view/ViewPropertyAnimator;->cancel()V
+
+    invoke-virtual {p0, v0}, Lnet/oneplus/h2launcher/PageIndicator;->setAlpha(F)V
+
+    return-void
+.end method
+
+.method public setEditModeVisible(Z)V
+    .locals 0
+    .param p1, "visible"    # Z
+
+    .prologue
+    iput-boolean p1, p0, Lnet/oneplus/h2launcher/PageIndicator;->mEditModeVisible:Z
+
+    if-eqz p1, :cond_0
+
+    invoke-virtual {p0}, Lnet/oneplus/h2launcher/PageIndicator;->showForScroll()V
+
+    :goto_0
+    return-void
+
+    :cond_0
+    invoke-virtual {p0}, Lnet/oneplus/h2launcher/PageIndicator;->scheduleAutoHide()V
+
+    goto :goto_0
+.end method
+
+.method public setQuickPageAlphaFactor(F)V
+    .locals 2
+    .param p1, "factor"    # F
+
+    .prologue
+    const/4 v0, 0x0
+
+    invoke-static {v0, p1}, Ljava/lang/Math;->max(FF)F
+
+    move-result p1
+
+    const/high16 v1, 0x3f800000    # 1.0f
+
+    invoke-static {v1, p1}, Ljava/lang/Math;->min(FF)F
+
+    move-result p1
+
+    iput p1, p0, Lnet/oneplus/h2launcher/PageIndicator;->mQuickPageAlphaFactor:F
+
+    iget v1, p0, Lnet/oneplus/h2launcher/PageIndicator;->mOverlayAlpha:F
+
+    cmpl-float v1, v1, v0
+
+    if-lez v1, :cond_0
+
+    invoke-virtual {p0}, Lnet/oneplus/h2launcher/PageIndicator;->animate()Landroid/view/ViewPropertyAnimator;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Landroid/view/ViewPropertyAnimator;->cancel()V
+
+    iget v0, p0, Lnet/oneplus/h2launcher/PageIndicator;->mOverlayAlpha:F
+
+    iget v1, p0, Lnet/oneplus/h2launcher/PageIndicator;->mQuickPageAlphaFactor:F
+
+    mul-float/2addr v0, v1
+
+    invoke-virtual {p0, v0}, Lnet/oneplus/h2launcher/PageIndicator;->setAlpha(F)V
+
+    :goto_0
+    return-void
+
+    :cond_0
+    invoke-virtual {p0, v0}, Lnet/oneplus/h2launcher/PageIndicator;->setAlpha(F)V
+
+    goto :goto_0
 .end method
