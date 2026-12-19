@@ -2729,6 +2729,8 @@
     <public type="string" name="desktop_layout_4x5" id="0x7f0b0142" />
     <public type="string" name="desktop_layout_4x7" id="0x7f0b0143" />
     <public type="string" name="portrait_blur_mask" id="0x7f0b0144" />
+    <public type="string" name="desktop_layout_4x6" id="0x7f0b0145" />
+    <public type="string" name="content_hide_icon_label_locked_4x7" id="0x7f0b0146" />
     <public type="dimen" name="abc_alert_dialog_button_bar_height" id="0x7f0c0000" />
     <public type="dimen" name="abc_action_bar_default_height_material" id="0x7f0c0001" />
     <public type="dimen" name="abc_action_bar_progress_bar_size" id="0x7f0c0002" />
@@ -5208,6 +5210,7 @@
     <public type="id" name="portrait_blur_mask_box" id="0x7f110208" />
     <public type="id" name="portrait_blur_mask_icon" id="0x7f110209" />
     <public type="id" name="portrait_blur_mask_switch" id="0x7f11020a" />
+    <public type="id" name="layout_4x6" id="0x7f11020b" />
     <public type="menu" name="setting_activity_menu" id="0x7f120000" />
     <public type="menu" name="ucrop_menu_activity" id="0x7f120001" />
 </resources>

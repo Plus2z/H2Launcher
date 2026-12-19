@@ -489,6 +489,8 @@
 
 .field public static final layout_4x7:I = 0x7f110207
 
+.field public static final layout_4x6:I = 0x7f11020b
+
 .field public static final layout_subtitle:I = 0x7f1101be
 
 .field public static final layout_title:I = 0x7f1101bd

@@ -233,6 +233,10 @@
 
 .field public static final desktop_layout_4x7:I = 0x7f0b0143
 
+.field public static final desktop_layout_4x6:I = 0x7f0b0145
+
+.field public static final content_hide_icon_label_locked_4x7:I = 0x7f0b0146
+
 .field public static final desktop_layout_title:I = 0x7f0b0140
 
 .field public static final edit_dialog_app_label:I = 0x7f0b004d

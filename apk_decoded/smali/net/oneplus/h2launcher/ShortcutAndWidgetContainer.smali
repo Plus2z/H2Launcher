@@ -463,8 +463,59 @@
 
     move-result v7
 
-    .line 170
     .local v7, "cHeight":I
+    invoke-virtual {p1}, Landroid/view/View;->getTag()Ljava/lang/Object;
+
+    move-result-object v3
+
+    instance-of v4, v3, Lnet/oneplus/h2launcher/ItemInfo;
+
+    if-eqz v4, :cond_after_ch_override
+
+    check-cast v3, Lnet/oneplus/h2launcher/ItemInfo;
+
+    iget-wide v4, v3, Lnet/oneplus/h2launcher/ItemInfo;->container:J
+
+    const-wide/16 v8, -0x64
+
+    cmp-long v3, v4, v8
+
+    if-nez v3, :cond_after_ch_override
+
+    iget-object v3, p0, Lnet/oneplus/h2launcher/ShortcutAndWidgetContainer;->mLauncher:Lnet/oneplus/h2launcher/Launcher;
+
+    invoke-static {v3}, Lnet/oneplus/h2launcher/Utilities;->isHideIconLabelEnabled(Landroid/content/Context;)Z
+
+    move-result v3
+
+    if-eqz v3, :cond_after_ch_override
+
+    iget v3, v12, Lnet/oneplus/h2launcher/DeviceProfile;->iconSizePx:I
+
+    int-to-float v3, v3
+
+    iget-object v4, p0, Lnet/oneplus/h2launcher/ShortcutAndWidgetContainer;->mLauncher:Lnet/oneplus/h2launcher/Launcher;
+
+    invoke-static {v4}, Lnet/oneplus/h2launcher/Utilities;->getIconScaleValue(Landroid/content/Context;)F
+
+    move-result v4
+
+    mul-float/2addr v3, v4
+
+    invoke-static {v3}, Ljava/lang/Math;->round(F)I
+
+    move-result v3
+
+    invoke-virtual {p0}, Lnet/oneplus/h2launcher/ShortcutAndWidgetContainer;->getMeasuredHeight()I
+
+    move-result v4
+
+    invoke-static {v4, v3}, Ljava/lang/Math;->min(II)I
+
+    move-result v7
+
+    :cond_after_ch_override
+    .line 170
     const/4 v3, 0x0
 
     iget v4, v0, Lnet/oneplus/h2launcher/CellLayout$LayoutParams;->height:I
@@ -494,6 +545,30 @@
     div-float/2addr v3, v4
 
     float-to-int v8, v3
+
+    iget-object v3, p0, Lnet/oneplus/h2launcher/ShortcutAndWidgetContainer;->mLauncher:Lnet/oneplus/h2launcher/Launcher;
+
+    invoke-virtual {v3}, Lnet/oneplus/h2launcher/Launcher;->getResources()Landroid/content/res/Resources;
+
+    move-result-object v3
+
+    invoke-virtual {v3}, Landroid/content/res/Resources;->getDisplayMetrics()Landroid/util/DisplayMetrics;
+
+    move-result-object v3
+
+    iget v3, v3, Landroid/util/DisplayMetrics;->density:F
+
+    const/high16 v4, 0x40800000    # 4.0f
+
+    mul-float/2addr v3, v4
+
+    invoke-static {v3}, Ljava/lang/Math;->round(F)I
+
+    move-result v3
+
+    invoke-static {v8, v3}, Ljava/lang/Math;->max(II)I
+
+    move-result v8
 
     .line 172
     .local v8, "cellPaddingX":I

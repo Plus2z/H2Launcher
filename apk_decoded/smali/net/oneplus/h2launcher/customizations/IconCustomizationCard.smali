@@ -71,6 +71,8 @@
 
 .field private mLayout4x5Button:Lnet/oneplus/h2launcher/customizations/OptionButton;
 
+.field private mLayout4x6Button:Lnet/oneplus/h2launcher/customizations/OptionButton;
+
 .field private mLayout4x7Button:Lnet/oneplus/h2launcher/customizations/OptionButton;
 
 .field private mSelectedGridLayout:I
@@ -351,6 +353,15 @@
     return-object v0
 
     :cond_layout_not_4x7
+    const/16 v1, 0x2e
+
+    if-ne v0, v1, :cond_layout_not_4x6
+
+    iget-object v0, p0, Lnet/oneplus/h2launcher/customizations/IconCustomizationCard;->mLayout4x6Button:Lnet/oneplus/h2launcher/customizations/OptionButton;
+
+    return-object v0
+
+    :cond_layout_not_4x6
     const/16 v1, 0x2d
 
     if-ne v0, v1, :cond_0
@@ -551,6 +562,16 @@
 
     iput-object v0, p0, Lnet/oneplus/h2launcher/customizations/IconCustomizationCard;->mLayout4x5Button:Lnet/oneplus/h2launcher/customizations/OptionButton;
 
+    const v0, 0x7f11020b
+
+    invoke-virtual {p1, v0}, Landroid/view/View;->findViewById(I)Landroid/view/View;
+
+    move-result-object v0
+
+    check-cast v0, Lnet/oneplus/h2launcher/customizations/OptionButton;
+
+    iput-object v0, p0, Lnet/oneplus/h2launcher/customizations/IconCustomizationCard;->mLayout4x6Button:Lnet/oneplus/h2launcher/customizations/OptionButton;
+
     const v0, 0x7f110207
 
     invoke-virtual {p1, v0}, Landroid/view/View;->findViewById(I)Landroid/view/View;
@@ -570,6 +591,12 @@
     iget-object v0, p0, Lnet/oneplus/h2launcher/customizations/IconCustomizationCard;->mLayout4x5Button:Lnet/oneplus/h2launcher/customizations/OptionButton;
 
     const/16 v1, 0x2d
+
+    invoke-direct {p0, v0, v1}, Lnet/oneplus/h2launcher/customizations/IconCustomizationCard;->setupIconButton(Landroid/widget/Button;I)V
+
+    iget-object v0, p0, Lnet/oneplus/h2launcher/customizations/IconCustomizationCard;->mLayout4x6Button:Lnet/oneplus/h2launcher/customizations/OptionButton;
+
+    const/16 v1, 0x2e
 
     invoke-direct {p0, v0, v1}, Lnet/oneplus/h2launcher/customizations/IconCustomizationCard;->setupIconButton(Landroid/widget/Button;I)V
 
@@ -1045,6 +1072,10 @@
     if-eq p1, v0, :cond_layout_btn
 
     iget-object v0, p0, Lnet/oneplus/h2launcher/customizations/IconCustomizationCard;->mLayout4x5Button:Lnet/oneplus/h2launcher/customizations/OptionButton;
+
+    if-eq p1, v0, :cond_layout_btn
+
+    iget-object v0, p0, Lnet/oneplus/h2launcher/customizations/IconCustomizationCard;->mLayout4x6Button:Lnet/oneplus/h2launcher/customizations/OptionButton;
 
     if-eq p1, v0, :cond_layout_btn
 

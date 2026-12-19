@@ -372,6 +372,29 @@
     goto :goto_0
 
     :pswitch_6
+    invoke-virtual {p0}, Lnet/oneplus/h2launcher/CustomizationSettingsFragment;->getContext()Landroid/content/Context;
+
+    move-result-object v2
+
+    invoke-static {v2}, Lnet/oneplus/h2launcher/Utilities;->isDesktopGrid4x7(Landroid/content/Context;)Z
+
+    move-result v3
+
+    if-eqz v3, :cond_hide_label_unlocked
+
+    iput-boolean v4, v0, Lnet/oneplus/h2launcher/CustomizationSettingsFragment$SettingEntry;->enabled:Z
+
+    const v3, 0x7f0b0146
+
+    invoke-virtual {p0, v3}, Lnet/oneplus/h2launcher/CustomizationSettingsFragment;->getString(I)Ljava/lang/String;
+
+    move-result-object v3
+
+    iput-object v3, v0, Lnet/oneplus/h2launcher/CustomizationSettingsFragment$SettingEntry;->subtitle:Ljava/lang/String;
+
+    goto :goto_0
+
+    :cond_hide_label_unlocked
     iget-object v2, p0, Lnet/oneplus/h2launcher/CustomizationSettingsFragment;->mGestureSharedPrefs:Landroid/content/SharedPreferences;
 
     const-string v3, "hide_icon_label_enabled_saved"
@@ -383,6 +406,14 @@
     move-result v2
 
     iput-boolean v2, v0, Lnet/oneplus/h2launcher/CustomizationSettingsFragment$SettingEntry;->enabled:Z
+
+    const v3, 0x7f0b013f
+
+    invoke-virtual {p0, v3}, Lnet/oneplus/h2launcher/CustomizationSettingsFragment;->getString(I)Ljava/lang/String;
+
+    move-result-object v3
+
+    iput-object v3, v0, Lnet/oneplus/h2launcher/CustomizationSettingsFragment$SettingEntry;->subtitle:Ljava/lang/String;
 
     goto :goto_0
 
@@ -590,10 +621,21 @@
     goto :goto_5
 
     :pswitch_6
+    invoke-virtual {p0}, Lnet/oneplus/h2launcher/CustomizationSettingsFragment;->getContext()Landroid/content/Context;
+
+    move-result-object v11
+
+    invoke-static {v11}, Lnet/oneplus/h2launcher/Utilities;->isDesktopGrid4x7(Landroid/content/Context;)Z
+
+    move-result v11
+
+    if-nez v11, :cond_skip_save_hide_label
+
     const-string v11, "hide_icon_label_enabled_saved"
 
     invoke-interface {p1, v11, v2}, Landroid/content/SharedPreferences$Editor;->putBoolean(Ljava/lang/String;Z)Landroid/content/SharedPreferences$Editor;
 
+    :cond_skip_save_hide_label
     goto :goto_0
 
     .line 369

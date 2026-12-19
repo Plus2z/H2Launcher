@@ -75,7 +75,7 @@
     <dimen name="divider_line_margin_start">90.94dp</dimen>
     <dimen name="dynamic_grid_edge_margin">7.569977dp</dimen>
     <dimen name="dynamic_grid_icon_drawable_padding">0.0dp</dimen>
-    <dimen name="dynamic_grid_icon_drawable_padding_17819">5.519989dp</dimen>
+    <dimen name="dynamic_grid_icon_drawable_padding_17819">2.0dp</dimen>
     <dimen name="dynamic_grid_indicator_bottom_margin">16.569977dp</dimen>
     <dimen name="dynamic_grid_overview_bar_item_width">101.03998dp</dimen>
     <dimen name="dynamic_grid_overview_bar_spacer_width">25.25998dp</dimen>
@@ -148,7 +148,7 @@
     <dimen name="icon_selector_image_size">48.0dp</dimen>
     <dimen name="icon_selector_progress_bar_size">96.0dp</dimen>
     <dimen name="icon_shadow_offset">1.0dp</dimen>
-    <dimen name="icon_text_size">13.0sp</dimen>
+    <dimen name="icon_text_size">12.0sp</dimen>
     <dimen name="input_dialog_container_button_padding_bottom">@dimen/input_dialog_container_button_padding_top</dimen>
     <dimen name="input_dialog_container_button_padding_end">@dimen/input_dialog_container_button_padding_start</dimen>
     <dimen name="input_dialog_container_button_padding_start">12.0dp</dimen>
