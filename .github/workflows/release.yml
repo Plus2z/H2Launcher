@@ -1,0 +1,130 @@
+name: Release APK
+
+on:
+  push:
+    tags:
+      - 'H2Launcher_*'
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      version:
+        description: '版本号（如 r1.12；留空则按最新正式 Tag 自动递增）'
+        required: false
+        type: string
+      prerelease:
+        description: '是否标记为 Pre-release（默认正式版）'
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-release:
+    name: Build & Publish Release
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup APK build tools
+        uses: ./.github/actions/setup-apk-tools
+
+      - name: Resolve release tag and APK filename
+        id: meta
+        env:
+          REF_TYPE: ${{ github.ref_type }}
+          REF_NAME: ${{ github.ref_name }}
+          EVENT_NAME: ${{ github.event_name }}
+          INPUT_VERSION: ${{ inputs.version }}
+        run: |
+          set -euo pipefail
+
+          if [ "$REF_TYPE" = "tag" ]; then
+            TAG_NAME="$REF_NAME"
+            EXTRACTED="$(printf '%s' "$TAG_NAME" | sed -n 's/.*\(r[0-9]\+\.[0-9]\+\).*/\1/p')"
+            BUILD_VER="${EXTRACTED:-r0.0}"
+            FINAL_APK="${TAG_NAME}.apk"
+          else
+            if [ -n "$INPUT_VERSION" ]; then
+              BUILD_VER="$INPUT_VERSION"
+              if [[ ! "$BUILD_VER" =~ ^[rR] ]]; then
+                BUILD_VER="r${BUILD_VER}"
+              fi
+              BUILD_VER="$(printf '%s' "$BUILD_VER" | tr 'R' 'r')"
+            else
+              LAST_TAG="$(git tag -l 'H2Launcher_1.6.1-android16-preview-r*' | sort -V | tail -n 1 || true)"
+              CUR_VER="$(printf '%s' "$LAST_TAG" | sed -n 's/.*-r\([0-9]\+\)\.\([0-9]\+\)$/\1 \2/p')"
+              if [ -n "$CUR_VER" ]; then
+                BUILD_VER="$(printf '%s' "$CUR_VER" | awk '{printf "r%d.%d", $1, $2 + 1}')"
+              else
+                BUILD_VER="r1.0"
+              fi
+            fi
+
+            TAG_NAME="H2Launcher_1.6.1-android16-preview-${BUILD_VER}"
+            if git rev-parse -q --verify "refs/tags/${TAG_NAME}" >/dev/null; then
+              echo "错误: Tag ${TAG_NAME} 已存在，请指定其他版本号" >&2
+              exit 1
+            fi
+            FINAL_APK="${TAG_NAME}.apk"
+          fi
+
+          {
+            echo "tag_name=${TAG_NAME}"
+            echo "build_ver=${BUILD_VER}"
+            echo "apk_name=${FINAL_APK}"
+          } >> "$GITHUB_OUTPUT"
+
+          echo "发布 Tag: ${TAG_NAME}"
+          echo "构建版本: ${BUILD_VER}"
+          echo "发布 APK: ${FINAL_APK}"
+
+      - name: Build and sign APK
+        env:
+          BUILD_VER: ${{ steps.meta.outputs.build_ver }}
+          FINAL_APK: ${{ steps.meta.outputs.apk_name }}
+        run: |
+          set -euo pipefail
+          chmod +x build_apk.sh
+          ./build_apk.sh "$BUILD_VER"
+          GENERATED_APK="H2Launcher_1.6.1-android16-preview-${BUILD_VER}.apk"
+          if [ "$GENERATED_APK" != "$FINAL_APK" ]; then
+            mv -f "$GENERATED_APK" "$FINAL_APK"
+            if [ -f "${GENERATED_APK}.idsig" ]; then
+              mv -f "${GENERATED_APK}.idsig" "${FINAL_APK}.idsig"
+            fi
+          fi
+
+      - name: Verify APK signature, alignment and manifest
+        env:
+          FINAL_APK: ${{ steps.meta.outputs.apk_name }}
+        run: |
+          set -euo pipefail
+          chmod +x .github/scripts/verify_apk.sh
+          ./.github/scripts/verify_apk.sh "$FINAL_APK"
+
+      - name: Generate SHA256SUMS.txt
+        env:
+          FINAL_APK: ${{ steps.meta.outputs.apk_name }}
+        run: |
+          set -euo pipefail
+          sha256sum "$FINAL_APK" > SHA256SUMS.txt
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ steps.meta.outputs.tag_name }}
+          name: ${{ steps.meta.outputs.tag_name }}
+          target_commitish: ${{ github.sha }}
+          generate_release_notes: true
+          prerelease: ${{ github.event_name == 'workflow_dispatch' && inputs.prerelease || false }}
+          make_latest: ${{ (github.event_name == 'workflow_dispatch' && inputs.prerelease) && 'false' || 'true' }}
+          files: |
+            ${{ steps.meta.outputs.apk_name }}
+            SHA256SUMS.txt
