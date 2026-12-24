@@ -23207,32 +23207,30 @@
     :cond_1
     invoke-virtual {p0}, Lnet/oneplus/h2launcher/Launcher;->getResources()Landroid/content/res/Resources;
 
-    move-result-object v4
+    move-result-object v0
 
-    .line 2371
-    .local v4, "resources":Landroid/content/res/Resources;
-    const v7, 0x7f0c0138
+    .local v0, "resources":Landroid/content/res/Resources;
+    iget-object v7, p0, Lnet/oneplus/h2launcher/Launcher;->mWorkspace:Lnet/oneplus/h2launcher/Workspace;
 
-    invoke-virtual {v4, v7}, Landroid/content/res/Resources;->getDimensionPixelSize(I)I
+    invoke-virtual {v7}, Lnet/oneplus/h2launcher/Workspace;->getViewportHeight()I
 
-    move-result v6
+    move-result v1
 
-    .line 2372
-    .local v6, "statusBarHeight":I
+    .local v1, "viewportHeight":I
+    if-gtz v1, :cond_has_vp_height
+
     const/4 v7, 0x1
 
     invoke-static {p0, v7}, Lnet/oneplus/h2launcher/Utilities;->getScreenDimensions(Landroid/content/Context;Z)Landroid/graphics/Point;
 
     move-result-object v7
 
-    iget v5, v7, Landroid/graphics/Point;->y:I
+    iget v1, v7, Landroid/graphics/Point;->y:I
 
-    .line 2373
-    .local v5, "screenHeight":I
+    :cond_has_vp_height
     const v7, 0x7f0f0011
 
-    .line 2374
-    invoke-virtual {v4, v7}, Landroid/content/res/Resources;->getInteger(I)I
+    invoke-virtual {v0, v7}, Landroid/content/res/Resources;->getInteger(I)I
 
     move-result v7
 
@@ -23242,81 +23240,80 @@
 
     div-float v2, v7, v8
 
-    .line 2375
-    .local v2, "overviewShrinkPercentage":F
+    .local v2, "shrink":F
     iget-object v7, p0, Lnet/oneplus/h2launcher/Launcher;->mWorkspace:Lnet/oneplus/h2launcher/Workspace;
 
-    invoke-virtual {v7}, Lnet/oneplus/h2launcher/Workspace;->getNormalChildHeight()I
+    iget-object v8, v7, Lnet/oneplus/h2launcher/Workspace;->mInsets:Landroid/graphics/Rect;
+
+    iget v8, v8, Landroid/graphics/Rect;->bottom:I
+
+    sub-int v3, v1, v8
+
+    invoke-virtual {v7}, Lnet/oneplus/h2launcher/Workspace;->getPaddingBottom()I
 
     move-result v7
 
-    int-to-float v7, v7
+    sub-int/2addr v3, v7
+
+    .local v3, "childBottom":I
+    int-to-float v7, v1
+
+    const/high16 v8, 0x40000000    # 2.0f
+
+    div-float v4, v7, v8
+
+    .local v4, "pivotY":F
+    int-to-float v7, v3
+
+    sub-float/2addr v7, v4
 
     mul-float/2addr v7, v2
 
-    float-to-int v0, v7
+    add-float/2addr v7, v4
 
-    .line 2376
-    .local v0, "cellHeight":I
+    invoke-static {v7}, Ljava/lang/Math;->round(F)I
+
+    move-result v5
+
     iget-object v7, p0, Lnet/oneplus/h2launcher/Launcher;->mWorkspace:Lnet/oneplus/h2launcher/Workspace;
 
-    iget-object v7, v7, Lnet/oneplus/h2launcher/Workspace;->mInsets:Landroid/graphics/Rect;
+    invoke-virtual {v7}, Lnet/oneplus/h2launcher/Workspace;->getOverviewModeTranslationY()I
 
-    iget v1, v7, Landroid/graphics/Rect;->bottom:I
+    move-result v7
 
-    .line 2377
-    .local v1, "navigationHeight":I
+    add-int/2addr v5, v7
+
+    .local v5, "previewBottomY":I
+    invoke-virtual {v0}, Landroid/content/res/Resources;->getDisplayMetrics()Landroid/util/DisplayMetrics;
+
+    move-result-object v7
+
+    iget v7, v7, Landroid/util/DisplayMetrics;->density:F
+
+    const/high16 v8, 0x41c00000    # 24.0f
+
+    mul-float/2addr v7, v8
+
+    invoke-static {v7}, Ljava/lang/Math;->round(F)I
+
+    move-result v6
+
+    .local v6, "gapPx":I
     iget-object v7, p0, Lnet/oneplus/h2launcher/Launcher;->mUtilsPanel:Landroid/view/ViewGroup;
 
     invoke-virtual {v7}, Landroid/view/ViewGroup;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
 
-    move-result-object v3
+    move-result-object v7
 
-    check-cast v3, Lnet/oneplus/h2launcher/DragLayer$LayoutParams;
+    check-cast v7, Lnet/oneplus/h2launcher/DragLayer$LayoutParams;
 
-    .line 2378
-    .local v3, "params":Lnet/oneplus/h2launcher/DragLayer$LayoutParams;
-    sub-int v7, v5, v6
+    add-int/2addr v5, v6
 
-    sub-int/2addr v7, v1
+    iput v5, v7, Lnet/oneplus/h2launcher/DragLayer$LayoutParams;->topMargin:I
 
-    sub-int/2addr v7, v0
+    iget-object v8, p0, Lnet/oneplus/h2launcher/Launcher;->mUtilsPanel:Landroid/view/ViewGroup;
 
-    div-int/lit8 v7, v7, 0x2
-
-    add-int/2addr v7, v0
-
-    iget-object v8, p0, Lnet/oneplus/h2launcher/Launcher;->mWorkspace:Lnet/oneplus/h2launcher/Workspace;
-
-    .line 2379
-    invoke-virtual {v8}, Lnet/oneplus/h2launcher/Workspace;->getOverviewModeTranslationY()I
-
-    move-result v8
-
-    add-int/2addr v7, v8
-
-    iget-object v8, p0, Lnet/oneplus/h2launcher/Launcher;->mWorkspace:Lnet/oneplus/h2launcher/Workspace;
-
-    .line 2380
-    invoke-virtual {v8}, Lnet/oneplus/h2launcher/Workspace;->getPaddingBottom()I
-
-    move-result v8
-
-    int-to-float v8, v8
-
-    if-lez v1, :cond_2
-
-    const/high16 v2, 0x3f800000    # 1.0f
-
-    .end local v2    # "overviewShrinkPercentage":F
-    :cond_2
-    mul-float/2addr v8, v2
-
-    float-to-int v8, v8
-
-    add-int/2addr v7, v8
-
-    iput v7, v3, Lnet/oneplus/h2launcher/DragLayer$LayoutParams;->topMargin:I
+    invoke-virtual {v8, v7}, Landroid/view/ViewGroup;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
 
     goto :goto_0
 .end method
