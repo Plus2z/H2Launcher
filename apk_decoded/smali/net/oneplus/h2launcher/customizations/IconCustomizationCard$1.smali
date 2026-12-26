@@ -36,7 +36,7 @@
 
 # virtual methods
 .method public run()V
-    .locals 5
+    .locals 7
 
     .prologue
     .line 279
@@ -176,17 +176,25 @@
 
     move-result v2
 
-    const-string v3, "desktop_grid_columns"
-
     div-int/lit8 v4, v2, 0xa
+
+    rem-int/lit8 v5, v2, 0xa
+
+    iget-object v6, p0, Lnet/oneplus/h2launcher/customizations/IconCustomizationCard$1;->this$0:Lnet/oneplus/h2launcher/customizations/IconCustomizationCard;
+
+    invoke-virtual {v6}, Lnet/oneplus/h2launcher/customizations/IconCustomizationCard;->getContext()Landroid/content/Context;
+
+    move-result-object v6
+
+    invoke-static {v6, v4, v5}, Lnet/oneplus/h2launcher/LayoutBackupManager;->createAutoBackupBeforeGridSwitch(Landroid/content/Context;II)V
+
+    const-string v3, "desktop_grid_columns"
 
     invoke-interface {v1, v3, v4}, Landroid/content/SharedPreferences$Editor;->putInt(Ljava/lang/String;I)Landroid/content/SharedPreferences$Editor;
 
     const-string v3, "desktop_grid_rows"
 
-    rem-int/lit8 v4, v2, 0xa
-
-    invoke-interface {v1, v3, v4}, Landroid/content/SharedPreferences$Editor;->putInt(Ljava/lang/String;I)Landroid/content/SharedPreferences$Editor;
+    invoke-interface {v1, v3, v5}, Landroid/content/SharedPreferences$Editor;->putInt(Ljava/lang/String;I)Landroid/content/SharedPreferences$Editor;
 
     invoke-interface {v1}, Landroid/content/SharedPreferences$Editor;->commit()Z
 

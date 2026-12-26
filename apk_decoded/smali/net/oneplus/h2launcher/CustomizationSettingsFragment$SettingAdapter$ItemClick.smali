@@ -214,12 +214,34 @@
 
     .line 275
     .local v3, "fragmentTransaction":Landroid/support/v4/app/FragmentTransaction;
+    invoke-virtual {v4}, Landroid/widget/Switch;->getTag()Ljava/lang/Object;
+
+    move-result-object v0
+
+    check-cast v0, Lnet/oneplus/h2launcher/CustomizationSettingsFragment$SettingEntry;
+
+    if-eqz v0, :cond_open_switch_layout
+
+    iget v6, v0, Lnet/oneplus/h2launcher/CustomizationSettingsFragment$SettingEntry;->type:I
+
+    const/16 v7, 0xa
+
+    if-ne v6, v7, :cond_open_switch_layout
+
+    new-instance v1, Lnet/oneplus/h2launcher/LayoutBackupFragment;
+
+    invoke-direct {v1}, Lnet/oneplus/h2launcher/LayoutBackupFragment;-><init>()V
+
+    goto :goto_replace_fragment
+
+    :cond_open_switch_layout
     new-instance v1, Lnet/oneplus/h2launcher/SwitchLayoutFragment;
 
     invoke-direct {v1}, Lnet/oneplus/h2launcher/SwitchLayoutFragment;-><init>()V
 
+    :goto_replace_fragment
     .line 276
-    .local v1, "fragment":Lnet/oneplus/h2launcher/SwitchLayoutFragment;
+    .local v1, "fragment":Landroid/support/v4/app/Fragment;
     const v6, 0x7f11018b
 
     invoke-virtual {v3, v6, v1}, Landroid/support/v4/app/FragmentTransaction;->replace(ILandroid/support/v4/app/Fragment;)Landroid/support/v4/app/FragmentTransaction;

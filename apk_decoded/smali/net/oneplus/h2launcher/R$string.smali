@@ -237,6 +237,76 @@
 
 .field public static final content_hide_icon_label_locked_4x7:I = 0x7f0b0146
 
+.field public static final pref_layout_backup:I = 0x7f0b0147
+
+.field public static final content_layout_backup:I = 0x7f0b0148
+
+.field public static final content_layout_backup_count:I = 0x7f0b0149
+
+.field public static final layout_backup_action_create:I = 0x7f0b014a
+
+.field public static final layout_backup_action_import:I = 0x7f0b014b
+
+.field public static final layout_backup_action_restore:I = 0x7f0b014c
+
+.field public static final layout_backup_action_export:I = 0x7f0b014d
+
+.field public static final layout_backup_action_rename:I = 0x7f0b014e
+
+.field public static final layout_backup_action_delete:I = 0x7f0b014f
+
+.field public static final layout_backup_current_summary:I = 0x7f0b0150
+
+.field public static final layout_backup_auto_hint:I = 0x7f0b0151
+
+.field public static final layout_backup_empty:I = 0x7f0b0152
+
+.field public static final layout_backup_tag_auto:I = 0x7f0b0153
+
+.field public static final layout_backup_item_meta:I = 0x7f0b0154
+
+.field public static final layout_backup_create_title:I = 0x7f0b0155
+
+.field public static final layout_backup_name_hint:I = 0x7f0b0156
+
+.field public static final layout_backup_default_name:I = 0x7f0b0157
+
+.field public static final layout_backup_auto_switch_name:I = 0x7f0b0158
+
+.field public static final layout_backup_auto_restore_name:I = 0x7f0b0159
+
+.field public static final layout_backup_restore_title:I = 0x7f0b015a
+
+.field public static final layout_backup_restore_message:I = 0x7f0b015b
+
+.field public static final layout_backup_delete_title:I = 0x7f0b015c
+
+.field public static final layout_backup_delete_message:I = 0x7f0b015d
+
+.field public static final layout_backup_rename_title:I = 0x7f0b015e
+
+.field public static final layout_backup_import_prompt_title:I = 0x7f0b015f
+
+.field public static final layout_backup_import_prompt_message:I = 0x7f0b0160
+
+.field public static final layout_backup_toast_created:I = 0x7f0b0161
+
+.field public static final layout_backup_toast_restored:I = 0x7f0b0162
+
+.field public static final layout_backup_toast_exported:I = 0x7f0b0163
+
+.field public static final layout_backup_toast_deleted:I = 0x7f0b0164
+
+.field public static final layout_backup_toast_renamed:I = 0x7f0b0165
+
+.field public static final layout_backup_toast_failed:I = 0x7f0b0166
+
+.field public static final layout_backup_error_invalid_file:I = 0x7f0b0167
+
+.field public static final layout_backup_restore_now:I = 0x7f0b0168
+
+.field public static final layout_backup_later:I = 0x7f0b0169
+
 .field public static final desktop_layout_title:I = 0x7f0b0140
 
 .field public static final edit_dialog_app_label:I = 0x7f0b004d

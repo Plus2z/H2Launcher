@@ -1161,6 +1161,7 @@
     <public type="drawable" name="avd_show_password_2" id="0x7f020277" />
     <public type="drawable" name="avd_show_password_3" id="0x7f020278" />
     <public type="drawable" name="ic_hide_icon_label" id="0x7f020279" />
+    <public type="drawable" name="ic_layout_backup" id="0x7f02027a" />
     <public type="mipmap" name="ic_launcher_wallpaper" id="0x7f030000" />
     <public type="mipmap" name="ic_weather_app_cloudy" id="0x7f030001" />
     <public type="mipmap" name="ic_weather_app_hail" id="0x7f030002" />
@@ -2731,6 +2732,41 @@
     <public type="string" name="portrait_blur_mask" id="0x7f0b0144" />
     <public type="string" name="desktop_layout_4x6" id="0x7f0b0145" />
     <public type="string" name="content_hide_icon_label_locked_4x7" id="0x7f0b0146" />
+    <public type="string" name="pref_layout_backup" id="0x7f0b0147" />
+    <public type="string" name="content_layout_backup" id="0x7f0b0148" />
+    <public type="string" name="content_layout_backup_count" id="0x7f0b0149" />
+    <public type="string" name="layout_backup_action_create" id="0x7f0b014a" />
+    <public type="string" name="layout_backup_action_import" id="0x7f0b014b" />
+    <public type="string" name="layout_backup_action_restore" id="0x7f0b014c" />
+    <public type="string" name="layout_backup_action_export" id="0x7f0b014d" />
+    <public type="string" name="layout_backup_action_rename" id="0x7f0b014e" />
+    <public type="string" name="layout_backup_action_delete" id="0x7f0b014f" />
+    <public type="string" name="layout_backup_current_summary" id="0x7f0b0150" />
+    <public type="string" name="layout_backup_auto_hint" id="0x7f0b0151" />
+    <public type="string" name="layout_backup_empty" id="0x7f0b0152" />
+    <public type="string" name="layout_backup_tag_auto" id="0x7f0b0153" />
+    <public type="string" name="layout_backup_item_meta" id="0x7f0b0154" />
+    <public type="string" name="layout_backup_create_title" id="0x7f0b0155" />
+    <public type="string" name="layout_backup_name_hint" id="0x7f0b0156" />
+    <public type="string" name="layout_backup_default_name" id="0x7f0b0157" />
+    <public type="string" name="layout_backup_auto_switch_name" id="0x7f0b0158" />
+    <public type="string" name="layout_backup_auto_restore_name" id="0x7f0b0159" />
+    <public type="string" name="layout_backup_restore_title" id="0x7f0b015a" />
+    <public type="string" name="layout_backup_restore_message" id="0x7f0b015b" />
+    <public type="string" name="layout_backup_delete_title" id="0x7f0b015c" />
+    <public type="string" name="layout_backup_delete_message" id="0x7f0b015d" />
+    <public type="string" name="layout_backup_rename_title" id="0x7f0b015e" />
+    <public type="string" name="layout_backup_import_prompt_title" id="0x7f0b015f" />
+    <public type="string" name="layout_backup_import_prompt_message" id="0x7f0b0160" />
+    <public type="string" name="layout_backup_toast_created" id="0x7f0b0161" />
+    <public type="string" name="layout_backup_toast_restored" id="0x7f0b0162" />
+    <public type="string" name="layout_backup_toast_exported" id="0x7f0b0163" />
+    <public type="string" name="layout_backup_toast_deleted" id="0x7f0b0164" />
+    <public type="string" name="layout_backup_toast_renamed" id="0x7f0b0165" />
+    <public type="string" name="layout_backup_toast_failed" id="0x7f0b0166" />
+    <public type="string" name="layout_backup_error_invalid_file" id="0x7f0b0167" />
+    <public type="string" name="layout_backup_restore_now" id="0x7f0b0168" />
+    <public type="string" name="layout_backup_later" id="0x7f0b0169" />
     <public type="dimen" name="abc_alert_dialog_button_bar_height" id="0x7f0c0000" />
     <public type="dimen" name="abc_action_bar_default_height_material" id="0x7f0c0001" />
     <public type="dimen" name="abc_action_bar_progress_bar_size" id="0x7f0c0002" />
