@@ -533,6 +533,8 @@
 
 .field public static final ic_hide_icon_label:I = 0x7f020279
 
+.field public static final ic_layout_backup:I = 0x7f02027a
+
 .field public static final ic_hide_search:I = 0x7f0200f4
 
 .field public static final ic_hydrogen_logo:I = 0x7f0200f5

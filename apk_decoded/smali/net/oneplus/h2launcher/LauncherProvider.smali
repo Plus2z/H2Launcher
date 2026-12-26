@@ -4768,6 +4768,25 @@
     return-void
 .end method
 
+.method public getWritableDatabaseForBackup()Landroid/database/sqlite/SQLiteDatabase;
+    .locals 1
+
+    iget-object v0, p0, Lnet/oneplus/h2launcher/LauncherProvider;->mOpenHelper:Lnet/oneplus/h2launcher/LauncherProvider$DatabaseHelper;
+
+    if-nez v0, :cond_0
+
+    const/4 v0, 0x0
+
+    return-object v0
+
+    :cond_0
+    invoke-virtual {v0}, Lnet/oneplus/h2launcher/LauncherProvider$DatabaseHelper;->getWritableDatabase()Landroid/database/sqlite/SQLiteDatabase;
+
+    move-result-object v0
+
+    return-object v0
+.end method
+
 .method public setLauncherProviderChangeListener(Lnet/oneplus/h2launcher/LauncherProviderChangeListener;)V
     .locals 2
     .param p1, "listener"    # Lnet/oneplus/h2launcher/LauncherProviderChangeListener;

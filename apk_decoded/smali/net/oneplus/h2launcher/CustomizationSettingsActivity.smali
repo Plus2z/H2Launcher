@@ -7,6 +7,10 @@
 .field private static final TAG_CUSTOMIZATION_SETTINGS:Ljava/lang/String; = "customization_settings"
 
 
+# instance fields
+.field private mKeepAliveForResult:Z
+
+
 # direct methods
 .method public constructor <init>()V
     .locals 0
@@ -70,16 +74,30 @@
     return-void
 .end method
 
-.method protected onStop()V
+.method public setKeepAliveForResult(Z)V
     .locals 0
+    .param p1, "keepAlive"    # Z
+
+    iput-boolean p1, p0, Lnet/oneplus/h2launcher/CustomizationSettingsActivity;->mKeepAliveForResult:Z
+
+    return-void
+.end method
+
+.method protected onStop()V
+    .locals 1
 
     .prologue
     .line 31
     invoke-super {p0}, Landroid/support/v4/app/FragmentActivity;->onStop()V
 
+    iget-boolean v0, p0, Lnet/oneplus/h2launcher/CustomizationSettingsActivity;->mKeepAliveForResult:Z
+
+    if-nez v0, :cond_keep_alive
+
     .line 32
     invoke-virtual {p0}, Lnet/oneplus/h2launcher/CustomizationSettingsActivity;->finish()V
 
+    :cond_keep_alive
     .line 33
     return-void
 .end method

@@ -41,6 +41,8 @@
 
 .field public static final SWIPE_UP_ENABLED_SAVED:Ljava/lang/String; = "swipe_up_enabled_saved"
 
+.field public static final TYPE_LAYOUT_BACKUP:I = 0xa
+
 .field public static final TYPE_SWITCH_LAYOUT:I = 0x4
 
 .field public static final WIDGETS_ENABLED_SAVED:Ljava/lang/String; = "widgets_enabled_saved"
@@ -1119,6 +1121,97 @@
     .end packed-switch
 .end method
 
+.method private updateLayoutBackupSub()V
+    .locals 6
+
+    iget-object v2, p0, Lnet/oneplus/h2launcher/CustomizationSettingsFragment;->mSettingEntries:Ljava/util/ArrayList;
+
+    if-nez v2, :cond_lb_iter
+
+    return-void
+
+    :cond_lb_iter
+    invoke-virtual {v2}, Ljava/util/ArrayList;->iterator()Ljava/util/Iterator;
+
+    move-result-object v2
+
+    :cond_lb_next
+    invoke-interface {v2}, Ljava/util/Iterator;->hasNext()Z
+
+    move-result v3
+
+    if-eqz v3, :cond_lb_done
+
+    invoke-interface {v2}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+
+    move-result-object v0
+
+    check-cast v0, Lnet/oneplus/h2launcher/CustomizationSettingsFragment$SettingEntry;
+
+    if-eqz v0, :cond_lb_next
+
+    iget v3, v0, Lnet/oneplus/h2launcher/CustomizationSettingsFragment$SettingEntry;->type:I
+
+    const/16 v4, 0xa
+
+    if-ne v3, v4, :cond_lb_next
+
+    invoke-virtual {p0}, Lnet/oneplus/h2launcher/CustomizationSettingsFragment;->getContext()Landroid/content/Context;
+
+    move-result-object v1
+
+    invoke-static {v1}, Lnet/oneplus/h2launcher/LayoutBackupManager;->getBackupCount(Landroid/content/Context;)I
+
+    move-result v1
+
+    if-lez v1, :cond_lb_empty
+
+    const v3, 0x7f0b0149
+
+    const/4 v4, 0x1
+
+    new-array v4, v4, [Ljava/lang/Object;
+
+    const/4 v5, 0x0
+
+    invoke-static {v1}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object v1
+
+    aput-object v1, v4, v5
+
+    invoke-virtual {p0, v3, v4}, Lnet/oneplus/h2launcher/CustomizationSettingsFragment;->getString(I[Ljava/lang/Object;)Ljava/lang/String;
+
+    move-result-object v1
+
+    goto :goto_lb_set
+
+    :cond_lb_empty
+    const v3, 0x7f0b0148
+
+    invoke-virtual {p0, v3}, Lnet/oneplus/h2launcher/CustomizationSettingsFragment;->getString(I)Ljava/lang/String;
+
+    move-result-object v1
+
+    :goto_lb_set
+    iput-object v1, v0, Lnet/oneplus/h2launcher/CustomizationSettingsFragment$SettingEntry;->subtitle:Ljava/lang/String;
+
+    iget-object v2, p0, Lnet/oneplus/h2launcher/CustomizationSettingsFragment;->mRecyclerView:Lcom/oneplus/lib/widget/recyclerview/RecyclerView;
+
+    if-eqz v2, :cond_lb_done
+
+    invoke-virtual {v2}, Lcom/oneplus/lib/widget/recyclerview/RecyclerView;->getAdapter()Lcom/oneplus/lib/widget/recyclerview/RecyclerView$Adapter;
+
+    move-result-object v2
+
+    if-eqz v2, :cond_lb_done
+
+    invoke-virtual {v2}, Lcom/oneplus/lib/widget/recyclerview/RecyclerView$Adapter;->notifyDataSetChanged()V
+
+    :cond_lb_done
+    return-void
+.end method
+
 .method public onResume()V
     .locals 0
 
@@ -1128,6 +1221,8 @@
 
     .line 140
     invoke-direct {p0}, Lnet/oneplus/h2launcher/CustomizationSettingsFragment;->updateSwitchLayoutSub()V
+
+    invoke-direct {p0}, Lnet/oneplus/h2launcher/CustomizationSettingsFragment;->updateLayoutBackupSub()V
 
     .line 141
     return-void

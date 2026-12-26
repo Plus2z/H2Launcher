@@ -182,6 +182,26 @@
 
     invoke-virtual {v6, v0}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
 
+    invoke-static {p1}, Lnet/oneplus/h2launcher/CustomizationSettingsFragment;->access$000(Lnet/oneplus/h2launcher/CustomizationSettingsFragment;)Ljava/util/ArrayList;
+
+    move-result-object v6
+
+    new-instance v0, Lnet/oneplus/h2launcher/CustomizationSettingsFragment$SettingEntry;
+
+    const/16 v2, 0xa
+
+    const v3, 0x7f02027a
+
+    const v4, 0x7f0b0147
+
+    const v5, 0x7f0b0148
+
+    move-object v1, p1
+
+    invoke-direct/range {v0 .. v5}, Lnet/oneplus/h2launcher/CustomizationSettingsFragment$SettingEntry;-><init>(Lnet/oneplus/h2launcher/CustomizationSettingsFragment;IIII)V
+
+    invoke-virtual {v6, v0}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
+
     .line 194
     invoke-static {p1}, Lnet/oneplus/h2launcher/CustomizationSettingsFragment;->access$100(Lnet/oneplus/h2launcher/CustomizationSettingsFragment;)V
 
@@ -304,8 +324,13 @@
 
     iget v2, v0, Lnet/oneplus/h2launcher/CustomizationSettingsFragment$SettingEntry;->type:I
 
-    if-ne v2, v4, :cond_2
+    if-eq v2, v4, :cond_hide_switch
 
+    const/16 v1, 0xa
+
+    if-ne v2, v1, :cond_2
+
+    :cond_hide_switch
     move v2, v4
 
     :goto_1
